@@ -1,5 +1,9 @@
-# 🧭 Kaizo Atlas
 
+# 🧭 Kaizo Atlas
+<p align="right">
+  <strong>🇫🇷 Français</strong> |
+  <a href="README_EN.md">🇬🇧 English</a>
+</p>
 <p align="center">
   <img src="assets/kaizo-atlas-logo.png" alt="Kaizo Atlas Logo" width="220">
 </p>
