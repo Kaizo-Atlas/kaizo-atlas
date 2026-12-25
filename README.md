@@ -62,4 +62,7 @@ Kaizo Atlas évolue progressivement. De nouvelles fonctionnalités et améliorat
 
 ---
 
-\<p align="center">   \<strong>Kaizo Atlas\</strong>\<br>   \<i>Every run tells a story.\</i> \</p>
+<p align="center">
+  <strong>Kaizo Atlas</strong><br>
+  <i>Every run tells a story.</i>
+</p>
