@@ -1,5 +1,8 @@
 # 🧭 Kaizo Atlas
-
+<p align="right">
+  <a href="README.md">🇫🇷 Français</a> |
+  <strong>🇬🇧 English</strong>
+</p>
 <p align="center">
   <img src="assets/kaizo-atlas-logo.png" alt="Kaizo Atlas Logo" width="220">
 </p>
