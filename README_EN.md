@@ -65,4 +65,7 @@ Kaizo Atlas is an evolving project. New features and improvements may be introdu
 
 ---
 
-\<p align="center">   \<strong>Kaizo Atlas\</strong>\<br>   \<i>Every run tells a story.\</i> \</p>
+<p align="center">
+  <strong>Kaizo Atlas</strong><br>
+  <i>Every run tells a story.</i>
+</p>
