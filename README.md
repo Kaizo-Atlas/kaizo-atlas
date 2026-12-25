@@ -1,15 +1,20 @@
 # 🧭 Kaizo Atlas
 
-\<p align="center">
-&#x20; \<img src="assets/kaizo-atlas-logo.png" alt="Kaizo Atlas Logo" width="220">
-\</p>
+<p align="center">
+  <img src="assets/kaizo-atlas-logo.png" alt="Kaizo Atlas Logo" width="220">
+</p>
 
-\<h3 align="center">Votre compagnon pour le Kaizo IronMON.\</h3>
+<h3 align="center">Votre compagnon pour le Kaizo IronMON.</h3>
 
-\<p align="center">   Un carnet de suivi, des statistiques et une aventure Pokémon à suivre run après run. \</p>
+<p align="center">
+  Un carnet de suivi, des statistiques et une aventure Pokémon à suivre run après run.
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Version-1.2-A970E8?style=for-the-badge](https://img.shields.io/badge/Version-1.2-A970E8?style=for-the-badge)">   \<img src="[https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge](https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge)">   \<img src="[https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge](https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge)"> \</p>
-
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.2-A970E8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge">
+</p>
 ---
 
 ## ✨ Présentation
