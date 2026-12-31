@@ -674,15 +674,30 @@ function outilsStats() {
   };
   objectifStats();
 }
-async function imageStats() {
-  const en = document.documentElement.lang == "en";
+/* Version 2.1.1 : image des statistiques dans le style des fiches de run */
+async function dessinerStats() {
+  const en = document.documentElement.lang == "en",
+    P = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/";
+  const nom = (n) => (en ? EN[id(n) - 1] || n : n);
   try {
     await Promise.all([
       document.fonts.load("800 48px Cinzel"),
+      document.fonts.load("700 18px Cinzel"),
       document.fonts.load("500 22px Outfit"),
       document.fonts.load("700 20px Outfit"),
     ]);
   } catch (e) {}
+  const best = Math.max(0, ...runs.map((r) => r.n)),
+    n = runs.length,
+    moy = n ? (runs.reduce((a, r) => a + r.n, 0) / n).toFixed(1).replace(".", ",") : "0",
+    wins = runs.filter((r) => r.n == B.length).length,
+    win = best >= B.length,
+    tri = [...runs].sort(
+      (a, b) => b.n - a.n || (b.date || "").localeCompare(a.date || "") || b.num - a.num,
+    ),
+    bestRun = tri[0] || null,
+    types = bestRun ? [bestRun.t1, bestRun.t2].filter((t) => TID[t]) : [],
+    teinte = types[0] ? COL[TID[types[0]] - 1] : "#8b5cf6";
   const c = document.createElement("canvas");
   c.width = 1200;
   c.height = 760;
@@ -695,19 +710,27 @@ async function imageStats() {
     g.fillStyle = col;
     g.fillText(t, x, y, max);
   };
-  const argent = (t, x, y, s, max, al = "left") => {
-    S(s);
+  const degrade = (t, x, y, s, max, al, w, couleurs) => {
+    S(s, w);
     g.textAlign = al;
     const gr = g.createLinearGradient(0, y - s, 0, y + 6);
-    [
+    couleurs.forEach(([p, col]) => gr.addColorStop(p, col));
+    g.fillStyle = gr;
+    g.fillText(t, x, y, max);
+  };
+  const argent = (t, x, y, s, max, al = "left", w = 800) =>
+    degrade(t, x, y, s, max, al, w, [
       [0, "#ffffff"],
       [0.45, "#dcdff0"],
       [0.8, "#9a9dbb"],
       [1, "#c9cce0"],
-    ].forEach(([p, col]) => gr.addColorStop(p, col));
-    g.fillStyle = gr;
-    g.fillText(t, x, y, max);
-  };
+    ]);
+  const dore = (t, x, y, s, max, al = "left", w = 800) =>
+    degrade(t, x, y, s, max, al, w, [
+      [0, "#ffe9a3"],
+      [0.5, "#f2c14a"],
+      [1, "#c98a12"],
+    ]);
   const boite = (x, y, w, h, col, rad = 18, bord) => {
     g.beginPath();
     g.roundRect(x, y, w, h, rad);
@@ -721,72 +744,244 @@ async function imageStats() {
       g.stroke();
     }
   };
-  const bg = g.createLinearGradient(0, 0, 1200, 760);
-  bg.addColorStop(0, "#120c2c");
-  bg.addColorStop(0.55, "#1d1247");
-  bg.addColorStop(1, "#0f0a22");
-  g.fillStyle = bg;
-  g.fillRect(0, 0, 1200, 760);
-  const halo = g.createRadialGradient(1030, 40, 20, 1030, 40, 420);
-  halo.addColorStop(0, "rgba(150,105,255,0.4)");
-  halo.addColorStop(1, "rgba(150,105,255,0)");
-  g.fillStyle = halo;
-  g.fillRect(0, 0, 1200, 520);
-  boite(20, 20, 1160, 720, null, 30, "rgba(170,140,255,0.38)");
-  const BORD = "rgba(170,140,255,0.32)",
-    CARTE = "rgba(27,20,60,0.86)",
+  const BORD = "rgba(170,140,255,0.38)",
+    CARTE = "#1b143c",
     LABEL = "#b8a3ff",
     DOUX = "#a79fc9";
-  txt("KAIZO ATLAS", 56, 78, 16, "#c4a1ff", 300, 700);
-  argent(dire("Statistiques", "Statistics"), 56, 136, 46, 600);
-  txt(nomJeu(), 58, 172, 20, DOUX, 600, 500);
-  const best = Math.max(0, ...runs.map((r) => r.n)),
-    n = runs.length,
-    moy = n ? (runs.reduce((a, r) => a + r.n, 0) / n).toFixed(1).replace(".", ",") : "0",
-    wins = runs.filter((r) => r.n == B.length).length;
+  const balle = (x, y, rad) => {
+    g.save();
+    g.beginPath();
+    g.arc(x, y, rad, Math.PI, 0);
+    g.fillStyle = "#e3350d";
+    g.fill();
+    g.beginPath();
+    g.arc(x, y, rad, 0, Math.PI);
+    g.fillStyle = "#f2f3fa";
+    g.fill();
+    g.beginPath();
+    g.moveTo(x - rad, y);
+    g.lineTo(x + rad, y);
+    g.lineWidth = Math.max(2, rad * 0.26);
+    g.strokeStyle = "#141414";
+    g.stroke();
+    g.beginPath();
+    g.arc(x, y, rad, 0, 7);
+    g.lineWidth = Math.max(1.5, rad * 0.16);
+    g.strokeStyle = "#141414";
+    g.stroke();
+    g.beginPath();
+    g.arc(x, y, rad * 0.36, 0, 7);
+    g.fillStyle = "#ffffff";
+    g.fill();
+    g.stroke();
+    g.beginPath();
+    g.arc(x - rad * 0.35, y - rad * 0.42, rad * 0.16, 0, 7);
+    g.fillStyle = "rgba(255,255,255,0.75)";
+    g.fill();
+    g.restore();
+  };
+  /* fond violet cosmique, halo et étoiles */
+  const fond = g.createLinearGradient(0, 0, 1200, 760);
+  fond.addColorStop(0, "#1b123c");
+  fond.addColorStop(0.5, "#110b26");
+  fond.addColorStop(1, "#0a0614");
+  g.fillStyle = fond;
+  g.fillRect(0, 0, 1200, 760);
+  const halo1 = g.createRadialGradient(190, 130, 20, 190, 130, 480);
+  halo1.addColorStop(0, "rgba(124,58,237,0.42)");
+  halo1.addColorStop(1, "rgba(124,58,237,0)");
+  g.fillStyle = halo1;
+  g.fillRect(0, 0, 1200, 760);
+  const halo2 = g.createRadialGradient(1060, 700, 20, 1060, 700, 420);
+  halo2.addColorStop(0, "rgba(168,85,247,0.22)");
+  halo2.addColorStop(1, "rgba(168,85,247,0)");
+  g.fillStyle = halo2;
+  g.fillRect(0, 0, 1200, 760);
+  const halo = g.createRadialGradient(215, 300, 20, 215, 300, 330);
+  halo.addColorStop(0, teinte + "55");
+  halo.addColorStop(1, teinte + "00");
+  g.fillStyle = halo;
+  g.fillRect(0, 0, 600, 700);
+  let graine = 20261231;
+  const alea = () => ((graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 90; i++) {
+    const sx = alea() * 1200,
+      sy = alea() * 760,
+      sr = 0.6 + alea() * 1.3;
+    g.globalAlpha = 0.18 + alea() * 0.5;
+    g.fillStyle = alea() > 0.55 ? "#ffffff" : "#c4a1ff";
+    g.beginPath();
+    g.arc(sx, sy, sr, 0, 7);
+    g.fill();
+  }
+  g.globalAlpha = 1;
+  boite(16, 16, 1168, 728, null, 28, BORD);
+
+  const portrait = async (b) => {
+    for (const v of variantes(b[3])) {
+      const i =
+        (await charge(SD + v + ".png")) ||
+        (await charge(
+          "https://wsrv.nl/?url=" + encodeURIComponent(SD.slice(8) + v + ".png") + "&output=png",
+        ));
+      if (i) return i;
+    }
+    return null;
+  };
+  const adv = {};
+  runs.forEach((r) => r.adv && (adv[r.adv] = (adv[r.adv] || 0) + 1));
+  const topAdv = Object.entries(adv)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4);
+  const [art, logo, tetes, advImgs] = await Promise.all([
+    bestRun && id(bestRun.p) ? charge(`${P}pokemon/other/official-artwork/${id(bestRun.p)}.png`) : null,
+    charge($("#menu .logo").src),
+    Promise.all(B.map(portrait)),
+    Promise.all(topAdv.map(([p]) => (id(p) ? charge(`${P}pokemon/${id(p)}.png`) : null))),
+  ]);
+
+  /* colonne du Pokémon de la meilleure run */
+  if (logo) {
+    const h = 130,
+      w = (logo.width * h) / logo.height;
+    g.drawImage(logo, 215 - w / 2, 28, w, h);
+  }
+  if (art) g.drawImage(art, 65, 160, 300, 300);
+  if (bestRun) {
+    txt(nom(bestRun.p), 215, 508, 44, "#ffffff", 360, 700, "center");
+    F(19);
+    const lt = types.map((t) => g.measureText(en ? tEn(t) : t).width + 34);
+    let tx = 215 - (lt.reduce((a, b) => a + b, 0) + 10 * (lt.length - 1)) / 2;
+    types.forEach((t, i) => {
+      const ti = TID[t];
+      boite(tx, 524, lt[i], 34, COL[ti - 1], 17);
+      txt(en ? tEn(t) : t, tx + lt[i] / 2, 547, 19, clair(ti), lt[i], 700, "center");
+      tx += lt[i] + 10;
+    });
+    S(11, 700);
+    g.textAlign = "left";
+    const lab = en ? "★ BEST RUN" : "★ MEILLEURE RUN",
+      lw = g.measureText(lab).width + 26;
+    boite(66, 164, lw, 26, "rgba(20,12,44,0.82)", 13, BORD);
+    g.fillStyle = "#f2c14a";
+    g.fillText(lab, 79, 181.5);
+  }
+
+  /* en-tête et record */
+  balle(433, 60, 10);
+  S(18, 700);
+  g.textAlign = "left";
+  g.fillStyle = "#c4a1ff";
+  g.fillText(
+    (document.querySelector("#jeux").selectedOptions[0]?.textContent || nomJeu()).toUpperCase(),
+    452,
+    66,
+    470,
+  );
+  txt(
+    dire(`Runs : ${n} · Essais au total : ${total()}`, `Runs: ${n} · Total attempts: ${total()}`),
+    1150,
+    66,
+    17,
+    DOUX,
+    450,
+    500,
+    "right",
+  );
+  dore(en ? "STATISTICS" : "STATISTIQUES", 420, 128, 46, 540);
+  txt(
+    dire(`Record : ${best} / ${B.length} boss`, `Best: ${best} / ${B.length} bosses`),
+    1150,
+    124,
+    17,
+    win ? "#f2c14a" : DOUX,
+    320,
+    600,
+    "right",
+  );
+  boite(420, 142, 730, 10, "#241a48", 5, BORD);
+  if (best) {
+    const pw = (730 * best) / B.length,
+      pr = g.createLinearGradient(420, 0, 420 + pw, 0);
+    if (win) {
+      pr.addColorStop(0, "#c98a12");
+      pr.addColorStop(1, "#ffe27a");
+    } else {
+      pr.addColorStop(0, "#5a2fd1");
+      pr.addColorStop(0.6, "#8b5cf6");
+      pr.addColorStop(1, "#d9c6ff");
+    }
+    boite(420, 142, pw, 10, pr, 5);
+  }
+
+  /* chiffres clés */
   [
-    [dire("Record", "Best"), `${best} / ${B.length}`, dire("boss", "bosses")],
+    [dire("Record", "Best"), `${best} / ${B.length}`, "boss"],
     [dire("Runs notées", "Recorded runs"), String(n), dire("essais", "attempts")],
     [dire("Moyenne", "Average"), moy, dire("boss par run", "bosses per run")],
     [dire("Victoires", "Wins"), String(wins), dire("ligue vaincue", "league beaten")],
   ].forEach((k, i) => {
-    const x = 56 + i * 274;
-    boite(x, 206, 258, 112, CARTE, 18, BORD);
-    txt(k[0].toUpperCase(), x + 18, 238, 12, LABEL, 210, 700);
-    txt(k[1], x + 18, 280, 34, "#f4f1ff", 210, 700);
-    txt(k[2], x + 18, 302, 13, DOUX, 210, 500);
+    const x = 420 + i * 185;
+    boite(x, 172, 175, 86, CARTE, 16, BORD);
+    txt(k[0].toUpperCase(), x + 87, 200, 11.5, LABEL, 160, 700, "center");
+    txt(k[1], x + 87, 234, 26, win && !i ? "#f2c14a" : "#ffffff", 160, 700, "center");
+    txt(k[2], x + 87, 252, 11.5, DOUX, 160, 500, "center");
   });
-  boite(56, 338, 1088, 56, "rgba(124,79,208,0.16)", 16, BORD);
-  txt(
-    best >= B.length
-      ? dire("Objectif : ligue vaincue, tous les boss sont battus !", "Goal: league beaten, all bosses are down!")
-      : dire(
-          `Prochain objectif : battre ${B[best][0].split(" · ")[0]} (boss n° ${best + 1} sur ${B.length}).`,
-          `Next goal: beat ${B[best][0].split(" · ")[0]} (boss ${best + 1} of ${B.length}).`,
-        ),
-    76,
-    373,
-    19,
-    "#efe9ff",
-    1040,
-    600,
-  );
-  boite(56, 414, 660, 280, CARTE, 18, BORD);
+
+  /* objectif */
+  boite(420, 272, 730, 92, CARTE, 18, BORD);
+  boite(432, 282, 72, 72, "rgba(124,79,208,0.16)", 14, BORD);
+  const cible = win ? B.length - 1 : best,
+    tete = tetes[cible];
+  if (tete) {
+    g.save();
+    g.imageSmoothingEnabled = false;
+    g.drawImage(tete, 436, 286, 64, 64);
+    g.restore();
+  }
+  txt(win ? dire("OBJECTIF", "GOAL") : dire("PROCHAIN OBJECTIF", "NEXT GOAL"), 520, 300, 12, LABEL, 560, 700);
+  if (win) {
+    dore(dire("Ligue vaincue !", "League beaten!"), 520, 334, 26, 570);
+    txt(
+      dire(`Tu as battu les ${B.length} boss de ${nomJeu()}.`, `You beat all ${B.length} bosses of ${nomJeu()}.`),
+      520,
+      356,
+      14,
+      DOUX,
+      570,
+      500,
+    );
+  } else {
+    txt(dire("Battre ", "Beat ") + B[best][0].split(" · ")[0], 520, 334, 26, "#ffffff", 570, 700);
+    txt(
+      dire(`Boss n° ${best + 1} sur ${B.length} · record actuel : ${best}`, `Boss ${best + 1} of ${B.length} · current record: ${best}`),
+      520,
+      356,
+      14,
+      DOUX,
+      570,
+      500,
+    );
+  }
+
+  /* progression des 12 dernières runs */
+  boite(420, 378, 360, 192, CARTE, 18, BORD);
   txt(
     dire("Progression des 12 dernières runs", "Last 12 runs progress").toUpperCase(),
-    76,
-    446,
-    12,
+    440,
+    406,
+    11.5,
     LABEL,
-    400,
+    230,
     700,
   );
+  txt(dire(`Record : ${best} / ${B.length}`, `Best: ${best} / ${B.length}`), 760, 406, 11.5, DOUX, 140, 600, "right");
   const l = [...runs].sort((a, b) => a.num - b.num).slice(-12),
-    sx = 82,
-    sw = 608,
-    sy = 664,
-    sh = 186,
-    bw = Math.min(34, sw / Math.max(1, l.length) - 8);
+    sx = 440,
+    sw = 320,
+    sy = 552,
+    sh = 110,
+    bw = Math.min(26, sw / Math.max(1, l.length) - 7);
   g.strokeStyle = "rgba(170,140,255,0.18)";
   g.lineWidth = 1;
   for (let i = 0; i <= 3; i++) {
@@ -797,33 +992,67 @@ async function imageStats() {
     g.stroke();
   }
   l.forEach((r, i) => {
-    const x = sx + i * (sw / Math.max(1, l.length)) + (sw / Math.max(1, l.length) - bw) / 2,
+    const slot = sw / Math.max(1, l.length),
+      x = sx + i * slot + (slot - bw) / 2,
       h = Math.max(4, (r.n / B.length) * sh),
       gr2 = g.createLinearGradient(0, sy - h, 0, sy);
     gr2.addColorStop(0, r.n == B.length ? "#f2c14a" : "#a78bfa");
     gr2.addColorStop(1, "#4b2a9e");
     g.fillStyle = gr2;
     g.beginPath();
-    g.roundRect(x, sy - h, bw, h, 6);
+    g.roundRect(x, sy - h, bw, h, 5);
     g.fill();
   });
-  txt(dire(`Record : ${best} / ${B.length}`, `Best: ${best} / ${B.length}`), 696, 446, 12, DOUX, 300, 600, "right");
-  boite(732, 414, 412, 280, CARTE, 18, BORD);
-  txt(dire("Ce qui te bat le plus", "What beats you most").toUpperCase(), 752, 446, 12, LABEL, 370, 700);
-  const adv = {};
-  runs.forEach((r) => r.adv && (adv[r.adv] = (adv[r.adv] || 0) + 1));
-  const topAdv = Object.entries(adv)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 4);
+
+  /* ce qui te bat le plus */
+  boite(795, 378, 355, 192, CARTE, 18, BORD);
+  txt(dire("Ce qui te bat le plus", "What beats you most").toUpperCase(), 815, 406, 11.5, LABEL, 280, 700);
   if (topAdv.length)
     topAdv.forEach(([p, k], i) => {
-      txt(`${i + 1}. ${en ? EN[id(p) - 1] || p : p}`, 752, 486 + i * 34, 18, "#eef0fa", 280, 600);
-      txt(`× ${k}`, 1122, 486 + i * 34, 17, "#f2c14a", 80, 700, "right");
+      const y = 430 + i * 33,
+        im = advImgs[i];
+      if (im) {
+        g.save();
+        g.imageSmoothingEnabled = false;
+        g.drawImage(im, 812, y - 4, 30, 30);
+        g.restore();
+      }
+      txt(`${i + 1}. ${nom(p)}`, im ? 850 : 815, y + 17, 17, "#eef0fa", 220, 600);
+      txt(`× ${k}`, 1130, y + 17, 17, "#f2c14a", 50, 700, "right");
     });
-  else txt(dire("Aucune défaite notée.", "No defeat recorded."), 752, 488, 17, DOUX, 360);
-  txt(dire("Runs : ", "Runs: ") + n + " · " + dire("Essais au total : ", "Total attempts: ") + total(), 752, 628, 15, DOUX, 370, 500);
-  txt(dire("Jeu : ", "Game: ") + nomJeu(), 752, 656, 15, DOUX, 370, 500);
-  txt("Kaizo Atlas", 56, 728, 16, "#c4a1ff", 200, 700);
+  else txt(dire("Aucune défaite notée.", "No defeat recorded."), 815, 450, 16, DOUX, 320);
+
+  /* parcours des boss : coloration selon le record */
+  S(13, 700);
+  g.textAlign = "left";
+  g.fillStyle = LABEL;
+  g.fillText(en ? "PATH" : "PARCOURS", 48, 592, 300);
+  const parLigne = Math.min(22, Math.max(14, B.length)),
+    lignes = Math.ceil(B.length / parLigne),
+    pas = 1104 / parLigne,
+    taille = Math.min(pas, lignes > 1 ? 40 : 50);
+  tetes.forEach((t, i) => {
+    const px = 48 + (i % parLigne) * pas,
+      py = 596 + Math.floor(i / parLigne) * (taille + 2);
+    g.save();
+    g.globalAlpha = i < best ? 1 : 0.22;
+    if (t) {
+      if (i >= best) g.filter = "grayscale(1)";
+      g.imageSmoothingEnabled = false;
+      g.drawImage(t, px, py, taille, taille);
+    } else {
+      g.fillStyle = i < best ? "#7a4de0" : "#2a2148";
+      g.beginPath();
+      g.arc(px + taille / 2, py + taille / 2, taille * 0.36, 0, 7);
+      g.fill();
+      g.fillStyle = i < best ? "#ffffff" : "#b8b0d0";
+      g.font = "700 15px Outfit,system-ui,sans-serif";
+      g.textAlign = "center";
+      g.fillText(i + 1, px + taille / 2, py + taille / 2 + 5);
+    }
+    g.restore();
+  });
+  txt("Kaizo Atlas", 48, 728, 16, "#c4a1ff", 200, 700);
   txt(
     en
       ? "Unofficial · Pokémon © Nintendo / Game Freak / The Pokémon Company"
@@ -836,6 +1065,10 @@ async function imageStats() {
     500,
     "right",
   );
+  return c;
+}
+async function imageStats() {
+  const c = await dessinerStats();
   await new Promise((ok) =>
     c.toBlob((b) => {
       const a = document.createElement("a");
@@ -5280,7 +5513,7 @@ render();
   );
   add("Onglet Membres réservé aux membres connectés.=Members tab is for signed-in members only.");
   add(
-    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.|Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.=Sync runs with your account: upload and find your logbook on all your devices.|Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).=Bingo: history of past weeks and status of your submissions (pending or verified).|Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.=My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score.|Statistiques : objectif du prochain boss et image de tes statistiques à partager.=Stats: next boss goal and a stats image to share.|Chercher un Pokémon, un lieu, un dresseur=Search a Pokémon, a place, a trainer|Tous les résultats=All results|Victoires=Wins|Sans victoire=Without a win|Trier=Sort|Résultat=Result|Du meilleur au moins bon=Best to worst|Essai le plus récent=Newest attempt|Essai le plus ancien=Oldest attempt|Réinitialiser=Reset|Semaines passées=Past weeks|Les champions et leur grille.=Winners and their grid.",
+    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.|Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.=Sync runs with your account: upload and find your logbook on all your devices.|Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).=Bingo: history of past weeks and status of your submissions (pending or verified).|Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.=My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score.|Statistiques : objectif du prochain boss et image de tes statistiques à partager.=Stats: next boss goal and a stats image to share.|Statistiques : image repensée dans le style des fiches de run.=Stats: new image in the style of the run cards.|Chercher un Pokémon, un lieu, un dresseur=Search a Pokémon, a place, a trainer|Tous les résultats=All results|Victoires=Wins|Sans victoire=Without a win|Trier=Sort|Résultat=Result|Du meilleur au moins bon=Best to worst|Essai le plus récent=Newest attempt|Essai le plus ancien=Oldest attempt|Réinitialiser=Reset|Semaines passées=Past weeks|Les champions et leur grille.=Winners and their grid.",
   );
   add(
     "Rouge / Bleu / Jaune=Red / Blue / Yellow|Or / Argent / Cristal=Gold / Silver / Crystal|Rouge Feu / Vert Feuille=FireRed / LeafGreen|Émeraude=Emerald|Platine=Platinum|Or HeartGold / Argent SoulSilver=HeartGold / SoulSilver|Noir / Blanc=Black / White|Noir 2 / Blanc 2=Black 2 / White 2|Rubis Oméga / Saphir Alpha=Omega Ruby / Alpha Sapphire|Soleil / Lune et Ultra=Sun / Moon and Ultra",
