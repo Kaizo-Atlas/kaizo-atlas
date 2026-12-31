@@ -2,22 +2,6 @@
 const ALL = ["Bulbizarre", "Herbizarre", "Florizarre", "Salamèche", "Reptincel", "Dracaufeu", "Carapuce", "Carabaffe", "Tortank", "Chenipan", "Chrysacier", "Papilusion", "Aspicot", "Coconfort", "Dardargnan", "Roucool", "Roucoups", "Roucarnage", "Rattata", "Rattatac", "Piafabec", "Rapasdepic", "Abo", "Arbok", "Pikachu", "Raichu", "Sabelette", "Sablaireau", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Mélofée", "Mélodelfe", "Goupix", "Feunard", "Rondoudou", "Grodoudou", "Nosferapti", "Nosferalto", "Mystherbe", "Ortide", "Rafflesia", "Paras", "Parasect", "Mimitoss", "Aéromite", "Taupiqueur", "Triopikeur", "Miaouss", "Persian", "Psykokwak", "Akwakwak", "Férosinge", "Colossinge", "Caninos", "Arcanin", "Ptitard", "Têtarte", "Tartard", "Abra", "Kadabra", "Alakazam", "Machoc", "Machopeur", "Mackogneur", "Chétiflor", "Boustiflor", "Empiflor", "Tentacool", "Tentacruel", "Racaillou", "Gravalanch", "Grolem", "Ponyta", "Galopa", "Ramoloss", "Flagadoss", "Magnéti", "Magnéton", "Canarticho", "Doduo", "Dodrio", "Otaria", "Lamantine", "Tadmorv", "Grotadmorv", "Kokiyas", "Crustabri", "Fantominus", "Spectrum", "Ectoplasma", "Onix", "Soporifik", "Hypnomade", "Krabby", "Krabboss", "Voltorbe", "Électrode", "Noeunoeuf", "Noadkoko", "Osselait", "Ossatueur", "Kicklee", "Tygnon", "Excelangue", "Smogo", "Smogogo", "Rhinocorne", "Rhinoféros", "Leveinard", "Saquedeneu", "Kangourex", "Hypotrempe", "Hypocéan", "Poissirène", "Poissoroy", "Stari", "Staross", "M. Mime", "Insécateur", "Lippoutou", "Élektek", "Magmar", "Scarabrute", "Tauros", "Magicarpe", "Léviator", "Lokhlass", "Métamorph", "Évoli", "Aquali", "Voltali", "Pyroli", "Porygon", "Amonita", "Amonistar", "Kabuto", "Kabutops", "Ptéra", "Ronflex", "Artikodin", "Électhor", "Sulfura", "Minidraco", "Draco", "Dracolosse", "Mewtwo", "Mew", "Germignon", "Macronium", "Méganium", "Héricendre", "Feurisson", "Typhlosion", "Kaiminus", "Crocrodil", "Aligatueur", "Fouinette", "Fouinar", "Hoothoot", "Noarfang", "Coxy", "Coxyclaque", "Mimigal", "Migalos", "Nostenfer", "Loupio", "Lanturn", "Pichu", "Mélo", "Toudoudou", "Togepi", "Togetic", "Natu", "Xatu", "Wattouat", "Lainergie", "Pharamp", "Joliflor", "Marill", "Azumarill", "Simularbre", "Tarpaud", "Granivol", "Floravol", "Cotovol", "Capumain", "Tournegrin", "Héliatronc", "Yanma", "Axoloto", "Maraiste", "Mentali", "Noctali", "Cornèbre", "Roigada", "Feuforêve", "Zarbi", "Qulbutoké", "Girafarig", "Pomdepik", "Foretress", "Insolourdo", "Scorplane", "Steelix", "Snubbull", "Granbull", "Qwilfish", "Cizayox", "Caratroc", "Scarhino", "Farfuret", "Teddiursa", "Ursaring", "Limagma", "Volcaropod", "Marcacrin", "Cochignon", "Corayon", "Rémoraid", "Octillery", "Cadoizo", "Démanta", "Airmure", "Malosse", "Démolosse", "Hyporoi", "Phanpy", "Donphan", "Porygon2", "Cerfrousse", "Queulorior", "Debugant", "Kapoera", "Lippouti", "Élekid", "Magby", "Écrémeuh", "Leuphorie", "Raikou", "Entei", "Suicune", "Embrylex", "Ymphect", "Tyranocif", "Lugia", "Ho-Oh", "Celebi", "Arcko", "Massko", "Jungko", "Poussifeu", "Galifeu", "Braségali", "Gobou", "Flobio", "Laggron", "Medhyèna", "Grahyèna", "Zigzaton", "Linéon", "Chenipotte", "Armulys", "Charmillon", "Blindalys", "Papinox", "Nénupiot", "Lombre", "Ludicolo", "Grainipiot", "Pifeuil", "Tengalice", "Nirondelle", "Hélédelle", "Goélise", "Bekipan", "Tarsal", "Kirlia", "Gardevoir", "Arakdo", "Maskadra", "Balignon", "Chapignon", "Parecool", "Vigoroth", "Monaflèmit", "Ningale", "Ninjask", "Munja", "Chuchmur", "Ramboum", "Brouhabam", "Makuhita", "Hariyama", "Azurill", "Tarinor", "Skitty", "Delcatty", "Ténéfix", "Mysdibule", "Galekid", "Galegon", "Galeking", "Méditikka", "Charmina", "Dynavolt", "Élecsprint", "Posipi", "Négapi", "Muciole", "Lumivole", "Rosélia", "Gloupti", "Avaltout", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Chamallot", "Camérupt", "Chartor", "Spoink", "Groret", "Spinda", "Kraknoix", "Vibraninf", "Libégon", "Cacnea", "Cacturne", "Tylton", "Altaria", "Mangriff", "Séviper", "Séléroc", "Solaroc", "Barloche", "Barbicha", "Écrapince", "Colhomard", "Balbuto", "Kaorine", "Lilia", "Vacilys", "Anorith", "Armaldo", "Barpau", "Milobellus", "Morphéo", "Kecleon", "Polichombr", "Branette", "Skelénox", "Téraclope", "Tropius", "Éoko", "Absol", "Okéoké", "Stalgamin", "Oniglali", "Obalie", "Phogleur", "Kaimorse", "Coquiperl", "Serpang", "Rosabyss", "Relicanth", "Lovdisc", "Draby", "Drackhaus", "Drattak", "Terhal", "Métang", "Métalosse", "Regirock", "Regice", "Registeel", "Latias", "Latios", "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys", "Tortipouss", "Boskara", "Torterra", "Ouisticram", "Chimpenfeu", "Simiabraz", "Tiplouf", "Prinplouf", "Pingoléon", "Étourmi", "Étourvol", "Étouraptor", "Keunotor", "Castorno", "Crikzik", "Mélokrik", "Lixy", "Luxio", "Luxray", "Rozbouton", "Roserade", "Kranidos", "Charkos", "Dinoclier", "Bastiodon", "Cheniti", "Cheniselle", "Papilord", "Apitrini", "Apireine", "Pachirisu", "Mustébouée", "Mustéflott", "Ceribou", "Ceriflor", "Sancoki", "Tritosor", "Capidextre", "Baudrive", "Grodrive", "Laporeille", "Lockpin", "Magirêve", "Corboss", "Chaglam", "Chaffreux", "Korillon", "Moufouette", "Moufflair", "Archéomire", "Archéodong", "Manzaï", "Mime Jr.", "Ptiravi", "Pijako", "Spiritomb", "Griknot", "Carmache", "Carchacrok", "Goinfrex", "Riolu", "Lucario", "Hippopotas", "Hippodocus", "Rapion", "Drascore", "Cradopaud", "Coatox", "Vortente", "Écayon", "Luminéon", "Babimanta", "Blizzi", "Blizzaroi", "Dimoret", "Magnézone", "Coudlangue", "Rhinastoc", "Bouldeneu", "Élekable", "Maganon", "Togekiss", "Yanmega", "Phyllali", "Givrali", "Scorvol", "Mammochon", "Porygon-Z", "Gallame", "Tarinorme", "Noctunoir", "Momartik", "Motisma", "Créhelf", "Créfollet", "Créfadet", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus", "Victini", "Vipélierre", "Lianaja", "Majaspic", "Gruikui", "Grotichon", "Roitiflam", "Moustillon", "Mateloutre", "Clamiral", "Ratentif", "Miradar", "Ponchiot", "Ponchien", "Mastouffe", "Chacripan", "Léopardus", "Feuillajou", "Feuiloutan", "Flamajou", "Flamoutan", "Flotajou", "Flotoutan", "Munna", "Mushana", "Poichigeon", "Colombeau", "Déflaisan", "Zébibron", "Zéblitz", "Nodulithe", "Géolithe", "Gigalithe", "Chovsourir", "Rhinolove", "Rototaupe", "Minotaupe", "Nanméouïe", "Charpenti", "Ouvrifier", "Bétochef", "Tritonde", "Batracné", "Crapustule", "Judokrak", "Karaclée", "Larveyette", "Couverdure", "Manternel", "Venipatte", "Scobolide", "Brutapode", "Doudouvet", "Farfaduvet", "Chlorobule", "Fragilady", "Bargantua", "Mascaïman", "Escroco", "Crocorible", "Darumarond", "Darumacho", "Maracachi", "Crabicoque", "Crabaraque", "Baggiguane", "Baggaïd", "Cryptéro", "Tutafeh", "Tutankafer", "Carapagos", "Mégapagos", "Arkéapti", "Aéroptéryx", "Miamiasme", "Miasmax", "Zorua", "Zoroark", "Chinchidou", "Pashmilla", "Scrutella", "Mesmérella", "Sidérella", "Nucléos", "Méios", "Symbios", "Couaneton", "Lakmécygne", "Sorbébé", "Sorboul", "Sorbouboul", "Vivaldaim", "Haydaim", "Emolga", "Carabing", "Lançargot", "Trompignon", "Gaulet", "Viskuse", "Moyade", "Mamanbo", "Statitik", "Mygavolt", "Grindur", "Noacier", "Tic", "Clic", "Cliticlic", "Anchwatt", "Lampéroie", "Ohmassacre", "Lewsor", "Neitram", "Funécire", "Mélancolux", "Lugulabre", "Coupenotte", "Incisache", "Tranchodon", "Polarhume", "Polagriffe", "Hexagel", "Escargaume", "Limaspeed", "Limonde", "Kungfouine", "Shaofouine", "Drakkarmin", "Gringolem", "Golemastoc", "Scalpion", "Scalproie", "Frison", "Furaiglon", "Gueriaigle", "Vostourno", "Vaututrice", "Aflamanoir", "Fermite", "Solochi", "Diamat", "Trioxhydre", "Pyronille", "Pyrax", "Cobaltium", "Terrakium", "Viridium", "Boréas", "Fulguris", "Reshiram", "Zekrom", "Démétéros", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Marisson", "Boguérisse", "Blindépique", "Feunnec", "Roussil", "Goupelin", "Grenousse", "Croâporal", "Amphinobi", "Sapereau", "Excavarenne", "Passerouge", "Braisillon", "Flambusard", "Lépidonille", "Pérégrain", "Prismillon", "Hélionceau", "Némélios", "Flabébé", "Floette", "Florges", "Cabriolaine", "Chevroum", "Pandespiègle", "Pandarbare", "Couafarel", "Psystigri", "Mistigrix", "Monorpale", "Dimoclès", "Exagide", "Fluvetin", "Cocotine", "Sucroquin", "Cupcanaille", "Sepiatop", "Sepiatroce", "Opermine", "Golgopathe", "Venalgue", "Kravarech", "Flingouste", "Gamblast", "Galvaran", "Iguolta", "Ptyranidur", "Rexillius", "Amagara", "Dragmara", "Nymphali", "Brutalibré", "Dedenne", "Strassie", "Mucuscule", "Colimucus", "Muplodocus", "Trousselin", "Brocélôme", "Desséliande", "Pitrouille", "Banshitrouye", "Grelaçon", "Séracrawl", "Sonistrelle", "Bruyverne", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Brindibou", "Efflèche", "Archéduc", "Flamiaou", "Matoufeu", "Félinferno", "Otaquin", "Otarlette", "Oratoria", "Picassaut", "Piclairon", "Bazoucan", "Manglouton", "Argouste", "Larvibule", "Chrysapile", "Lucanon", "Crabagarre", "Crabominable", "Plumeline", "Bombydou", "Rubombelle", "Rocabot", "Lougaroc", "Froussardine", "Vorastérie", "Prédastérie", "Tiboudet", "Bourrinos", "Araqua", "Tarenbulle", "Mimantis", "Floramantis", "Spododo", "Lampignon", "Tritox", "Malamandre", "Nounourson", "Chelours", "Croquine", "Candine", "Sucreine", "Guérilande", "Gouroutan", "Quartermac", "Sovkipou", "Sarmuraï", "Bacabouh", "Trépassable", "Concombaffe", "Type:0", "Silvallié", "Météno", "Dodoala", "Boumata", "Togedemaru", "Mimiqui", "Denticrisse", "Draïeul", "Sinistrail", "Bébécaille", "Écaïd", "Ékaïser", "Tokorico", "Tokopiyon", "Tokotoro", "Tokopisco", "Cosmog", "Cosmovum", "Solgaleo", "Lunala", "Zéroïd", "Mouscoto", "Cancrelove", "Câblifère", "Bamboiselle", "Katagami", "Engloutyran", "Necrozma", "Magearna", "Marshadow", "Vémini", "Mandrillon", "Ama-Ama", "Pierroteknik", "Zeraora"];
 // boss : sprite:nom:lieu:type (a arène, g équipe ennemie, x ligue ou final)
 const G = {
-  rbj: {
-    nom: "Rouge / Bleu / Jaune",
-    dir: "generation-i/red-blue/transparent",
-    max: 151,
-    r: [[1, 25]],
-    b: "brock-gen1:Pierre:Argenta:a,misty-gen1:Ondine:Azuria:a,ltsurge-gen1:Major Bob:Carmin:a,erika-gen1:Erika:Céladopole:a,koga-gen1:Koga:Parmanie:a,sabrina-gen1:Morgane:Safrania:a,blaine-gen1:Auguste:Cramois’Île:a,giovanni-gen1:Giovanni:Jadielle:a,lorelei-gen1:Olga:Conseil 4:x,bruno-gen1:Aldo:Conseil 4:x,agatha-gen1:Agatha:Conseil 4:x,lance-gen1:Peter:Conseil 4:x,blue-gen1:Rival:Maître:x",
-    l: "Bourg Palette,Jadielle,Argenta,Azuria,Carmin sur Mer,Lavanville,Céladopole,Parmanie,Safrania,Cramois’Île,Forêt de Jade,Mont Sélénite,Tour Pokémon,Repaire Rocket,Sylphe SARL,Route Victoire,Plateau Indigo",
-  },
-  oac: {
-    nom: "Or / Argent / Cristal",
-    dir: "generation-ii/crystal/transparent",
-    max: 251,
-    r: [[1, 46]],
-    b: "falkner-gen2:Albert:Mauville:a,bugsy-gen2:Hector:Écorcia:a,whitney-gen2:Blanche:Doublonville:a,morty-gen2:Mortimer:Rosalia:a,chuck-gen2:Chuck:Irisia:a,jasmine-gen2:Jasmine:Oliville:a,pryce-gen2:Frédo:Acajou:a,clair-gen2:Sandra:Ébènelle:a,will-gen2:Clément:Conseil 4:x,koga-gen2:Koga:Conseil 4:x,bruno-gen2:Aldo:Conseil 4:x,karen-gen2:Marion:Conseil 4:x,lance-gen2:Peter:Maître:x,ltsurge-gen2:Major Bob:Carmin:a,sabrina-gen2:Morgane:Safrania:a,erika-gen2:Erika:Céladopole:a,janine-gen2:Jeannine:Parmanie:a,misty-gen2:Ondine:Azuria:a,brock-gen2:Pierre:Argenta:a,blaine-gen2:Auguste:Îles Écume:a,blue-gen2:Blue:Jadielle:a,red-gen2:Red:Mont Argenté:x",
-    l: "Bourg Geon,Mauville,Écorcia,Doublonville,Rosalia,Irisia,Oliville,Acajou,Ébènelle,Tour Radio,Route Victoire,Mont Argenté",
-  },
   xy: {
     nom: "X / Y",
     dir: "generation-vi/x-y",
@@ -142,6 +126,34 @@ try {
 } catch (e) {
   canSave = false;
 }
+/* jeux retirés : noms et nombre de boss pour les runs déjà publiées */
+const ANCIENS = {
+    rbj: { nom: "Rouge / Bleu / Jaune", en: "Red / Blue / Yellow", boss: 13 },
+    oac: { nom: "Or / Argent / Cristal", en: "Gold / Silver / Crystal", boss: 22 },
+  },
+  infoJeu = (k) => (Object.hasOwn(G, k) ? G[k] : ANCIENS[k] || null),
+  nomJeuDB = (k) => {
+    const j = infoJeu(k);
+    if (!j) return k;
+    return j.en ? dire(j.nom, j.en) : j.nom;
+  },
+  nbBoss = (k) => {
+    const j = infoJeu(k);
+    return j ? (j.b ? j.b.split(",").length : j.boss) : 0;
+  };
+const STATS = [
+    ["hp", "PV", "HP"],
+    ["atk", "ATQ", "ATK"],
+    ["def", "DÉF", "DEF"],
+    ["spa", "ATQ SP", "SP.ATK"],
+    ["spd", "DÉF SP", "SP.DEF"],
+    ["spe", "VIT", "SPE"],
+  ],
+  IVS = [
+    ["max", "iv_max"],
+    ["moyen", "iv_moy"],
+    ["min", "iv_min"],
+  ];
 const propre = (r) => {
   const o = {};
   for (const k of [
@@ -168,6 +180,47 @@ const propre = (r) => {
   o.n = Math.min(B.length, Math.max(0, Math.floor(+(r && r.n)) || 0));
   o.num = Math.max(0, Math.floor(+(r && r.num)) || 0);
   o.dur = Math.max(0, Math.floor(+(r && r.dur)) || 0) || "";
+  if (r && r.stats && typeof r.stats === "object") {
+    const st = {};
+    let ok = true;
+    for (const [k] of STATS) {
+      const v = Math.floor(+r.stats[k]);
+      if (!(v > 0 && v < 1000)) {
+        ok = false;
+        break;
+      }
+      st[k] = v;
+    }
+    if (ok) o.stats = st;
+  }
+  if (r && r.iv && typeof r.iv === "object") {
+    const r1 = (x) => Math.round(x * 10) / 10,
+      iv = {};
+    let ok = true;
+    for (const k of ["min", "moyen", "max"]) {
+      const v = r1(+r.iv[k]);
+      if (!(v >= 0 && v <= 31)) {
+        ok = false;
+        break;
+      }
+      iv[k] = v;
+    }
+    const total = Math.round(+r.iv.total),
+      qualite = Math.round(+r.iv.qualite);
+    if (
+      ok &&
+      iv.min <= iv.moyen &&
+      iv.moyen <= iv.max &&
+      total >= 0 &&
+      total <= 186 &&
+      qualite >= 0 &&
+      qualite <= 100
+    ) {
+      iv.total = total;
+      iv.qualite = qualite;
+      o.iv = iv;
+    }
+  }
   return o;
 };
 runs = Array.isArray(runs) ? runs.map(propre) : [];
@@ -239,8 +292,6 @@ const LV = {
   emeraude: "15,19,24,25,29,31,33,42,43,46,49,51,53,55,58,78",
   nb: "14,20,23,27,31,35,39,43,50,50,50,50,52,54",
   n2b2: "13,18,24,30,33,39,48,51,52,58,58,58,58,59",
-  rbj: "14,21,24,29,43,43,47,50,56,58,60,62,65",
-  oac: "9,16,20,25,30,35,31,40,42,44,46,47,50,46,48,46,39,47,44,50,58,81",
   xy: "12,25,32,34,37,42,48,49,59,65,65,65,65,68",
 };
 const niv = (i) => {
@@ -301,6 +352,29 @@ const dernier = (r) =>
   r.n
     ? `<span class="last">${face(r.n - 1)}<span><small>Dernier battu</small><br>${B[r.n - 1][0].split(" · ")[0]}</span></span>`
     : `<span class="last"><small>Aucun boss battu</small></span>`;
+function verdictIV(m) {
+  if (m >= 24) return { classe: "top", nom: dire("Excellent", "Excellent"), texte: dire("Excellent. Très au-dessus de la moyenne aléatoire (15,5), à garder.", "Excellent. Far above the random average (15.5), keep it.") };
+  if (m >= 18) return { classe: "bon", nom: dire("Très bon", "Very good"), texte: dire("Très bon. Au-dessus de la moyenne aléatoire (15,5), à garder.", "Very good. Above the random average (15.5), keep it.") };
+  if (m >= 12) return { classe: "moyen", nom: dire("Correct", "Okay"), texte: dire("Correct. Proche de la moyenne aléatoire (15,5).", "Okay. Close to the random average (15.5).") };
+  if (m >= 8) return { classe: "faible", nom: dire("Moyen", "Average"), texte: dire("Moyen. En dessous de la moyenne aléatoire (15,5), à surveiller.", "Average. Below the random average (15.5), keep an eye on it.") };
+  return { classe: "mauvais", nom: dire("Faible", "Weak"), texte: dire("Faible. Bien en dessous de la moyenne aléatoire (15,5).", "Weak. Well below the random average (15.5).") };
+}
+function ficheStats(r) {
+  const st = r.stats,
+    iv = r.iv;
+  if (!st && !iv) return "";
+  let h = `<div class="fstats" title="${esc(dire("IV estimés avec 0 EV (règle Kaizo IronMON), stats de base de la run", "Estimated IVs with 0 EV (Kaizo IronMON rule), base stats of the run"))}">`;
+  if (st)
+    h += `<div class="fs-grid">${STATS.map(
+      ([k, fr, en]) => `<div class="fs-cell"><small>${dire(fr, en)}</small><b>${esc(st[k])}</b></div>`,
+    ).join("")}</div>`;
+  if (iv) {
+    const v = verdictIV(iv.moyen);
+    h += `<div class="fs-iv"><div class="fs-ivcards"><div><small>IV max</small><b>${iv.max.toFixed(1)}</b><span>${dire("borne haute", "upper bound")}</span></div><div><small>IV moyen</small><b>${iv.moyen.toFixed(1)}</b><span>/ 31 max</span></div><div><small>IV min</small><b>${iv.min.toFixed(1)}</b><span>${dire("borne basse", "lower bound")}</span></div></div><small class="fs-sum">Σ IV total : <b>${iv.total}</b> · ${dire("Qualité globale", "Overall quality")} : <b>${iv.qualite}%</b></small><div class="fs-verdict ${v.classe}">${esc(v.texte)}</div></div>`;
+  }
+  h += "</div>";
+  return h;
+}
 function fiche(r, rang, sans, cl = "") {
   
   const bloc = (t, c) => `<div class="info"><small>${t}</small><div>${c}</div></div>`,
@@ -319,7 +393,7 @@ function fiche(r, rang, sans, cl = "") {
       .map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(v) : "–"}</dd>`)
       .join("")}</dl>`,
   )}</div>
-<div><div class="infos">${win ? bloc("Résultat", "<b>Victoire !</b>") : bloc("Lieu de la défaite", esc(r.lieu)) + bloc("Dresseur", esc(r.dres)) + bloc("Battu par", `${img(r.adv, "mini")} ${esc(r.adv)}`)}</div>${bloc("Capacités", attaques(r))}</div></div>
+<div><div class="infos">${win ? bloc("Résultat", "<b>Victoire !</b>") : bloc("Lieu de la défaite", esc(r.lieu)) + bloc("Dresseur", esc(r.dres)) + bloc("Battu par", `${img(r.adv, "mini")} ${esc(r.adv)}`)}</div>${bloc("Capacités", attaques(r))}${r.stats || r.iv ? bloc(dire("Stats & IV", "Stats & IV"), ficheStats(r)) : ""}</div></div>
 ${r.note ? bloc("Récit", esc(r.note)) : ""}<div class="info"><small>Parcours</small>${strip(r.n)}</div>
 ${/^https?:\/\//i.test(r.video || "") ? `<p><a href="${esc(r.video)}" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo</a></p>` : ""}
 ${
@@ -521,8 +595,6 @@ function render() {
         .join("")}</table>`
     : "Les statistiques apparaîtront après ta première run.";
   $("#cmp").innerHTML = `<table><tr><th>Jeu</th><th>Record</th><th>Avancée</th></tr>${[
-    "rbj",
-    "oac",
     "rfvf",
     "emeraude",
     "platine",
@@ -580,6 +652,42 @@ f.onsubmit = (e) => {
     $("#err").textContent = "Il faut avoir battu au moins le premier champion pour enregistrer une run.";
     return;
   }
+  const txt = (v) => String(v ?? "").trim(),
+    stKeys = STATS.map(([k]) => [k, "st_" + k]),
+    stRaw = stKeys.map(([, k]) => txt(r[k])),
+    ivRaw = IVS.map(([, k]) => txt(r[k]));
+  if (stRaw.some(Boolean)) {
+    const v = stRaw.map(Number);
+    if (stRaw.some((x) => !x) || v.some((x) => !Number.isInteger(x) || x < 1 || x > 999)) {
+      $("#err").textContent = dire(
+        "Complète les 6 stats (nombres entiers de 1 à 999) ou laisse-les vides.",
+        "Fill in all 6 stats (whole numbers from 1 to 999) or leave them empty.",
+      );
+      return;
+    }
+    r.stats = Object.fromEntries(stKeys.map(([k], i) => [k, v[i]]));
+  }
+  if (ivRaw.some(Boolean)) {
+    const v = ivRaw.map(Number);
+    if (ivRaw.some((x) => !x) || v.some((x) => !Number.isFinite(x) || x < 0 || x > 31)) {
+      $("#err").textContent = dire(
+        "Complète les 3 IV (de 0 à 31) ou laisse-les vides.",
+        "Fill in all 3 IVs (from 0 to 31) or leave them empty.",
+      );
+      return;
+    }
+    const [max, moyen, min] = v.map((x) => Math.round(x * 10) / 10);
+    if (min > moyen || moyen > max) {
+      $("#err").textContent = dire(
+        "IV : le minimum doit être inférieur ou égal au moyen, et le moyen au maximum.",
+        "IVs: minimum must be lower than or equal to average, and average to maximum.",
+      );
+      return;
+    }
+    const total = Math.round(moyen * 6);
+    r.iv = { min, moyen, max, total, qualite: Math.round((total / 186) * 100) };
+  }
+  for (const [, k] of [...stKeys, ...IVS]) delete r[k];
   const old = runs.findIndex((x) => x.num == edit);
   r.num = old < 0 ? total() + 1 : edit;
   if (old < 0) setTotal(r.num);
@@ -625,6 +733,8 @@ $("#list").onclick = (e) => {
       "seed",
     ])
       f[k].value = k == "n" ? r[k] || "" : r[k] || "";
+    for (const [k] of STATS) f["st_" + k].value = r.stats ? r.stats[k] : "";
+    for (const [k, n] of IVS) f[n].value = r.iv ? r.iv[k] : "";
     f.n.onchange();
     f.n.required = r.n > 0;
     $("#go").textContent = "Enregistrer les changements";
@@ -700,7 +810,7 @@ function extras() {
 /* Version 2.1 : objectif du prochain boss et image des statistiques */
 const nomJeu = () =>
   document.documentElement.lang == "en"
-    ? { rbj: "Red / Blue / Yellow", oac: "Gold / Silver / Crystal", rfvf: "FireRed / LeafGreen", emeraude: "Emerald", platine: "Platinum", hgss: "HeartGold / SoulSilver", nb: "Black / White", n2b2: "Black 2 / White 2", xy: "X / Y", rosa: "Omega Ruby / Alpha Sapphire", usul: "Sun / Moon and Ultra" }[jeu] || J.nom
+    ? { rfvf: "FireRed / LeafGreen", emeraude: "Emerald", platine: "Platinum", hgss: "HeartGold / SoulSilver", nb: "Black / White", n2b2: "Black 2 / White 2", xy: "X / Y", rosa: "Omega Ruby / Alpha Sapphire", usul: "Sun / Moon and Ultra" }[jeu] || J.nom
     : J.nom;
 function objectifStats() {
   const z = $("#objectif");
@@ -1206,10 +1316,15 @@ function statsPlus() {
       btn.onclick = () => {
         const L = [...runs].sort((a, b) => a.num - b.num),
           head = dire(
-            "Essai;Pokémon;Boss battus;Total boss;Niveau;Talent;Nature;Type 1;Type 2;Route ou lieu;Dresseur;Battu par;Récit;Durée (min);Seed;Date;Lien vidéo",
-            "Attempt;Pokémon;Bosses beaten;Total bosses;Level;Ability;Nature;Type 1;Type 2;Route or place;Trainer;Beaten by;Story;Duration (min);Seed;Date;Video link",
+            "Essai;Pokémon;Boss battus;Total boss;Niveau;Talent;Nature;Type 1;Type 2;Route ou lieu;Dresseur;Battu par;Récit;Durée (min);Seed;Date;Lien vidéo;PV;ATQ;DÉF;ATQ SP;DÉF SP;VIT;IV max;IV moyen;IV min;Total IV;Qualité IV (%)",
+            "Attempt;Pokémon;Bosses beaten;Total bosses;Level;Ability;Nature;Type 1;Type 2;Route or place;Trainer;Beaten by;Story;Duration (min);Seed;Date;Video link;HP;ATK;DEF;SP.ATK;SP.DEF;SPE;IV max;IV avg;IV min;Total IV;IV quality (%)",
           ),
           cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`,
+          statsCsv = (r) => {
+            const st = r.stats || {},
+              iv = r.iv || {};
+            return [st.hp, st.atk, st.def, st.spa, st.spd, st.spe, iv.max, iv.moyen, iv.min, iv.total, iv.qualite];
+          },
           lines = [
             head,
             ...L.map((r) =>
@@ -1231,6 +1346,7 @@ function statsPlus() {
                 r.seed,
                 r.date ? new Date(r.date).toLocaleDateString(en ? "en-US" : "fr-FR") : "",
                 r.video,
+                ...statsCsv(r),
               ]
                 .map(cell)
                 .join(";"),
@@ -1268,8 +1384,6 @@ function view() {
   window.scrollTo && scrollTo(0, 0);
 }
 $("#jeux").innerHTML = [
-  "rbj",
-  "oac",
   "rfvf",
   "emeraude",
   "platine",
@@ -1498,8 +1612,6 @@ $("#theme").onclick = (e) => {
   } catch (x) {}
 };
 const fav = {
-  rbj: 3,
-  oac: 3,
   rfvf: 3,
   emeraude: 3,
   platine: 4,
@@ -1565,8 +1677,6 @@ const ART = {
   emeraude: [384, 383],
   nb: [643, 644],
   n2b2: [646, 494],
-  rbj: [150, 6],
-  oac: [245, 157],
   xy: [716, 717],
   rosa: [383, 382],
   usul: [800, 791],
@@ -1697,10 +1807,12 @@ async function image(r) {
     ]);
   } catch (e) {}
   const types = [r.t1, r.t2].filter((t) => TID[t]),
-    teinte = types[0] ? COL[TID[types[0]] - 1] : "#8b5cf6";
+    teinte = types[0] ? COL[TID[types[0]] - 1] : "#8b5cf6",
+    donnees = !!(r.stats || r.iv),
+    H = donnees ? 940 : 760;
   const c = document.createElement("canvas");
   c.width = 1200;
-  c.height = 760;
+  c.height = H;
   const g = c.getContext("2d");
   const F = (s, w = 500) => (g.font = `${w} ${s}px Outfit,system-ui,sans-serif`);
   const S = (s, w = 800) => (g.font = `${w} ${s}px Cinzel,Georgia,serif`);
@@ -1781,22 +1893,22 @@ async function image(r) {
     g.restore();
   };
   /* fond violet cosmique, halo et étoiles */
-  const fond = g.createLinearGradient(0, 0, 1200, 760);
+  const fond = g.createLinearGradient(0, 0, 1200, H);
   fond.addColorStop(0, "#1b123c");
   fond.addColorStop(0.5, "#110b26");
   fond.addColorStop(1, "#0a0614");
   g.fillStyle = fond;
-  g.fillRect(0, 0, 1200, 760);
+  g.fillRect(0, 0, 1200, H);
   const halo1 = g.createRadialGradient(190, 130, 20, 190, 130, 480);
   halo1.addColorStop(0, "rgba(124,58,237,0.42)");
   halo1.addColorStop(1, "rgba(124,58,237,0)");
   g.fillStyle = halo1;
-  g.fillRect(0, 0, 1200, 760);
-  const halo2 = g.createRadialGradient(1060, 700, 20, 1060, 700, 420);
+  g.fillRect(0, 0, 1200, H);
+  const halo2 = g.createRadialGradient(1060, H - 60, 20, 1060, H - 60, 420);
   halo2.addColorStop(0, "rgba(168,85,247,0.22)");
   halo2.addColorStop(1, "rgba(168,85,247,0)");
   g.fillStyle = halo2;
-  g.fillRect(0, 0, 1200, 760);
+  g.fillRect(0, 0, 1200, H);
   const halo = g.createRadialGradient(215, 300, 20, 215, 300, 330);
   halo.addColorStop(0, teinte + "55");
   halo.addColorStop(1, teinte + "00");
@@ -1806,7 +1918,7 @@ async function image(r) {
   const alea = () => ((graine = (graine * 1664525 + 1013904223) >>> 0) / 4294967296);
   for (let i = 0; i < 90; i++) {
     const sx = alea() * 1200,
-      sy = alea() * 760,
+      sy = alea() * H,
       sr = 0.6 + alea() * 1.3;
     g.globalAlpha = 0.18 + alea() * 0.5;
     g.fillStyle = alea() > 0.55 ? "#ffffff" : "#c4a1ff";
@@ -1815,7 +1927,7 @@ async function image(r) {
     g.fill();
   }
   g.globalAlpha = 1;
-  boite(16, 16, 1168, 728, null, 28, BORD);
+  boite(16, 16, 1168, H - 32, null, 28, BORD);
   const liste = variantes;
   const portrait = async (b) => {
     for (const v of liste(b[3])) {
@@ -1943,18 +2055,52 @@ async function image(r) {
     }
     txt(m ? atk(m) : "–", d, py + 37, 21, t ? clair(t) : DOUX, px + 345 - d, 700);
   });
+  if (donnees) {
+    S(13, 700);
+    g.textAlign = "left";
+    g.fillStyle = LABEL;
+    g.fillText("STATS", 48, 556, 300);
+    const st = r.stats || null;
+    STATS.forEach(([cle, fr, ang], i) => {
+      const px = 48 + i * 185;
+      boite(px, 568, 175, 64, CARTE, 16, BORD);
+      txt(en ? ang : fr, px + 87, 591, 11, LABEL, 165, 700, "center");
+      txt(st ? st[cle] : "–", px + 87, 619, 21, "#ffffff", 165, 700, "center");
+    });
+    S(13, 700);
+    g.textAlign = "left";
+    g.fillStyle = LABEL;
+    g.fillText(en ? "OVERALL IVS" : "IV GLOBAUX", 48, 660, 300);
+    const iv = r.iv || null,
+      virg = (x) => x.toFixed(1).replace(".", en ? "." : ",");
+    const ivCellules = [
+      ["IV MAX", iv ? virg(iv.max) : "–"],
+      [en ? "IV AVG" : "IV MOYEN", iv ? virg(iv.moyen) : "–"],
+      ["IV MIN", iv ? virg(iv.min) : "–"],
+      ["Σ IV", iv ? iv.total : "–"],
+      [en ? "QUALITY" : "QUALITÉ", iv ? iv.qualite + " %" : "–"],
+      [en ? "VERDICT" : "AVIS", iv ? verdictIV(iv.moyen).nom : "–"],
+    ];
+    ivCellules.forEach(([lab, val], i) => {
+      const px = 48 + i * 185;
+      boite(px, 672, 175, 64, CARTE, 16, BORD);
+      txt(lab, px + 87, 695, 11, LABEL, 165, 700, "center");
+      txt(val, px + 87, 723, 20, "#ffffff", 165, 700, "center");
+    });
+  }
+  const dy = donnees ? 180 : 0;
   /* parcours des boss */
   S(13, 700);
   g.textAlign = "left";
   g.fillStyle = LABEL;
-  g.fillText(en ? "PATH" : "PARCOURS", 48, 592, 300);
+  g.fillText(en ? "PATH" : "PARCOURS", 48, 592 + dy, 300);
   const parLigne = Math.min(22, Math.max(14, B.length)),
     lignes = Math.ceil(B.length / parLigne),
     pas = 1104 / parLigne,
     taille = Math.min(pas, lignes > 1 ? 48 : 62);
   tetes.forEach((t, i) => {
     const px = 48 + (i % parLigne) * pas,
-      py = 600 + Math.floor(i / parLigne) * (taille + 2);
+      py = 600 + dy + Math.floor(i / parLigne) * (taille + 2);
     g.save();
     g.globalAlpha = i < r.n ? 1 : 0.22;
     if (t) {
@@ -1973,13 +2119,13 @@ async function image(r) {
     }
     g.restore();
   });
-  txt("Kaizo Atlas", 48, 728, 16, "#c4a1ff", 200, 700);
+  txt("Kaizo Atlas", 48, 728 + dy, 16, "#c4a1ff", 200, 700);
   txt(
     en
       ? "Unofficial · Pokémon © Nintendo / Game Freak / The Pokémon Company"
       : "Non officiel · Pokémon © Nintendo / Game Freak / The Pokémon Company",
     1150,
-    728,
+    728 + dy,
     13,
     "#9a92bd",
     800,
@@ -2236,8 +2382,6 @@ if (location.hash == "#compte") charger();
 const DONJONS = {
   platine: "Tour Perdue,Ruines Bonville,Manoir Pokémon,Piste Cyclable,Temple de Frimapic",
   hgss: "Ruines d’Alpha,Caves Jumelles,Grotte Obscure,Tour Carillon,Mont Creuset,Repaire Rocket d’Acajou,Souterrain de Doublonville,Tourb’Îles,Chutes Tohjo,Grotte Taupiqueur,Grotte Sombre",
-  rbj: "Dojo de Safrania,Casino de Céladopole,Grotte Azurée,Océane",
-  oac: "Tour Chétiflor,Ruines d’Alpha,Caves Jumelles,Puits Ramoloss,Tour Cendrée,Phare,Mont Creuset,Repaire Rocket d’Acajou,Tourb’Îles,Route de Glace,Antre du Dragon",
   rfvf: "Dojo de Safrania,Casino de Céladopole,Grotte Azurée",
   emeraude:
     "Grotte Météore,Tunnel Mérazon,Repaire Aqua,Repaire Magma,Centre Météo,Musée de Poivressel,Pilier Céleste",
@@ -2305,6 +2449,10 @@ f.n.required = true;
   ["2. La défaite", ["lieu", "dres", "adv"]],
   ["3. Ton Pokémon", ["niv", "bst", "seed", "t1", "t2", "talent", "nat", "c1", "c2", "c3", "c4"]],
   ["4. Souvenirs", ["dur", "video", "note"]],
+  [
+    "5. Stats et IV (facultatif)",
+    ["st_hp", "st_atk", "st_def", "st_spa", "st_spd", "st_spe", "iv_max", "iv_moy", "iv_min"],
+  ],
 ].forEach(([t, l]) => {
   const s = document.createElement("fieldset");
   s.innerHTML = `<legend>${t}</legend>`;
@@ -2412,7 +2560,7 @@ document.addEventListener &&
     if (r && r.n) publier(r, b);
   });
 const loc = () => dire("fr", "en"),
-  ORDRE = ["rbj", "oac", "rfvf", "emeraude", "platine", "hgss", "nb", "n2b2", "xy", "rosa", "usul"];
+  ORDRE = ["rfvf", "emeraude", "platine", "hgss", "nb", "n2b2", "xy", "rosa", "usul"];
 /* ===== Version 2.1 : synchronisation des runs avec le compte ===== */
 const syncTout = () => {
   const jeux = {};
@@ -2428,13 +2576,54 @@ const syncTout = () => {
   }
   return { v: 1, jeux };
 };
-const syncFusion = (a, b) => {
-  const out = { v: 1, jeux: {} };
+/* un champ (stats ou iv) effacé depuis la dernière synchro reste effacé ; sinon la copie locale gagne */
+const cleChamp = (champ, v) =>
+    !v
+      ? ""
+      : champ == "stats"
+        ? [v.hp, v.atk, v.def, v.spa, v.spd, v.spe].join("|")
+        : [v.min, v.moyen, v.max, v.total, v.qualite].join("|"),
+  fusionnerChamp = (base, r, l, champ) => {
+    const b = base && base[champ],
+      rv = r && r[champ],
+      lv = l && l[champ];
+    if (!rv && !lv) return null;
+    if (!rv || !lv) return b ? null : rv || lv;
+    if (cleChamp(champ, rv) == cleChamp(champ, lv)) return lv;
+    return b && cleChamp(champ, lv) == cleChamp(champ, b) ? rv : lv;
+  };
+const syncFusion = (a, b, base) => {
+  const out = { v: 1, jeux: {} },
+    indexer = (j) =>
+      new Map(
+        (Array.isArray(j.runs) ? j.runs : []).map((r) => {
+          const p = propre(r);
+          return [[p.num, p.date].join("|"), p];
+        }),
+      );
   for (const k of ORDRE) {
     const A = (a.jeux && a.jeux[k]) || {},
       C = (b.jeux && b.jeux[k]) || {},
+      B = (base && base.jeux && base.jeux[k]) || {},
+      baseM = indexer(B),
+      remoteM = indexer(A),
+      localM = indexer(C),
       m = new Map();
-    for (const r of [...(A.runs || []), ...(C.runs || [])]) m.set([r.num, r.date].join("|"), propre(r));
+    for (const id of new Set([...remoteM.keys(), ...localM.keys()])) {
+      const r = remoteM.get(id),
+        l = localM.get(id);
+      if (!r || !l) {
+        m.set(id, r || l);
+        continue;
+      }
+      const p = { ...l };
+      for (const champ of ["stats", "iv"]) {
+        const v = fusionnerChamp(baseM.get(id), r, l, champ);
+        if (v) p[champ] = v;
+        else delete p[champ];
+      }
+      m.set(id, p);
+    }
     out.jeux[k] = { runs: [...m.values()], essais: Math.max(+A.essais || 0, +C.essais || 0) };
   }
   return out;
@@ -2538,7 +2727,11 @@ async function syncMain(user, msg) {
         syncNote(remoteTxt, ligne.updated_at);
         final = dire("Runs récupérées depuis ton compte.", "Runs downloaded from your account.");
       } else {
-        const fus = syncFusion(ligne.data, local);
+        let base = null;
+        try {
+          base = JSON.parse(st.base || "null");
+        } catch (e) {}
+        const fus = syncFusion(ligne.data, local, base);
         await pousser(fus, dire("Runs fusionnées : les deux côtés ont été gardés.", "Runs merged: both sides were kept."));
         syncAppliquer(fus);
       }
@@ -2560,12 +2753,16 @@ async function publier(r, bouton) {
   try {
     const s = await session();
     if (!s) return;
-    const ligne = {
-      details: Object.fromEntries(
+    const det = Object.fromEntries(
         ["lieu", "dres", "adv", "niv", "bst", "talent", "nat", "c1", "c2", "c3", "c4", "seed", "note"]
           .filter((k) => r[k])
           .map((k) => [k, String(r[k]).slice(0, 300)]),
       ),
+      pr = propre(r);
+    if (pr.stats) det.stats = pr.stats;
+    if (pr.iv) det.iv = pr.iv;
+    const ligne = {
+      details: det,
       pokemon: String(r.p).slice(0, 40),
       game: jeu,
       category: "Kaizo",
@@ -2644,8 +2841,7 @@ async function publier(r, bouton) {
 }
 function carte(x, pseudo) {
   const c = el("div", null, "pcarte"),
-    g = G[x.game],
-    t = g ? g.b.split(",").length : 0,
+    t = nbBoss(x.game),
     k = spriteId(x.pokemon);
   if (k) {
     const i = el("img");
@@ -2689,10 +2885,10 @@ async function mesRuns(uid) {
     return;
   }
   z.textContent = data.length ? "" : dire("Aucune run publiée.", "No published run.");
-  for (const j of ORDRE) {
+  for (const j of [...ORDRE, ...Object.keys(ANCIENS)]) {
     const l = data.filter((x) => x.game == j);
     if (!l.length) continue;
-    z.appendChild(el("h3", `${G[j].nom} · ${l.length} / 5`));
+    z.appendChild(el("h3", `${nomJeuDB(j)} · ${l.length} / 5`));
     const gr = el("div", null, "pgrille");
     z.appendChild(gr);
     for (const x of l) {
@@ -3098,8 +3294,7 @@ compteFen.lastChild.append($("#cauth"), $("#cuser"), $("#cmsg"));
 function voirRun(x, pseudo) {
   const z = recap.lastChild,
     d = x.details && typeof x.details == "object" ? x.details : {},
-    g = Object.hasOwn(G, x.game) ? G[x.game] : null,
-    total = g ? g.b.split(",").length : 0,
+    total = nbBoss(x.game),
     n = Math.max(0, Math.floor(+x.bosses_defeated) || 0),
     en = document.documentElement.lang == "en";
   const s = (v) => String(v ?? "").slice(0, 500),
@@ -3121,7 +3316,7 @@ function voirRun(x, pseudo) {
   add(
     t,
     "small",
-    [pseudo, g ? g.nom : s(x.game), new Date(x.created_at).toLocaleDateString(dire("fr-FR", "en-US"))]
+    [pseudo, s(nomJeuDB(x.game)), new Date(x.created_at).toLocaleDateString(dire("fr-FR", "en-US"))]
       .filter(Boolean)
       .join(" · "),
   );
@@ -3159,6 +3354,12 @@ function voirRun(x, pseudo) {
         e.style.color = clair(i);
       }
     });
+  }
+  const pr = propre({ stats: d.stats, iv: d.iv });
+  if (pr.stats || pr.iv) {
+    const b = add(z, "div", null, "info recstats");
+    add(b, "small", "Stats & IV");
+    add(b, "div").innerHTML = ficheStats(pr);
   }
   if (d.note) add(z, "p", s(d.note));
   if (/^https?:\/\//i.test(x.proof_url || "")) {
@@ -3366,7 +3567,7 @@ async function admin() {
   for (const x of data) {
     const c = carte(x, () => noms[x.user_id]);
     c.prepend(pastille(x.user_id));
-    c.prepend(el("small", (noms[x.user_id] || "?") + " · " + (G[x.game] ? G[x.game].nom : x.game)));
+    c.prepend(el("small", (noms[x.user_id] || "?") + " · " + nomJeuDB(x.game)));
     if (/^https?:\/\//i.test(x.proof_url || "")) {
       const a = el("a", dire("▶ Vidéo", "▶ Video"));
       a.href = x.proof_url;
@@ -3731,7 +3932,7 @@ async function fiche_membre(x, c) {
       : dire("Aucune run partagée.", "No shared run.");
   for (const r of data || []) {
     const k = carte(r, () => x.username);
-    k.prepend(el("small", Object.hasOwn(G, r.game) ? G[r.game].nom : r.game));
+    k.prepend(el("small", nomJeuDB(r.game)));
     liste.appendChild(k);
   }
 }
@@ -4714,7 +4915,7 @@ function caseBingo(c, faite) {
     puce.style.color = clair(TID[c.type]);
     puce.appendChild(imgd(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/${TID[c.type]}.png`, ""));
     puce.appendChild(document.createTextNode(dire(c.type, tEn(c.type))));
-  } else puce.textContent = c.bst ? `BST ≤ ${c.bst}` : G[c.jeu].nom;
+  } else puce.textContent = c.bst ? `BST ≤ ${c.bst}` : nomJeuDB(c.jeu);
   d.appendChild(puce);
   if (faite) d.appendChild(imgd("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png", "tampon", dire("Case validée", "Box ticked")));
   return d;
@@ -4949,7 +5150,7 @@ function saisie(z, envoyees) {
               ? [dire("En attente", "Pending"), "wait"]
               : [dire("Sans capture", "No screenshot"), "none"];
         l.appendChild(el("span", st[0], "bg-st " + st[1]));
-        l.appendChild(el("b", `${e.pokemon} · ${e.bosses} boss · ${Object.hasOwn(G, e.game) ? G[e.game].nom : e.game}`));
+        l.appendChild(el("b", `${e.pokemon} · ${e.bosses} boss · ${nomJeuDB(e.game)}`));
         w.appendChild(l);
       });
     z.appendChild(w);
@@ -5033,7 +5234,7 @@ async function bingoAdmin() {
   z.textContent = data.length ? "" : dire("Aucune entrée à vérifier.", "No entry to review.");
   for (const x of data) {
     const b = el("div", null, "box amessage");
-    b.appendChild(el("b", `${noms[x.user_id] || "?"} · ${x.pokemon} · ${x.bosses} boss · ${Object.hasOwn(G, x.game) ? G[x.game].nom : x.game}`));
+    b.appendChild(el("b", `${noms[x.user_id] || "?"} · ${x.pokemon} · ${x.bosses} boss · ${nomJeuDB(x.game)}`));
     b.appendChild(el("small", dire("Semaine du ", "Week of ") + x.week));
     b.appendChild(bouton(dire("Voir la capture", "Show screenshot"), async (k) => {
       const { data: image } = await sb.rpc("bingo_shot", { p_id: x.id });
@@ -5430,7 +5631,7 @@ function vueShiny() {
   /* accueil à la première visite */
   let nouveau = false;
   try {
-    nouveau = !localStorage.getItem("kaizo-bienvenue") && !Object.keys(localStorage).some((c) => c.startsWith("sb-") || /^kaizo-(rbj|oac|rfvf|emeraude|platine|hgss|nb|n2b2|xy|rosa|usul)$/.test(c));
+    nouveau = !localStorage.getItem("kaizo-bienvenue") && !Object.keys(localStorage).some((c) => c.startsWith("sb-") || /^kaizo-(rfvf|emeraude|platine|hgss|nb|n2b2|xy|rosa|usul)$/.test(c));
   } catch (e) {}
   if (nouveau) {
     const a = el("div", null, "box");
@@ -5482,6 +5683,9 @@ render();
   );
   add(
     "Mon Pokémon=My Pokémon|Route ou lieu=Route or place|Dresseur (ou sauvage)=Trainer (or wild)|Battu par=Beaten by|Dernier boss battu=Last boss beaten|Niveau=Level|Talent=Ability|Nature=Nature|Capacité 1=Move 1|Capacité 2=Move 2|Capacité 3=Move 3|Capacité 4=Move 4|Type 1=Type 1|Type 2=Type 2|Récit de la mort=Death story|Durée en minutes=Duration in minutes|Lien vidéo (clip ou replay)=Video link (clip or replay)|Minutes=Minutes|Coup critique, attaque ratée à 95 %…=Critical hit, 95% move missed…|Choisir un lieu=Choose a place|Aucun=None|Non notée=Not recorded|Non noté=Not recorded|Tous les types=All types|Chercher=Search|Routes=Routes|Villes et lieux=Towns and places|Autre=Other|Autre lieu=Other place",
+  );
+  add(
+    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.",
   );
   add(
     "Ceux qui sont tombés au combat.=Those who fell in battle.|Meilleur run=Best run|Cimetière=Graveyard|Personne ici pour le moment.=Nobody here yet.|Ton record s’affichera ici.=Your record will appear here.|Lieu de la défaite=Where it fell|Dresseur=Trainer|Capacités=Moves|Profil=Profile|Durée=Duration|Récit=Story|Résultat=Result|Victoire !=Victory!|Non noté=Not recorded|Modifier=Edit|Supprimer=Delete|Cliquer encore pour confirmer=Click again to confirm|▶ Voir la vidéo=▶ Watch video|Dernier battu=Last beaten|Aucun boss battu=No boss beaten|Aucun boss=No boss|boss=bosses|Exemple=Example|exemple=example|Exemple de dresseur=Example trainer|Aucune run notée pour le moment.=No runs recorded yet.|Aucune run notée pour l’instant=No runs recorded yet|Pas encore de run sur ce jeu.=No runs for this game yet.",
