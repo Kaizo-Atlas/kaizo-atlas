@@ -4019,20 +4019,21 @@ function vitrine(carte) {
   });
 }
 function caseBingo(c, faite) {
-  const d = el("div", null, faite ? "ok" : "");
-  d.appendChild(el("strong", c.n > 1 ? `${c.n} boss` : dire("1er boss", "1st boss")));
-  let puce;
-  if (c.type) {
+  const d = el("div", null, faite ? "ok" : ""),
+    lab = c.type
+      ? dire("avec un Pokémon", "with a Pokémon of type")
+      : c.bst
+        ? dire("avec un petit Pokémon", "with a weak Pokémon")
+        : dire("sur le jeu", "on the game"),
     puce = el("span", null, "bpuce");
+  d.appendChild(el("small", lab, "bg-lab"));
+  d.appendChild(el("strong", c.n > 1 ? `${c.n} boss` : dire("1er boss", "1st boss")));
+  if (c.type) {
     puce.style.background = COL[TID[c.type] - 1];
     puce.style.color = clair(TID[c.type]);
     puce.appendChild(imgd(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/small/${TID[c.type]}.png`, ""));
     puce.appendChild(document.createTextNode(dire(c.type, tEn(c.type))));
-    d.appendChild(el("small", dire("avec un Pokémon", "with a Pokémon of type")));
-  } else {
-    puce = el("span", c.bst ? `BST ≤ ${c.bst}` : G[c.jeu].nom, "bpuce");
-    d.appendChild(el("small", c.bst ? dire("avec un petit Pokémon", "with a weak Pokémon") : dire("sur le jeu", "on the game")));
-  }
+  } else puce.textContent = c.bst ? `BST ≤ ${c.bst}` : G[c.jeu].nom;
   d.appendChild(puce);
   if (faite) d.appendChild(imgd("https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png", "tampon", dire("Case validée", "Box ticked")));
   return d;
@@ -4042,19 +4043,22 @@ function enteteBingo(etat) {
     reste = Math.max(1, Math.ceil((Date.parse(lundi(-1)) - Date.now()) / 864e5)),
     k = etat ? etat.ok.filter(Boolean).length : 0;
   z.textContent = "";
-  z.appendChild(imgd(imageBadge(lundi()), "bgros", dire("Badge de la semaine", "Badge of the week")));
-  const t = el("div");
-  t.appendChild(el("small", dire("BADGE EN JEU CETTE SEMAINE", "BADGE UP FOR GRABS THIS WEEK")));
-  t.appendChild(el("div", dire(`Encore ${reste} jour(s) pour le gagner`, `${reste} day(s) left to win it`), "name"));
+  const b = el("div", null, "bg-badge");
+  b.appendChild(imgd(imageBadge(lundi()), "bgros", dire("Badge de la semaine", "Badge of the week")));
+  const t = el("div", null, "bg-hero-txt");
+  t.appendChild(el("small", dire("BADGE EN JEU CETTE SEMAINE", "BADGE UP FOR GRABS THIS WEEK"), "bg-kicker"));
+  t.appendChild(el("div", dire(`Encore ${reste} jour(s) pour le gagner`, `${reste} day(s) left to win it`), "bg-title"));
   const barre = el("div", null, "bar"),
     plein = el("span");
   plein.style.width = (k / 9) * 100 + "%";
   barre.appendChild(plein);
   t.appendChild(barre);
-  t.appendChild(el("span", etat ? `${k} / 9 ${dire("cases", "boxes")} · ${etat.points} points` : dire("Connecte-toi pour participer.", "Sign in to take part.")));
+  t.appendChild(el("span", etat ? `${k} / 9 ${dire("cases", "boxes")} · ${etat.points} points` : dire("Connecte-toi pour participer.", "Sign in to take part."), "bg-state"));
+  z.appendChild(b);
   z.appendChild(t);
-
-  etatShiny(t, etat);
+  const side = el("div", null, "bg-hero-side");
+  z.appendChild(side);
+  etatShiny(side, etat);
 }
 async function bingo() {
   const sem = lundi(),
@@ -4167,6 +4171,7 @@ function saisie(z, envoyees) {
         toutes.push({ k, r });
   }
   z.appendChild(el("h3", dire("Valider une run", "Submit a run")));
+  z.appendChild(el("p", dire("Choisis une run notée cette semaine. Pour le badge, joins une capture du jeu avec le tracker.", "Pick a run recorded this week. For the badge, attach a screenshot of game and tracker."), "bg-lead"));
   if (!toutes.length) {
     z.appendChild(el("p", dire("Aucune nouvelle run cette semaine. Note une run dans « Jouer », puis reviens ici.", "No new run this week. Record one in Play, then come back.")));
     return;
@@ -4209,8 +4214,11 @@ setTimeout(() => {
 function guideBingo() {
   const z = $("#bguide");
   z.textContent = "";
-  z.appendChild(el("h3", dire("Comment ça marche", "How it works")));
-  const ol = el("ol");
+  const tete = el("div", null, "bg-guide-head");
+  tete.appendChild(el("h3", dire("Comment ça marche", "How it works")));
+  tete.appendChild(el("small", dire("Cinq étapes pour comprendre le Bingo.", "Five steps to understand the Bingo.")));
+  z.appendChild(tete);
+  const ol = el("ol", null, "bg-steps");
   [
     dire("Fais une run qui remplit une ou plusieurs cases, sur le jeu de ton choix.", "Play a run that fills one or more boxes, on any game."),
     dire("Note-la dans « Jouer », puis valide-la sous la grille.", "Record it in Play, then submit it below the grid."),
@@ -4219,12 +4227,16 @@ function guideBingo() {
     dire("Le meilleur score validé de la semaine gagne.", "The best verified score of the week wins."),
   ].forEach((t) => ol.appendChild(el("li", t)));
   z.appendChild(ol);
-  const prix = el("div", null, "bprix");
+  const prixWrap = el("div", null, "bg-prizes");
+  z.appendChild(prixWrap);
+  const prix = el("div", null, "bg-prix");
   prix.appendChild(imgd(imageBadge(lundi()), "bgros", dire("Badge de la semaine", "Badge of the week")));
-  prix.appendChild(el("b", dire("Le gagnant obtient", "The winner gets")));
-  prix.appendChild(el("small", dire("ce badge dans sa collection et le titre « Champion » à côté de son pseudo pendant une semaine.", "this badge in their collection and the Champion title next to their name for a week.")));
-  z.appendChild(prix);
-  prixShiny(z);
+  const pt = el("div", null, "bg-prix-txt");
+  pt.appendChild(el("b", dire("Le gagnant obtient", "The winner gets")));
+  pt.appendChild(el("small", dire("ce badge dans sa collection et le titre « Champion » à côté de son pseudo pendant une semaine.", "this badge in their collection and the Champion title next to their name for a week.")));
+  prix.appendChild(pt);
+  prixWrap.appendChild(prix);
+  prixShiny(prixWrap);
 }
 async function bingoAdmin() {
   const z = $("#alist");
@@ -4303,17 +4315,31 @@ function carteShiny(c) {
   return d;
 }
 function prixShiny(z) {
-  const n = shinySemaine(lundi()), prix = el("div", null, "bprix");
+  const n = shinySemaine(lundi()), prix = el("div", null, "bg-prix");
   prix.appendChild(imageShiny(n));
-  prix.appendChild(el("b", dire(`✨ Shiny de la semaine : ${nomShiny(n)}`, `✨ Shiny of the week: ${nomShiny(n)}`)));
-  prix.appendChild(el("small", dire(`Atteins ${SEUIL_SHINY} points, sans capture d’écran ni vérification, et il rejoint ta collection. Toutes les 5 captures : un légendaire bonus.`, `Reach ${SEUIL_SHINY} points, no screenshot or review needed, and it joins your collection. Every 5 catches: a bonus legendary.`)));
+  const pt = el("div", null, "bg-prix-txt");
+  pt.appendChild(el("b", dire(`✨ Shiny de la semaine : ${nomShiny(n)}`, `✨ Shiny of the week: ${nomShiny(n)}`)));
+  pt.appendChild(el("small", dire(`Atteins ${SEUIL_SHINY} points, sans capture d’écran ni vérification, et il rejoint ta collection. Toutes les 5 captures : un légendaire bonus.`, `Reach ${SEUIL_SHINY} points, no screenshot or review needed, and it joins your collection. Every 5 catches: a bonus legendary.`)));
+  prix.appendChild(pt);
   z.appendChild(prix);
 }
 function etatShiny(z, etat) {
-  if (!etat) return;
   const l = el("div", null, "etatshiny"), n = shinySemaine(lundi());
   l.appendChild(imageShiny(n));
-  l.appendChild(el("span", etat.points >= SEUIL_SHINY ? dire(`${nomShiny(n)} shiny capturé !`, `Shiny ${nomShiny(n)} caught!`) : dire(`Encore ${SEUIL_SHINY - etat.points} point(s) pour capturer ${nomShiny(n)} shiny.`, `${SEUIL_SHINY - etat.points} more point(s) to catch shiny ${nomShiny(n)}.`)));
+  const tx = el("div", null, "bg-shiny-txt");
+  tx.appendChild(el("small", dire("SHINY DE LA SEMAINE", "SHINY OF THE WEEK"), "bg-kicker"));
+  tx.appendChild(el("b", nomShiny(n) + " shiny", "bg-shiny-nom"));
+  tx.appendChild(
+    el(
+      "span",
+      !etat
+        ? dire(`Atteins ${SEUIL_SHINY} points pour le capturer.`, `Reach ${SEUIL_SHINY} points to catch it.`)
+        : etat.points >= SEUIL_SHINY
+          ? dire("Capturé !", "Caught!")
+          : dire(`Encore ${SEUIL_SHINY - etat.points} point(s)`, `${SEUIL_SHINY - etat.points} more point(s)`),
+    ),
+  );
+  l.appendChild(tx);
   z.appendChild(l);
 }
 /* ===== Profil 1.8 ===== */
@@ -4766,7 +4792,7 @@ render();
   );
   add("Onglet Membres réservé aux membres connectés.=Members tab is for signed-in members only.");
   add(
-    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Classement de la semaine=Weekly ranking|1 point par case, +3 par ligne ou diagonale, +10 pour la grille complète. Seules les runs notées cette semaine comptent.=1 point per box, +3 per line or diagonal, +10 for a full grid. Only runs recorded this week count.|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten",
+    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.",
   );
   add(
     "Rouge / Bleu / Jaune=Red / Blue / Yellow|Or / Argent / Cristal=Gold / Silver / Crystal|Rouge Feu / Vert Feuille=FireRed / LeafGreen|Émeraude=Emerald|Platine=Platinum|Or HeartGold / Argent SoulSilver=HeartGold / SoulSilver|Noir / Blanc=Black / White|Noir 2 / Blanc 2=Black 2 / White 2|Rubis Oméga / Saphir Alpha=Omega Ruby / Alpha Sapphire|Soleil / Lune et Ultra=Sun / Moon and Ultra",

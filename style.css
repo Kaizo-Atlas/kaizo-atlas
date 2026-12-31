@@ -1412,34 +1412,6 @@ footer #lconf {
 .alerte[hidden] {
   display: none;
 }
-#bgrille {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 620px;
-}
-#bgrille > div {
-  aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 8px;
-  background: var(--c);
-  border: 2px solid var(--l);
-  border-radius: 16px;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-#bgrille > div.ok {
-  border-color: var(--ok);
-  background: color-mix(in srgb, var(--ok) 22%, var(--c));
-}
-#bgrille b {
-  font-size: 22px;
-  color: var(--ok);
-}
 #bchoix {
   margin-bottom: 8px;
 }
@@ -1476,33 +1448,12 @@ span.badge.b-bingo.actuel {
   border-radius: 3px;
 }
 
-#bhero { display: flex; gap: 18px; align-items: center; border: 2px solid var(--v); background: linear-gradient(120deg, #7c4fd033, var(--c) 65%); }
-#bhero > div { flex: 1; min-width: 0; }
-.bgros { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 0 14px #c9a0ffaa); }
-#betapes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
-#betapes > div { display: flex; gap: 10px; align-items: center; }
-#betapes i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--v); color: #fff; font-style: normal; }
-#betapes small { display: block; }
-#bgrille { max-width: 680px; margin: 0 auto; gap: 10px; }
-#bgrille > div { position: relative; aspect-ratio: auto; min-height: 138px; gap: 6px; box-shadow: 0 4px 0 var(--l); }
-#bgrille strong { font-size: 24px; line-height: 1; }
-.bpuce { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 4px 10px; border-radius: 99px; background: var(--s); font-weight: 700; font-size: 12px; }
-.bpuce img { width: 18px; height: 18px; border-radius: 4px; }
-#bgrille .tampon { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; image-rendering: pixelated; }
 span.badge.b-bingo img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 4px; }
 .bvitrine { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--l); padding-top: 8px; margin-top: 8px; }
 .bvitrine > small { width: 100%; }
 .bvitrine img { width: 40px; height: 40px; object-fit: contain; }
-@media (max-width: 560px) { #betapes { grid-template-columns: 1fr; } #bgrille { gap: 6px; } #bgrille > div { min-height: 112px; padding: 4px; } #bgrille strong { font-size: 18px; } .bgros { width: 60px; height: 60px; } }
 
 .onglets { display: flex; flex-wrap: wrap; gap: 10px; }
-#bzone { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
-#bzone #bgrille { margin: 0; width: 100%; }
-#bguide { margin: 0; }
-#bguide h3 { margin-top: 0; }
-#bguide ol { padding-left: 18px; font-size: 14px; }
-.bprix { display: grid; justify-items: center; text-align: center; gap: 4px; border-top: 1px solid var(--l); padding-top: 12px; }
-@media (max-width: 1400px) { #bzone { grid-template-columns: minmax(0, 1fr); } }
 #fcompte.vbadges #cuser, #fcompte.vbadges #cpubs, #fcompte.vbadges #cauth { display: none; }
 #fcompte:not(.vbadges) #cbadges { display: none; }
 .bcollection { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
@@ -1511,16 +1462,9 @@ span.badge.b-bingo img { width: 18px; height: 18px; object-fit: contain; vertica
 .bcollection .eu { border: 2px solid var(--v); }
 .bcollection .eu img { filter: none; opacity: 1; }
 
-#bzone { grid-template-columns: minmax(0, 640px) minmax(260px, 1fr); }
-#bzone #bgrille { max-width: none; }
-#bsaisie label { margin: 8px 0; }
 .bshot { max-width: 100%; border-radius: 12px; }
-@media (max-width: 1400px) { #bzone { grid-template-columns: minmax(0, 1fr); } #bzone #bgrille { max-width: 760px; margin: 0 auto; } }
 
 .shiny { width: 64px; height: 64px; object-fit: contain; }
-.bprix .shiny { width: 130px; height: 130px; filter: drop-shadow(0 0 14px #ffd75e99); }
-.etatshiny { display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; }
-.etatshiny .shiny { width: 46px; height: 46px; }
 .shinies { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
 .shinies > div { display: grid; justify-items: center; text-align: center; background: var(--s); border-radius: 14px; padding: 8px; }
 .shinies > div.bonus { border: 2px solid #d4a514; box-shadow: 0 0 10px #f7d35466; }
@@ -1562,10 +1506,6 @@ span.badge.b-bingo img { width: 18px; height: 18px; object-fit: contain; vertica
 
 .cbas { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--l); padding-top: 14px; margin-top: 16px; }
 #cruns.box, dialog #cruns.box { padding: 16px; }
-#bzone { grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); align-items: stretch; }
-#bzone #bgrille { grid-template-rows: repeat(3, minmax(138px, 1fr)); }
-@media (max-width: 1400px) { #bzone { grid-template-columns: minmax(0, 1fr); } #bzone #bgrille { max-width: none; } }
-@media (max-width: 560px) { #bzone #bgrille { grid-template-rows: repeat(3, minmax(112px, auto)); } }
 
 #accueil { border: 2px solid var(--v); }
 #accueil h3 { margin-top: 0; }
@@ -2412,5 +2352,554 @@ summary em {
   }
   #versions .mv-toc a span {
     display: none;
+  }
+}
+/* ===== Version 2.0.5 : page Bingo repensée ===== */
+#bingo .bg-hero {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+  padding: 20px 22px;
+  border-color: color-mix(in srgb, var(--v) 45%, transparent);
+  background:
+    radial-gradient(ellipse 60% 90% at 0% 50%, color-mix(in srgb, var(--v) 24%, transparent), transparent 70%),
+    var(--card-bg);
+  box-shadow:
+    var(--card-shadow),
+    0 0 34px color-mix(in srgb, var(--v) 14%, transparent);
+}
+#bingo .bg-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--v) 34%, transparent);
+  background: color-mix(in srgb, var(--v) 12%, var(--field));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+#bingo .bgros {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px #c9a0ffaa);
+}
+#bingo .bg-hero-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#bingo .bg-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--m);
+}
+#bingo .bg-title {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--title);
+  text-shadow: 0 0 18px var(--glow);
+}
+#bingo .bg-hero-txt .bar {
+  height: 10px;
+  margin-top: 2px;
+}
+#bingo .bg-state {
+  font-size: 13px;
+  color: var(--m);
+}
+#bingo .bg-hero-side {
+  flex: none;
+  width: 234px;
+  display: flex;
+}
+#bingo .etatshiny {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 0;
+  padding: 12px;
+  font-size: 13px;
+}
+#bingo .etatshiny .bg-kicker {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+#bingo .etatshiny img.shiny {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex: none;
+}
+#bingo .bg-shiny-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#bingo .bg-shiny-nom {
+  font-size: 14px;
+  color: var(--title);
+}
+#bingo .bg-shiny-txt span {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--m);
+}
+
+/* Titres de section */
+#bingo .bg-grid-head,
+#bingo .bg-class-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0 10px;
+}
+#bingo .bg-grid-head h3,
+#bingo .bg-class-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--title);
+}
+#bingo .bg-grid-head small,
+#bingo .bg-class-head small {
+  font-size: 12.5px;
+  color: var(--m);
+}
+#bingo .banner {
+  margin-bottom: 14px;
+}
+
+/* Grille */
+#bingo #bzone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 1400px) {
+  #bingo #bzone {
+    grid-template-columns: minmax(0, 640px) minmax(260px, 1fr);
+  }
+}
+#bingo #bgrille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+}
+#bingo #bgrille > div {
+  position: relative;
+  aspect-ratio: 1.12;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.15s,
+    transform 0.1s;
+}
+#bingo #bgrille > div:hover {
+  border-color: color-mix(in srgb, var(--v) 45%, transparent);
+  transform: translateY(-2px);
+}
+#bingo #bgrille .bg-lab {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--m);
+}
+#bingo #bgrille strong {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-text);
+}
+#bingo .bpuce {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--field);
+  border: 1px solid var(--l);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--t);
+}
+#bingo .bpuce img {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+}
+#bingo #bgrille > div.ok {
+  border-color: color-mix(in srgb, var(--ok) 60%, transparent);
+  background:
+    radial-gradient(ellipse 95% 75% at 50% 0%, color-mix(in srgb, var(--ok) 24%, transparent), transparent 75%),
+    var(--card-bg);
+  box-shadow:
+    var(--card-shadow),
+    0 0 22px color-mix(in srgb, var(--ok) 20%, transparent);
+}
+#bingo #bgrille > div.ok strong {
+  color: var(--ok);
+}
+#bingo #bgrille .tampon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Guide */
+#bingo #bguide {
+  margin: 0;
+  padding: 18px 20px;
+}
+#bingo .bg-guide-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#bingo .bg-guide-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--title);
+}
+#bingo .bg-guide-head small {
+  font-size: 12.5px;
+  color: var(--m);
+}
+#bingo .bg-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 9px;
+  counter-reset: bg;
+}
+#bingo .bg-steps li {
+  counter-increment: bg;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--t);
+}
+#bingo .bg-steps li::before {
+  content: counter(bg);
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  box-shadow: 0 3px 8px var(--glow);
+}
+#bingo .bg-prizes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--l);
+  padding-top: 14px;
+}
+#bingo .bg-prix {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--field) 65%, transparent);
+}
+#bingo .bg-prix .bgros {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
+#bingo .bg-prix img.shiny {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex: none;
+}
+#bingo .bg-prix-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+#bingo .bg-prix-txt b {
+  font-size: 13px;
+  color: var(--title);
+}
+#bingo .bg-prix-txt small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--m);
+}
+
+/* Points */
+#bingo .bg-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 16px;
+}
+#bingo .bg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#bingo .bg-chips span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold-text) 40%, transparent);
+  background: color-mix(in srgb, var(--gold-text) 10%, transparent);
+  color: var(--gold-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+#bingo .bg-chips b {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+#bingo .bg-score > small {
+  font-size: 12px;
+  color: var(--m);
+}
+
+/* Valider une run */
+#bingo #bsaisie {
+  padding: 18px 20px;
+  margin-bottom: 0;
+}
+#bingo #bsaisie h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: var(--title);
+}
+#bingo #bsaisie .bg-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--m);
+}
+#bingo #bsaisie > p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--m);
+}
+#bingo #bsaisie select {
+  width: 100%;
+  margin-bottom: 10px;
+}
+#bingo #bsaisie label {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px dashed color-mix(in srgb, var(--v) 45%, var(--l));
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--field) 60%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t);
+  cursor: pointer;
+}
+#bingo #bsaisie input[type="file"] {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--m);
+  font-size: 12px;
+  font-weight: 400;
+}
+#bingo #bsaisie > button {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 15px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  border-color: color-mix(in srgb, var(--v) 55%, #fff);
+  color: #fff;
+  font-weight: 700;
+  box-shadow:
+    0 8px 20px var(--glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 1px rgba(20, 8, 60, 0.4);
+}
+
+/* Classement */
+#bingo #bclass {
+  padding: 12px;
+  margin-bottom: 0;
+  font-size: 13.5px;
+  color: var(--m);
+}
+#bingo #bclass .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--field) 60%, transparent);
+}
+#bingo #bclass .row:last-child {
+  margin-bottom: 0;
+}
+#bingo #bclass .row > b {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  color: var(--t);
+  background: var(--field);
+  border: 1px solid var(--l);
+}
+#bingo #bclass .row:nth-child(1) > b {
+  background: linear-gradient(180deg, #ffe08a, #d9a514);
+  color: #3a2a00;
+  border-color: #ffe9a8;
+  box-shadow: 0 0 12px #f0c84b66;
+}
+#bingo #bclass .row:nth-child(2) > b {
+  background: linear-gradient(180deg, #e8ecf5, #a9b3c9);
+  color: #232936;
+  border-color: #fff;
+}
+#bingo #bclass .row:nth-child(3) > b {
+  background: linear-gradient(180deg, #eab387, #b56b3a);
+  color: #2e1604;
+  border-color: #f3c8a3;
+}
+#bingo #bclass .row > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#bingo #bclass .row > div > b {
+  font-size: 15px;
+  color: var(--title);
+}
+#bingo #bclass .row > span {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-text);
+  white-space: nowrap;
+}
+#bingo #bclass .row > button {
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: 99px;
+}
+@media (max-width: 900px) {
+  #bingo .bg-hero {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  #bingo .bg-hero-side {
+    width: 100%;
+  }
+  #bingo .bg-prizes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  #bingo #bgrille {
+    gap: 8px;
+  }
+  #bingo #bgrille > div {
+    aspect-ratio: auto;
+    min-height: 116px;
+    padding: 10px 6px;
+    gap: 6px;
+  }
+  #bingo #bgrille strong {
+    font-size: 20px;
+  }
+  #bingo .bpuce {
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  #bingo .bpuce img {
+    width: 14px;
+    height: 14px;
+  }
+  #bingo #bgrille .bg-lab {
+    font-size: 8px;
+    letter-spacing: 0.02em;
+  }
+  #bingo #bgrille > div.ok {
+    padding-top: 24px;
+  }
+  #bingo #bgrille .tampon {
+    top: 4px;
+    right: 4px;
+    width: 22px;
+    height: 22px;
+  }
+  #bingo .bg-badge {
+    width: 84px;
+    height: 84px;
+  }
+  #bingo .bgros {
+    width: 62px;
+    height: 62px;
+  }
+  #bingo .bg-title {
+    font-size: 18px;
   }
 }
