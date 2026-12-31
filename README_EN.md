@@ -4,7 +4,7 @@
   <strong>🇬🇧 English</strong>
 </p>
 <p align="center">
-  <img src="assets/kaizo-atlas-logo.png" alt="Kaizo Atlas Logo" width="220">
+  <img src="assets/kaizo-atlas-logo.webp" alt="Kaizo Atlas Logo" width="220">
 </p>
 
 <h3 align="center">Your companion for Kaizo IronMON.</h3>
