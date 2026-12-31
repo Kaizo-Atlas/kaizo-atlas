@@ -334,21 +334,36 @@ const attaques = (r) =>
     .join("")}</div>`;
 
 function chercher() {
-  const t = $("#ft").value;
-  const q = $("#q").value.toLowerCase();
-  document
-    .querySelectorAll("#list .item")
-    .forEach(
-      (d) =>
-        (d.style.display =
-          (d.textContent + " " + d.dataset.en).toLowerCase().includes(q) &&
-          (!t || d.dataset.t.split(",").includes(t))
-            ? q || t
-              ? "block"
-              : ""
-            : "none"),
-    );
+  const q = ($("#q").value || "").toLowerCase().trim(),
+    t = $("#ft").value,
+    res = $("#fr").value,
+    tri = $("#fs").value,
+    list = $("#list"),
+    items = [...list.querySelectorAll(".item")],
+    actif = !!(q || t || res);
+  let vus = 0;
+  items.forEach((d) => {
+    const ok =
+      (!q || (d.textContent + " " + d.dataset.en).toLowerCase().includes(q)) &&
+      (!t || (d.dataset.t || "").split(",").includes(t)) &&
+      (!res || (res == "win") == (d.dataset.win == "1"));
+    if (ok) vus++;
+    d.style.display = ok && (!d.classList.contains("sup") || actif || list.classList.contains("all")) ? "block" : "none";
+  });
+  const cle = (d) => +d.dataset.n || 0,
+    num = (d) => +d.dataset.num || 0;
+  items
+    .sort((a, b) =>
+      tri == "recent" ? num(b) - num(a) : tri == "old" ? num(a) - num(b) : cle(b) - cle(a) || num(b) - num(a),
+    )
+    .forEach((d) => list.appendChild(d));
+  $("#fcount").textContent = dire(`${vus} run(s) sur ${items.length}`, `${vus} of ${items.length} run(s)`);
+  const more = $("#fmore"),
+    sup = items.filter((d) => d.classList.contains("sup")).length;
+  more.classList.toggle("hide", !sup || list.classList.contains("all") || actif);
+  more.textContent = dire(`Afficher toutes les runs (${items.length})`, `Show all runs (${items.length})`);
 }
+
 function tuiles() {
   const best = Math.max(0, ...runs.map((r) => r.n)),
     moy = runs.length ? (runs.reduce((a, r) => a + r.n, 0) / runs.length).toFixed(1) : 0;
@@ -385,6 +400,7 @@ function render() {
   setTimeout(chercher);
   extras();
   statsPlus();
+  outilsStats();
   const demo = !runs.length;
   const L = (demo ? [] : runs).slice().sort((a, b) => b.n - a.n || a.num - b.num);
   const best = demo ? 0 : L[0].n;
@@ -404,7 +420,7 @@ function render() {
   $("#list").innerHTML =
     L.map(
       (r, i) =>
-        `<details class="item${i >= 15 ? " sup" : ""}" data-num="${r.num}" data-t="${esc([r.t1, r.t2].join())}" data-en="${esc([r.p, r.adv].map((n) => EN[id(n) - 1] || "").join(" "))}"><summary>${img(r.p, "mini")}<b>${i + 1}. ${esc(r.p)}</b>${
+        `<details class="item${i >= 15 ? " sup" : ""}" data-num="${r.num}" data-t="${esc([r.t1, r.t2].join())}" data-win="${r.n == B.length ? 1 : 0}" data-n="${r.n}" data-ord="${i}" data-en="${esc([r.p, r.adv].map((n) => EN[id(n) - 1] || "").join(" "))}"><summary>${img(r.p, "mini")}<b>${i + 1}. ${esc(r.p)}</b>${
           (() => {
             try {
               return JSON.parse(localStorage.getItem("kaizo-pub"))[[jeu, r.num, r.date].join("|")];
@@ -622,6 +638,215 @@ function extras() {
     : `<div class="box">Encore vide. Ta première victoire s’affichera ici (choisis le dernier boss de la liste).</div>`;
 }
 /* Version 2.0.1 : évolution du record, taux par boss, résumé et export CSV */
+/* Version 2.1 : objectif du prochain boss et image des statistiques */
+const nomJeu = () =>
+  document.documentElement.lang == "en"
+    ? { rbj: "Red / Blue / Yellow", oac: "Gold / Silver / Crystal", rfvf: "FireRed / LeafGreen", emeraude: "Emerald", platine: "Platinum", hgss: "HeartGold / SoulSilver", nb: "Black / White", n2b2: "Black 2 / White 2", xy: "X / Y", rosa: "Omega Ruby / Alpha Sapphire", usul: "Sun / Moon and Ultra" }[jeu] || J.nom
+    : J.nom;
+function objectifStats() {
+  const z = $("#objectif");
+  if (!z) return;
+  const best = Math.max(0, ...runs.map((r) => r.n)),
+    totalBoss = B.length,
+    win = best >= totalBoss,
+    cible = win ? null : B[best],
+    nom = cible ? cible[0].split(" · ")[0] : "";
+  z.innerHTML = win
+    ? `<small class="st-lab">${dire("Objectif", "Goal")}</small><div class="st-goal"><div class="st-goal-txt"><b>${dire("Ligue vaincue !", "League beaten!")}</b><p>${dire(`Tu as battu les ${totalBoss} boss de ${J.nom}.`, `You beat all ${totalBoss} bosses of ${nomJeu()}.`)}</p></div><span class="st-goal-ok">🏆</span></div>`
+    : `<small class="st-lab">${dire("Prochain objectif", "Next goal")}</small><div class="st-goal"><span class="st-goal-face">${face(best)}</span><div class="st-goal-txt"><b>${dire("Battre ", "Beat ")}${esc(nom)}</b><p>${dire(`Boss n° ${best + 1} sur ${totalBoss} · record actuel : ${best}`, `Boss ${best + 1} of ${totalBoss} · current record: ${best}`)}</p><div class="bar"><span style="width:${(best / totalBoss) * 100}%"></span></div></div></div>`;
+}
+function outilsStats() {
+  const z = $("#statsimgbox");
+  if (!z) return;
+  z.innerHTML = `<b>${dire("Image de mes statistiques", "My stats image")}</b><p>${dire("Crée une image à partager avec tes chiffres clés.", "Create an image to share with your key figures.")}</p><button type="button" id="statsimg">${dire("Créer l’image", "Create the image")}</button><small id="statsmsg" role="status"></small>`;
+  const b = $("#statsimg");
+  if (!runs.length) b.disabled = true;
+  b.onclick = async () => {
+    b.disabled = true;
+    $("#statsmsg").textContent = dire("Création de l’image…", "Creating the image…");
+    try {
+      await imageStats();
+      $("#statsmsg").textContent = dire("Image envoyée.", "Image downloaded.");
+    } catch (e) {
+      $("#statsmsg").textContent = dire("Impossible de créer l’image.", "Could not create the image.");
+    }
+    b.disabled = false;
+  };
+  objectifStats();
+}
+async function imageStats() {
+  const en = document.documentElement.lang == "en";
+  try {
+    await Promise.all([
+      document.fonts.load("800 48px Cinzel"),
+      document.fonts.load("500 22px Outfit"),
+      document.fonts.load("700 20px Outfit"),
+    ]);
+  } catch (e) {}
+  const c = document.createElement("canvas");
+  c.width = 1200;
+  c.height = 760;
+  const g = c.getContext("2d");
+  const F = (s, w = 500) => (g.font = `${w} ${s}px Outfit,system-ui,sans-serif`);
+  const S = (s, w = 800) => (g.font = `${w} ${s}px Cinzel,Georgia,serif`);
+  const txt = (t, x, y, s = 22, col = "#eef0fa", max = 600, w = 500, al = "left") => {
+    F(s, w);
+    g.textAlign = al;
+    g.fillStyle = col;
+    g.fillText(t, x, y, max);
+  };
+  const argent = (t, x, y, s, max, al = "left") => {
+    S(s);
+    g.textAlign = al;
+    const gr = g.createLinearGradient(0, y - s, 0, y + 6);
+    [
+      [0, "#ffffff"],
+      [0.45, "#dcdff0"],
+      [0.8, "#9a9dbb"],
+      [1, "#c9cce0"],
+    ].forEach(([p, col]) => gr.addColorStop(p, col));
+    g.fillStyle = gr;
+    g.fillText(t, x, y, max);
+  };
+  const boite = (x, y, w, h, col, rad = 18, bord) => {
+    g.beginPath();
+    g.roundRect(x, y, w, h, rad);
+    if (col) {
+      g.fillStyle = col;
+      g.fill();
+    }
+    if (bord) {
+      g.strokeStyle = bord;
+      g.lineWidth = 1.5;
+      g.stroke();
+    }
+  };
+  const bg = g.createLinearGradient(0, 0, 1200, 760);
+  bg.addColorStop(0, "#120c2c");
+  bg.addColorStop(0.55, "#1d1247");
+  bg.addColorStop(1, "#0f0a22");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, 1200, 760);
+  const halo = g.createRadialGradient(1030, 40, 20, 1030, 40, 420);
+  halo.addColorStop(0, "rgba(150,105,255,0.4)");
+  halo.addColorStop(1, "rgba(150,105,255,0)");
+  g.fillStyle = halo;
+  g.fillRect(0, 0, 1200, 520);
+  boite(20, 20, 1160, 720, null, 30, "rgba(170,140,255,0.38)");
+  const BORD = "rgba(170,140,255,0.32)",
+    CARTE = "rgba(27,20,60,0.86)",
+    LABEL = "#b8a3ff",
+    DOUX = "#a79fc9";
+  txt("KAIZO ATLAS", 56, 78, 16, "#c4a1ff", 300, 700);
+  argent(dire("Statistiques", "Statistics"), 56, 136, 46, 600);
+  txt(nomJeu(), 58, 172, 20, DOUX, 600, 500);
+  const best = Math.max(0, ...runs.map((r) => r.n)),
+    n = runs.length,
+    moy = n ? (runs.reduce((a, r) => a + r.n, 0) / n).toFixed(1).replace(".", ",") : "0",
+    wins = runs.filter((r) => r.n == B.length).length;
+  [
+    [dire("Record", "Best"), `${best} / ${B.length}`, dire("boss", "bosses")],
+    [dire("Runs notées", "Recorded runs"), String(n), dire("essais", "attempts")],
+    [dire("Moyenne", "Average"), moy, dire("boss par run", "bosses per run")],
+    [dire("Victoires", "Wins"), String(wins), dire("ligue vaincue", "league beaten")],
+  ].forEach((k, i) => {
+    const x = 56 + i * 274;
+    boite(x, 206, 258, 112, CARTE, 18, BORD);
+    txt(k[0].toUpperCase(), x + 18, 238, 12, LABEL, 210, 700);
+    txt(k[1], x + 18, 280, 34, "#f4f1ff", 210, 700);
+    txt(k[2], x + 18, 302, 13, DOUX, 210, 500);
+  });
+  boite(56, 338, 1088, 56, "rgba(124,79,208,0.16)", 16, BORD);
+  txt(
+    best >= B.length
+      ? dire("Objectif : ligue vaincue, tous les boss sont battus !", "Goal: league beaten, all bosses are down!")
+      : dire(
+          `Prochain objectif : battre ${B[best][0].split(" · ")[0]} (boss n° ${best + 1} sur ${B.length}).`,
+          `Next goal: beat ${B[best][0].split(" · ")[0]} (boss ${best + 1} of ${B.length}).`,
+        ),
+    76,
+    373,
+    19,
+    "#efe9ff",
+    1040,
+    600,
+  );
+  boite(56, 414, 660, 280, CARTE, 18, BORD);
+  txt(
+    dire("Progression des 12 dernières runs", "Last 12 runs progress").toUpperCase(),
+    76,
+    446,
+    12,
+    LABEL,
+    400,
+    700,
+  );
+  const l = [...runs].sort((a, b) => a.num - b.num).slice(-12),
+    sx = 82,
+    sw = 608,
+    sy = 664,
+    sh = 186,
+    bw = Math.min(34, sw / Math.max(1, l.length) - 8);
+  g.strokeStyle = "rgba(170,140,255,0.18)";
+  g.lineWidth = 1;
+  for (let i = 0; i <= 3; i++) {
+    const y = sy - (sh * i) / 3;
+    g.beginPath();
+    g.moveTo(sx, y);
+    g.lineTo(sx + sw, y);
+    g.stroke();
+  }
+  l.forEach((r, i) => {
+    const x = sx + i * (sw / Math.max(1, l.length)) + (sw / Math.max(1, l.length) - bw) / 2,
+      h = Math.max(4, (r.n / B.length) * sh),
+      gr2 = g.createLinearGradient(0, sy - h, 0, sy);
+    gr2.addColorStop(0, r.n == B.length ? "#f2c14a" : "#a78bfa");
+    gr2.addColorStop(1, "#4b2a9e");
+    g.fillStyle = gr2;
+    g.beginPath();
+    g.roundRect(x, sy - h, bw, h, 6);
+    g.fill();
+  });
+  txt(dire(`Record : ${best} / ${B.length}`, `Best: ${best} / ${B.length}`), 696, 446, 12, DOUX, 300, 600, "right");
+  boite(732, 414, 412, 280, CARTE, 18, BORD);
+  txt(dire("Ce qui te bat le plus", "What beats you most").toUpperCase(), 752, 446, 12, LABEL, 370, 700);
+  const adv = {};
+  runs.forEach((r) => r.adv && (adv[r.adv] = (adv[r.adv] || 0) + 1));
+  const topAdv = Object.entries(adv)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4);
+  if (topAdv.length)
+    topAdv.forEach(([p, k], i) => {
+      txt(`${i + 1}. ${en ? EN[id(p) - 1] || p : p}`, 752, 486 + i * 34, 18, "#eef0fa", 280, 600);
+      txt(`× ${k}`, 1122, 486 + i * 34, 17, "#f2c14a", 80, 700, "right");
+    });
+  else txt(dire("Aucune défaite notée.", "No defeat recorded."), 752, 488, 17, DOUX, 360);
+  txt(dire("Runs : ", "Runs: ") + n + " · " + dire("Essais au total : ", "Total attempts: ") + total(), 752, 628, 15, DOUX, 370, 500);
+  txt(dire("Jeu : ", "Game: ") + nomJeu(), 752, 656, 15, DOUX, 370, 500);
+  txt("Kaizo Atlas", 56, 728, 16, "#c4a1ff", 200, 700);
+  txt(
+    en
+      ? "Unofficial · Pokémon © Nintendo / Game Freak / The Pokémon Company"
+      : "Non officiel · Pokémon © Nintendo / Game Freak / The Pokémon Company",
+    1150,
+    728,
+    13,
+    "#9a92bd",
+    800,
+    500,
+    "right",
+  );
+  await new Promise((ok) =>
+    c.toBlob((b) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = `kaizo-atlas-stats-${jeu}.png`;
+      a.click();
+      ok();
+    }),
+  );
+}
+
 function statsPlus() {
   const en = document.documentElement.lang == "en",
     frDate = (d) =>
@@ -809,6 +1034,22 @@ f.t1.innerHTML = topt("Non noté");
 f.t2.innerHTML = topt("Aucun");
 $("#ft").innerHTML = topt("Tous les types");
 $("#ft").onchange = chercher;
+for (const s of ["#fr", "#fs"]) {
+  const e = $(s);
+  if (e) e.onchange = chercher;
+}
+$("#freset").onclick = () => {
+  $("#q").value = "";
+  $("#ft").value = "";
+  $("#fr").value = "";
+  $("#fs").value = "best";
+  $("#list").classList.remove("all");
+  chercher();
+};
+$("#fmore").onclick = () => {
+  $("#list").classList.add("all");
+  chercher();
+};
 f.p.onchange = () => {
   const i = id(f.p.value);
   if (i) f.bst.value = BST[i - 1];
@@ -1533,6 +1774,7 @@ const erreur = (e) =>
     ]),
   );
 function etat(user) {
+  rendreSync(user);
   setTimeout(() => accesCompte(user));
   if ($("#mbadge")) setTimeout(() => monBadge(user));
   const bt = $("#bcompte");
@@ -1804,6 +2046,9 @@ const voir = (n) => {
     if (d) {
       $("#q").value = "";
       $("#ft").value = "";
+      $("#fr").value = "";
+      $("#fs").value = "best";
+      $("#list").classList.remove("all");
       chercher();
       d.classList.remove("sup");
       d.open = true;
@@ -1876,6 +2121,147 @@ document.addEventListener &&
   });
 const loc = () => dire("fr", "en"),
   ORDRE = ["rbj", "oac", "rfvf", "emeraude", "platine", "hgss", "nb", "n2b2", "xy", "rosa", "usul"];
+/* ===== Version 2.1 : synchronisation des runs avec le compte ===== */
+const syncTout = () => {
+  const jeux = {};
+  for (const k of ORDRE) {
+    let r = [],
+      e = 0;
+    try {
+      const v = JSON.parse(localStorage.getItem("kaizo-" + k));
+      if (Array.isArray(v)) r = v.map(propre);
+      e = +localStorage.getItem("kaizo-" + k + "-essais") || 0;
+    } catch (x) {}
+    jeux[k] = { runs: r, essais: e };
+  }
+  return { v: 1, jeux };
+};
+const syncFusion = (a, b) => {
+  const out = { v: 1, jeux: {} };
+  for (const k of ORDRE) {
+    const A = (a.jeux && a.jeux[k]) || {},
+      C = (b.jeux && b.jeux[k]) || {},
+      m = new Map();
+    for (const r of [...(A.runs || []), ...(C.runs || [])]) m.set([r.num, r.date].join("|"), propre(r));
+    out.jeux[k] = { runs: [...m.values()], essais: Math.max(+A.essais || 0, +C.essais || 0) };
+  }
+  return out;
+};
+const syncAppliquer = (d) => {
+  for (const k of ORDRE) {
+    const j = (d.jeux && d.jeux[k]) || { runs: [], essais: 0 };
+    try {
+      localStorage.setItem("kaizo-" + k, JSON.stringify((j.runs || []).map(propre)));
+      localStorage.setItem("kaizo-" + k + "-essais", String(+j.essais || 0));
+    } catch (x) {}
+  }
+  const mien = (d.jeux && d.jeux[jeu]) || { runs: [], essais: 0 };
+  runs = (mien.runs || []).map(propre);
+  essais = Math.max(+mien.essais || 0, 0);
+  save();
+};
+const syncEtat = () => {
+  try {
+    return { base: localStorage.getItem("kaizo-sync-base"), remote: localStorage.getItem("kaizo-sync-remote") };
+  } catch (e) {
+    return {};
+  }
+};
+const syncNote = (base, remote) => {
+  try {
+    localStorage.setItem("kaizo-sync-base", base);
+    localStorage.setItem("kaizo-sync-remote", remote || "");
+  } catch (e) {}
+};
+function rendreSync(user) {
+  const z = $("#syncbox");
+  if (!z) return;
+  z.textContent = "";
+  z.appendChild(el("b", dire("Synchronisation avec le compte", "Sync with your account")));
+  if (!user) {
+    z.appendChild(
+      el(
+        "p",
+        dire(
+          "Connecte-toi pour retrouver tes runs sur tous tes appareils.",
+          "Sign in to find your runs on all your devices.",
+        ),
+      ),
+    );
+    return;
+  }
+  const st = syncEtat(),
+    loc = dire("fr-FR", "en-US");
+  z.appendChild(
+    el(
+      "p",
+      st.remote && !isNaN(Date.parse(st.remote))
+        ? dire("Dernière synchronisation : ", "Last sync: ") + new Date(st.remote).toLocaleString(loc)
+        : dire("Pas encore synchronisé sur cet appareil.", "Not synced on this device yet."),
+      "sync-last",
+    ),
+  );
+  const b = el("button", dire("Synchroniser mes runs", "Sync my runs"), "go sync-go");
+  b.type = "button";
+  const msg = el("small", "", "sync-msg");
+  msg.setAttribute("role", "status");
+  b.onclick = () => syncMain(user, msg);
+  z.append(b, msg);
+}
+async function syncMain(user, msg) {
+  msg.textContent = dire("Synchronisation…", "Syncing…");
+  let final = "";
+  try {
+    if (!sb) throw new Error("sb");
+    const local = syncTout();
+    const { data: ligne, error } = await sb
+      .from("run_sync")
+      .select("data,updated_at")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    if (error) throw error;
+    const st = syncEtat(),
+      localTxt = JSON.stringify(local),
+      vide = !Object.values(local.jeux).some((j) => j.runs.length || j.essais),
+      changeLocal = st.base == null ? !vide : st.base !== localTxt;
+    const pousser = async (data, texte) => {
+      const { data: up, error: e2 } = await sb
+        .from("run_sync")
+        .upsert({ user_id: user.id, data, updated_at: new Date().toISOString() })
+        .select("updated_at")
+        .single();
+      if (e2) throw e2;
+      syncNote(JSON.stringify(data), up.updated_at);
+      final = texte;
+    };
+    if (!ligne) await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
+    else {
+      const remoteTxt = JSON.stringify(ligne.data),
+        changeRemote = st.remote !== ligne.updated_at;
+      if (!changeLocal && !changeRemote) final = dire("Déjà à jour.", "Already up to date.");
+      else if (changeLocal && !changeRemote)
+        await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
+      else if (!changeLocal && changeRemote) {
+        syncAppliquer(ligne.data);
+        syncNote(remoteTxt, ligne.updated_at);
+        final = dire("Runs récupérées depuis ton compte.", "Runs downloaded from your account.");
+      } else {
+        const fus = syncFusion(ligne.data, local);
+        await pousser(fus, dire("Runs fusionnées : les deux côtés ont été gardés.", "Runs merged: both sides were kept."));
+        syncAppliquer(fus);
+      }
+    }
+  } catch (e) {
+    final = dire(
+      "Synchronisation impossible pour le moment. Vérifie ta connexion ou réessaie plus tard.",
+      "Sync unavailable right now. Check your connection or try again later.",
+    );
+  }
+  rendreSync(user);
+  const m2 = $("#syncbox .sync-msg");
+  if (m2) m2.textContent = final;
+}
+
 /* publication : 5 runs par jeu, la moins avancée laisse sa place */
 async function publier(r, bouton) {
   bouton.disabled = true;
@@ -4019,7 +4405,7 @@ function vitrine(carte) {
   });
 }
 function caseBingo(c, faite) {
-  const d = el("div", null, faite ? "ok" : ""),
+  const d = el("div", null, "bg-case" + (faite ? " ok" : "")),
     lab = c.type
       ? dire("avec un Pokémon", "with a Pokémon of type")
       : c.bst
@@ -4137,7 +4523,90 @@ async function bingo() {
       );
     zc.appendChild(l);
   });
+  historiqueBingo(moi);
 }
+function dessinerHistorique(entrees, noms, moi) {
+  const z = $("#bhist");
+  if (!z) return;
+  const parSem = {};
+  for (const e of entrees) (parSem[e.week] = parSem[e.week] || []).push(e);
+  const semaines = Object.keys(parSem).sort().reverse().slice(0, 12);
+  z.textContent = "";
+  if (!semaines.length) {
+    z.appendChild(
+      el(
+        "p",
+        dire(
+          "Aucune semaine terminée pour le moment. Les résultats apparaîtront lundi prochain.",
+          "No finished week yet. Results will appear next Monday.",
+        ),
+      ),
+    );
+    return;
+  }
+  for (const w of semaines) {
+    const cases = grille(w),
+      cl = classer(w, parSem[w]),
+      top = cl[0],
+      gagnants = top ? cl.filter((x) => x.points == top.points) : [],
+      d = el("details", null, "box bg-week"),
+      sum = el("summary");
+    sum.appendChild(imgd(imageBadge(w), "", dire("Badge de la semaine", "Badge of the week")));
+    const t = el("div", null, "bg-week-t");
+    t.appendChild(
+      el(
+        "b",
+        dire("Semaine du ", "Week of ") +
+          new Date(w).toLocaleDateString(dire("fr-FR", "en-US"), { day: "numeric", month: "long", year: "numeric" }),
+      ),
+    );
+    t.appendChild(
+      el(
+        "small",
+        gagnants.length
+          ? `${gagnants.map((x) => noms[x.uid] || "?").join(", ")} · ${top.points} pts · ${top.ok.filter(Boolean).length} / 9`
+          : dire("Personne n’a marqué de point.", "Nobody scored."),
+      ),
+    );
+    sum.appendChild(t);
+    const mien = moi ? cl.find((x) => x.uid == moi) : null;
+    if (mien) sum.appendChild(el("span", dire(`Toi : ${mien.points} pts`, `You: ${mien.points} pts`), "bg-mine"));
+    sum.appendChild(el("span", null, "bg-chev"));
+    sum.querySelector(".bg-chev").textContent = "▾";
+    d.appendChild(sum);
+    const wrap = el("div", null, "bg-mini-wrap"),
+      mini = el("div", null, "bg-mini"),
+      ok = gagnants.length ? gagnants[0].ok : [];
+    cases.forEach((c, i) => mini.appendChild(caseBingo(c, ok[i])));
+    wrap.appendChild(mini);
+    d.appendChild(wrap);
+    if (gagnants.length) d.open = true;
+    z.appendChild(d);
+  }
+}
+async function historiqueBingo(moi) {
+  const z = $("#bhist");
+  if (!z) return;
+  const { data, error } = await sb
+    .from("bingo_entries")
+    .select(COLONNES_BINGO)
+    .eq("verified", true)
+    .lt("week", lundi())
+    .order("week", { ascending: false })
+    .limit(2000);
+  if (error || !Array.isArray(data)) {
+    z.textContent = dire("Historique indisponible pour le moment.", "History unavailable right now.");
+    return;
+  }
+  const ids = [...new Set(data.map((x) => x.user_id))],
+    noms = {};
+  if (ids.length) {
+    const r = await sb.from("profiles").select("id,username").in("id", ids);
+    (r.data || []).forEach((x) => (noms[x.id] = x.username));
+  }
+  dessinerHistorique(data, noms, moi);
+}
+
 /* capture jeu + tracker : réduite sur l’appareil, visible seulement des modérateurs */
 const CAPTURE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 function reduireCapture(fichier) {
@@ -4172,6 +4641,24 @@ function saisie(z, envoyees) {
   }
   z.appendChild(el("h3", dire("Valider une run", "Submit a run")));
   z.appendChild(el("p", dire("Choisis une run notée cette semaine. Pour le badge, joins une capture du jeu avec le tracker.", "Pick a run recorded this week. For the badge, attach a screenshot of game and tracker."), "bg-lead"));
+  if (envoyees.length) {
+    const w = el("div", null, "bg-sent");
+    w.appendChild(el("b", dire("Mes envois de la semaine", "My submissions this week")));
+    [...envoyees]
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+      .forEach((e) => {
+        const l = el("div", null, "bg-sent-row"),
+          st = e.verified
+            ? [dire("Validé", "Verified"), "ok"]
+            : e.has_shot
+              ? [dire("En attente", "Pending"), "wait"]
+              : [dire("Sans capture", "No screenshot"), "none"];
+        l.appendChild(el("span", st[0], "bg-st " + st[1]));
+        l.appendChild(el("b", `${e.pokemon} · ${e.bosses} boss · ${Object.hasOwn(G, e.game) ? G[e.game].nom : e.game}`));
+        w.appendChild(l);
+      });
+    z.appendChild(w);
+  }
   if (!toutes.length) {
     z.appendChild(el("p", dire("Aucune nouvelle run cette semaine. Note une run dans « Jouer », puis reviens ici.", "No new run this week. Record one in Play, then come back.")));
     return;
@@ -4666,6 +5153,7 @@ function vueShiny() {
     $("#jouer .banner").after(a);
   }
 }
+rendreSync(null);
 onhashchange = view;
 view();
 render();
@@ -4792,7 +5280,7 @@ render();
   );
   add("Onglet Membres réservé aux membres connectés.=Members tab is for signed-in members only.");
   add(
-    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.",
+    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.|Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.=Sync runs with your account: upload and find your logbook on all your devices.|Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).=Bingo: history of past weeks and status of your submissions (pending or verified).|Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.=My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score.|Statistiques : objectif du prochain boss et image de tes statistiques à partager.=Stats: next boss goal and a stats image to share.|Chercher un Pokémon, un lieu, un dresseur=Search a Pokémon, a place, a trainer|Tous les résultats=All results|Victoires=Wins|Sans victoire=Without a win|Trier=Sort|Résultat=Result|Du meilleur au moins bon=Best to worst|Essai le plus récent=Newest attempt|Essai le plus ancien=Oldest attempt|Réinitialiser=Reset|Semaines passées=Past weeks|Les champions et leur grille.=Winners and their grid.",
   );
   add(
     "Rouge / Bleu / Jaune=Red / Blue / Yellow|Or / Argent / Cristal=Gold / Silver / Crystal|Rouge Feu / Vert Feuille=FireRed / LeafGreen|Émeraude=Emerald|Platine=Platinum|Or HeartGold / Argent SoulSilver=HeartGold / SoulSilver|Noir / Blanc=Black / White|Noir 2 / Blanc 2=Black 2 / White 2|Rubis Oméga / Saphir Alpha=Omega Ruby / Alpha Sapphire|Soleil / Lune et Ultra=Sun / Moon and Ultra",

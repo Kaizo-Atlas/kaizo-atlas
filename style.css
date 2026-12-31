@@ -2499,7 +2499,7 @@ summary em {
   width: 100%;
   margin: 0;
 }
-#bingo #bgrille > div {
+#bingo .bg-case {
   position: relative;
   aspect-ratio: 1.12;
   min-height: 0;
@@ -2520,18 +2520,18 @@ summary em {
     border-color 0.15s,
     transform 0.1s;
 }
-#bingo #bgrille > div:hover {
+#bingo .bg-case:hover {
   border-color: color-mix(in srgb, var(--v) 45%, transparent);
   transform: translateY(-2px);
 }
-#bingo #bgrille .bg-lab {
+#bingo .bg-case .bg-lab {
   font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   font-weight: 600;
   color: var(--m);
 }
-#bingo #bgrille strong {
+#bingo .bg-case strong {
   font-family: Cinzel, Georgia, serif;
   font-size: 26px;
   font-weight: 700;
@@ -2556,7 +2556,7 @@ summary em {
   height: 17px;
   border-radius: 4px;
 }
-#bingo #bgrille > div.ok {
+#bingo .bg-case.ok {
   border-color: color-mix(in srgb, var(--ok) 60%, transparent);
   background:
     radial-gradient(ellipse 95% 75% at 50% 0%, color-mix(in srgb, var(--ok) 24%, transparent), transparent 75%),
@@ -2565,10 +2565,10 @@ summary em {
     var(--card-shadow),
     0 0 22px color-mix(in srgb, var(--ok) 20%, transparent);
 }
-#bingo #bgrille > div.ok strong {
+#bingo .bg-case.ok strong {
   color: var(--ok);
 }
-#bingo #bgrille .tampon {
+#bingo .bg-case .tampon {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -2859,13 +2859,13 @@ summary em {
   #bingo #bgrille {
     gap: 8px;
   }
-  #bingo #bgrille > div {
+  #bingo .bg-case {
     aspect-ratio: auto;
     min-height: 116px;
     padding: 10px 6px;
     gap: 6px;
   }
-  #bingo #bgrille strong {
+  #bingo .bg-case strong {
     font-size: 20px;
   }
   #bingo .bpuce {
@@ -2878,14 +2878,14 @@ summary em {
     width: 14px;
     height: 14px;
   }
-  #bingo #bgrille .bg-lab {
+  #bingo .bg-case .bg-lab {
     font-size: 8px;
     letter-spacing: 0.02em;
   }
-  #bingo #bgrille > div.ok {
+  #bingo .bg-case.ok {
     padding-top: 24px;
   }
-  #bingo #bgrille .tampon {
+  #bingo .bg-case .tampon {
     top: 4px;
     right: 4px;
     width: 22px;
@@ -2902,4 +2902,328 @@ summary em {
   #bingo .bg-title {
     font-size: 18px;
   }
+}
+/* ===== Version 2.1 : synchro, Bingo historique, filtres et stats ===== */
+
+/* Mes runs : filtres */
+#runs .rf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+#runs .rf input,
+#runs .rf select {
+  width: 100%;
+}
+#runs .rf input {
+  grid-column: 1 / -1;
+}
+#runs .rf #freset {
+  width: auto;
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#runs .rf #fcount {
+  grid-column: 1 / -1;
+  color: var(--m);
+  font-size: 12.5px;
+}
+#runs #fmorep {
+  margin: 0 0 12px;
+}
+#runs #fmore {
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 11px;
+}
+#runs #list.all .item.sup {
+  display: block;
+}
+@media (max-width: 900px) {
+  #runs .rf {
+    grid-template-columns: 1fr 1fr;
+  }
+  #runs .rf #freset {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Synchronisation du compte */
+.syncbox {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--l);
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.syncbox b {
+  font-size: 14.5px;
+  color: var(--title);
+}
+.syncbox p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--m);
+}
+.syncbox button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.syncbox .sync-msg {
+  color: var(--m);
+}
+
+/* Stats : objectif et image */
+.st-outils {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.st-outils .box {
+  margin: 0;
+  padding: 18px 20px;
+}
+#objectif .st-lab {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.st-goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.st-goal-face {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--field);
+  border: 1px solid var(--l);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.st-goal-face img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.st-goal-txt {
+  flex: 1;
+  min-width: 0;
+}
+.st-goal-txt b {
+  display: block;
+  font-size: 15.5px;
+  color: var(--title);
+  margin-bottom: 2px;
+}
+.st-goal-txt p {
+  margin: 0 0 7px;
+  font-size: 12.5px;
+  color: var(--m);
+}
+.st-goal-txt .bar {
+  height: 8px;
+}
+.st-goal-ok {
+  font-size: 34px;
+}
+#statsimgbox > b {
+  display: block;
+  font-size: 15px;
+  color: var(--title);
+  margin-bottom: 6px;
+}
+#statsimgbox p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--m);
+}
+#statsimgbox button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+#statsimgbox button:disabled {
+  opacity: 0.4;
+}
+#statsmsg {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--m);
+}
+@media (max-width: 900px) {
+  .st-outils {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bingo : mes envois et historique */
+#bingo .bg-sent {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--l);
+  display: grid;
+  gap: 7px;
+}
+#bingo .bg-sent > b {
+  font-size: 13.5px;
+  color: var(--title);
+}
+#bingo .bg-sent + p {
+  margin: 10px 0 0;
+}
+#bingo .bg-sent-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--m);
+}
+#bingo .bg-sent-row b {
+  font-weight: 600;
+  color: var(--t);
+}
+#bingo .bg-st {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1px solid var(--l);
+}
+#bingo .bg-st.ok {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+  background: color-mix(in srgb, var(--ok) 12%, transparent);
+}
+#bingo .bg-st.wait {
+  color: var(--gold-text);
+  border-color: color-mix(in srgb, var(--gold-text) 50%, transparent);
+  background: color-mix(in srgb, var(--gold-text) 10%, transparent);
+}
+#bingo .bg-st.none {
+  color: var(--m);
+}
+#bhist {
+  display: grid;
+  gap: 10px;
+}
+#bhist > p {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--l);
+  border-radius: 14px;
+  background: var(--field);
+  font-size: 13px;
+  color: var(--m);
+}
+#bingo .bg-week {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+#bingo .bg-week > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  flex-wrap: wrap;
+}
+#bingo .bg-week > summary img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 0 8px #c9a0ffaa);
+}
+#bingo .bg-week-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+#bingo .bg-week-t b {
+  font-size: 14.5px;
+  color: var(--title);
+}
+#bingo .bg-week-t small {
+  font-size: 12px;
+  color: var(--m);
+}
+#bingo .bg-mine {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-text);
+  border: 1px solid color-mix(in srgb, var(--gold-text) 40%, transparent);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+#bingo .bg-week .bg-chev {
+  font-size: 12px;
+  color: var(--m);
+  transition: transform 0.15s;
+}
+#bingo .bg-week[open] .bg-chev {
+  transform: rotate(180deg);
+}
+#bingo .bg-mini-wrap {
+  padding: 0 16px 16px;
+}
+#bingo .bg-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#bingo .bg-mini .bg-case {
+  aspect-ratio: auto;
+  min-height: 84px;
+  padding: 8px 4px;
+  gap: 4px;
+  border-radius: 12px;
+}
+#bingo .bg-mini .bg-case .bg-lab {
+  font-size: 7.5px;
+  letter-spacing: 0.02em;
+}
+#bingo .bg-mini .bg-case strong {
+  font-size: 15px;
+}
+#bingo .bg-mini .bpuce {
+  gap: 3px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+}
+#bingo .bg-mini .bpuce img {
+  width: 11px;
+  height: 11px;
+}
+#bingo .bg-mini .bg-case .tampon {
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
 }
