@@ -1569,9 +1569,6 @@ span.badge.b-bingo img { width: 18px; height: 18px; object-fit: contain; vertica
 
 #accueil { border: 2px solid var(--v); }
 #accueil h3 { margin-top: 0; }
-.vpli > summary { background: none; border: 0; padding: 0; margin: 0; font-weight: 500; }
-.vpli > summary::before { content: "▸"; }
-.vpli[open] > summary::before { content: "▾"; }
 /* ===== Kaizo Atlas — thème « emblème cosmique » (calé sur le logo) ===== */
 :root {
   --bg: #f3f0fb;
@@ -1864,5 +1861,556 @@ summary em {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+/* ===== Version 2.0.4 : pages Jouer et Versions repensées ===== */
+#jouer .jh-hero {
+  padding: 0;
+  overflow: hidden;
+}
+#jouer .jh-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 22px;
+  padding: 22px 24px 0;
+}
+#jouer .jh-label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+  font-weight: 700;
+}
+#jouer #lp {
+  width: 100%;
+  font-size: 21px;
+  font-weight: 600;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--card-line);
+  background: var(--field);
+  color: var(--t);
+}
+#jouer .jh-hint {
+  display: block;
+  margin: 7px 2px 14px;
+  font-size: 12.5px;
+  color: var(--m);
+}
+#jouer #lstate .name {
+  display: none;
+}
+#jouer #lstate .types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+#jouer #lstate p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--m);
+  background: color-mix(in srgb, var(--v) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v) 26%, transparent);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+#jouer #lstate p b {
+  color: var(--t);
+}
+#jouer .jh-prog {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--l);
+}
+#jouer .jh-prog-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+#jouer .jh-prog-head small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+  font-weight: 700;
+}
+#jouer .jh-prog-head b {
+  font-size: 20px;
+  color: var(--title);
+  font-variant-numeric: tabular-nums;
+}
+#jouer .jh-prog .bar {
+  height: 12px;
+}
+#jouer .jh-act {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+#jouer .jh-act #lnext {
+  flex: 1;
+  padding: 14px 18px;
+  font-size: 16px;
+  border-radius: 13px;
+}
+#jouer .jh-act #lundo {
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  color: var(--m);
+}
+#jouer .jh-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 250px;
+  border-radius: 16px;
+  border: 1px solid var(--l);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 62%, color-mix(in srgb, var(--v) 28%, transparent), transparent 72%),
+    var(--s);
+  overflow: hidden;
+  padding: 26px 12px 12px;
+}
+#jouer .jh-art small {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+  font-weight: 700;
+}
+#jouer .jh-art #hart {
+  width: 100%;
+  max-width: 215px;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
+}
+#jouer .jh-path {
+  padding: 16px 24px 18px;
+  margin-top: 20px;
+  border-top: 1px solid var(--l);
+  background: color-mix(in srgb, var(--field) 55%, transparent);
+}
+#jouer .jh-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+#jouer .jh-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+#jouer .jh-head small {
+  font-size: 12.5px;
+  color: var(--m);
+}
+#jouer .jh-head a {
+  margin-left: auto;
+  font-size: 13px;
+  text-decoration: none;
+}
+#jouer .jh-path #path {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 6px;
+}
+#jouer .jh-path #path .heads {
+  gap: 2px;
+}
+#jouer .jh-path #path .head {
+  width: 50px;
+  height: 56px;
+}
+#jouer .jh-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+#jouer .jh-details {
+  padding: 18px 20px;
+}
+#jouer .jh-details .lchamps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin: 0;
+}
+#jouer .jh-details label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--m);
+}
+#jouer .jh-details input,
+#jouer .jh-details select {
+  padding: 10px 12px;
+}
+#jouer .jh-side {
+  display: grid;
+  gap: 16px;
+}
+#jouer .jh-end,
+#jouer .jh-manual {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+#jouer .jh-end b,
+#jouer .jh-manual b {
+  font-size: 15.5px;
+  color: var(--title);
+}
+#jouer .jh-end p,
+#jouer .jh-manual p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--m);
+}
+#jouer .jh-end #lend {
+  margin-top: 6px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  width: 100%;
+}
+#jouer .jh-end #lzero {
+  margin: 4px 0 0;
+  padding: 4px 2px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--m);
+  font-size: 12.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#jouer .jh-end #lzero:hover {
+  color: var(--a);
+  filter: none;
+}
+#jouer .jh-manual {
+  background: color-mix(in srgb, var(--field) 45%, transparent);
+}
+#jouer .jh-manual #manual {
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+#jouer .jh-last {
+  margin-top: 22px;
+}
+#jouer .jh-last #last {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+#jouer .jh-last .row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--card-line);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.15s, transform 0.1s;
+}
+#jouer .jh-last .row:hover {
+  border-color: var(--v);
+  transform: translateY(-2px);
+}
+#jouer .jh-last .row img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+#jouer .jh-last .row div {
+  min-width: 0;
+}
+#jouer .jh-last .row b {
+  display: block;
+  font-size: 15.5px;
+  margin-bottom: 2px;
+}
+#jouer .jh-last .row small {
+  color: var(--m);
+  font-size: 12px;
+}
+#jouer .jh-last .row > span {
+  margin-left: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-text);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  #jouer .jh-top {
+    grid-template-columns: 1fr;
+    padding: 18px 18px 0;
+  }
+  #jouer .jh-art {
+    max-width: 260px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  #jouer .jh-cols {
+    grid-template-columns: 1fr;
+  }
+  #jouer .jh-path {
+    padding: 14px 18px 16px;
+  }
+}
+
+/* Versions : sommaire, carte de la version en cours, anciennes repliées */
+#versions .mv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+#versions .mv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 6px 16px var(--glow);
+}
+#versions .mv-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dffa1;
+  box-shadow: 0 0 8px #7dffa1;
+}
+#versions .mv-head p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--m);
+}
+#versions .mv-stat {
+  text-align: center;
+  padding: 4px 14px;
+  border-left: 1px solid var(--l);
+  flex: none;
+}
+#versions .mv-stat b {
+  display: block;
+  font-size: 22px;
+  color: var(--title);
+  line-height: 1.15;
+}
+#versions .mv-stat small {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#versions .mv-layout {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+#versions .mv-toc {
+  position: sticky;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+}
+#versions .mv-toc > b {
+  padding: 4px 10px 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#versions .mv-toc a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: var(--m);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+#versions .mv-toc a span {
+  font-size: 11px;
+  opacity: 0.75;
+  font-weight: 500;
+}
+#versions .mv-toc a:hover {
+  background: color-mix(in srgb, var(--v) 12%, transparent);
+  color: var(--t);
+}
+#versions .mv-toc a.on {
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  color: #fff;
+  border-color: color-mix(in srgb, var(--v) 55%, #fff);
+  box-shadow: 0 6px 14px var(--glow);
+}
+#versions .mv-list {
+  min-width: 0;
+}
+#versions .mv-card {
+  margin: 0 0 12px;
+  padding: 18px 20px;
+  scroll-margin-top: 16px;
+}
+#versions .mv-card.mv-current {
+  border-color: color-mix(in srgb, var(--v) 55%, transparent);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.45),
+    0 0 34px color-mix(in srgb, var(--v) 20%, transparent);
+}
+#versions .mv-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#versions .mv-ver {
+  font-family: Cinzel, Georgia, serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--title);
+}
+#versions .mv-ver.sm {
+  font-size: 14.5px;
+}
+#versions .mv-date {
+  font-size: 11.5px;
+  color: var(--m);
+  border: 1px solid var(--l);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+#versions .mv-tag {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold-text);
+  border: 1px solid color-mix(in srgb, var(--gold-text) 45%, transparent);
+  background: color-mix(in srgb, var(--gold-text) 10%, transparent);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+#versions .mv-card ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#versions .mv-card ul li::marker {
+  color: var(--v);
+}
+#versions .mv-subs {
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--v) 36%, transparent);
+  display: grid;
+  gap: 14px;
+}
+#versions .mv-sub ul {
+  margin-top: 7px;
+}
+#versions details.mv-card > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+#versions details.mv-card > summary::-webkit-details-marker {
+  display: none;
+}
+#versions details.mv-card > summary::before {
+  content: none;
+}
+#versions details.mv-card > summary span {
+  margin-left: 0;
+}
+#versions details.mv-card > summary .mv-count {
+  margin-left: auto;
+}
+#versions .mv-count {
+  font-size: 11.5px;
+  color: var(--m);
+}
+#versions .mv-chev {
+  font-size: 12px;
+  color: var(--m);
+  transition: transform 0.15s;
+}
+#versions details.mv-card[open] .mv-chev {
+  transform: rotate(180deg);
+}
+#versions details.mv-card {
+  transition: border-color 0.15s;
+}
+#versions details.mv-card:hover {
+  border-color: color-mix(in srgb, var(--v) 45%, transparent);
+}
+#versions details.mv-card[open] > ul {
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  #versions .mv-layout {
+    grid-template-columns: 1fr;
+  }
+  #versions .mv-toc {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+  }
+  #versions .mv-toc > b {
+    display: none;
+  }
+  #versions .mv-toc a {
+    padding: 6px 11px;
+    border: 1px solid var(--l);
+  }
+  #versions .mv-toc a span {
+    display: none;
   }
 }

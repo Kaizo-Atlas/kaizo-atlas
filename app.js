@@ -853,6 +853,13 @@ function direct() {
   $("#lnext").textContent = fin ? "Tous les boss sont battus" : "Boss battu";
   $("#lnext").disabled = fin;
   $("#lend").textContent = fin ? "Enregistrer la victoire" : "Mon Pokémon est tombé";
+  $("#jcount").textContent = `${live.n} / ${B.length} boss`;
+  const jb = $("#jbar"), jw = $("#jbarwrap");
+  if (jb) jb.style.width = (B.length ? (live.n / B.length) * 100 : 0) + "%";
+  if (jw) {
+    jw.setAttribute("aria-valuemax", B.length);
+    jw.setAttribute("aria-valuenow", live.n);
+  }
 }
 
 $("#lp").onchange = (e) => {
@@ -2124,25 +2131,6 @@ for (const [i, k] of Object.entries(CHAMPS)) {
   e.addEventListener("blur", n);
 }
 remplir();
-/* boutons de la run en cours, regroupés par usage */
-const boite = (cl, titre, ...els) => {
-  const d = document.createElement("div");
-  d.className = cl;
-  if (titre) {
-    const s = document.createElement("small");
-    s.textContent = titre;
-    d.appendChild(s);
-  }
-  els.forEach((e) => d.appendChild(e));
-  return d;
-};
-const ancrage = $("#lstate").parentNode,
-  anciens = [$("#lnext").parentNode];
-ancrage.append(
-  boite("lzone", "Progression", $("#lnext"), $("#lundo")),
-  boite("lzone", "Fin de la run", $("#lend"), $("#lzero")),
-);
-anciens.forEach((p) => p.remove());
 /* thème en bas du menu */
 $("#menu nav").insertBefore($("#theme"), $('#menu a[href="#versions"]'));
 /* avertir avant de quitter s'il y a des changements non sauvegardés */
@@ -3875,7 +3863,7 @@ function alerte(boite, liste) {
       regles(f.p.value, f.bst.value, f.talent.value, [f.c1.value, f.c2.value, f.c3.value, f.c4.value]),
     );
   for (const ev of ["change", "focusout"]) {
-    $(".hero").addEventListener(ev, () => setTimeout(voirLive));
+    $(".jh-hero").addEventListener(ev, () => setTimeout(voirLive));
     f.addEventListener(ev, () => setTimeout(voirFiche));
   }
   f.addEventListener("reset", () => setTimeout(voirFiche));
@@ -4506,16 +4494,131 @@ function vueShiny() {
     b.appendChild(ol);
     $("#guide").insertBefore(b, credits);
   }
-  /* historique : seule la dernière version reste ouverte */
-  [...document.querySelectorAll("#versions > .box")].slice(1).forEach((b) => {
-    const titre = b.querySelector("h3");
-    if (!titre) return;
-    const d = el("details", null, "box vpli");
-    d.appendChild(el("summary", titre.textContent));
-    titre.remove();
-    d.append(...b.childNodes);
-    b.replaceWith(d);
-  });
+  /* historique : versions en cartes, la dernière ouverte, avec sommaire */
+  {
+    const sec = $("#versions"),
+      ban = sec.querySelector(".banner"),
+      num = (t) => t.replace(/^Version\s*/i, "").trim(),
+      idV = (t) => "v" + num(t).replace(/\./g, ""),
+      dateDe = (b) => (b.querySelector(":scope > small") || { textContent: "" }).textContent.trim(),
+      blocs = [...sec.children].filter((b) => b.classList.contains("box")),
+      mk = (t, cl, txt) => el(t, txt, cl);
+    const data = blocs.map((b) => ({
+      t: b.querySelector("h3").textContent.trim(),
+      d: dateDe(b),
+      ul: [...b.children].find((e) => e.tagName === "UL"),
+      subs: [...b.children]
+        .filter((e) => e.classList.contains("sous"))
+        .map((s) => ({
+          t: s.querySelector("h3").textContent.trim(),
+          d: dateDe(s),
+          ul: s.querySelector("ul"),
+        })),
+    }));
+    if (data.length) {
+      const compte = (b) =>
+          (b.ul ? b.ul.children.length : 0) +
+          b.subs.reduce((a, s) => a + (s.ul ? s.ul.children.length : 0), 0),
+        ligne = (t, d, sous) => {
+          const r = mk("div", "mv-row");
+          r.append(mk("span", "mv-ver" + (sous ? " sm" : ""), t), mk("span", "mv-date", d));
+          return r;
+        },
+        sousBlocs = (subs) => {
+          const w = mk("div", "mv-subs");
+          subs.forEach((s, j) => {
+            const sub = mk("div", "mv-sub"),
+              r = ligne(s.t, s.d, true);
+            if (j === subs.length - 1) r.append(mk("span", "mv-tag", dire("Dernière", "Latest")));
+            sub.append(r);
+            if (s.ul) sub.append(s.ul);
+            w.append(sub);
+          });
+          return w;
+        },
+        toc = mk("nav", "box mv-toc"),
+        liste = mk("div", "mv-list");
+      toc.setAttribute("aria-label", dire("Sommaire des versions", "Versions list"));
+      toc.append(mk("b", null, dire("Sommaire", "Contents")));
+      const dernier = data[0].subs.length
+        ? num(data[0].subs[data[0].subs.length - 1].t)
+        : num(data[0].t);
+      data.forEach((b, i) => {
+        const id = idV(b.t),
+          n = compte(b),
+          a = mk("a", i ? null : "on", "");
+        a.href = "#" + id;
+        a.append(mk("b", null, num(b.t)), mk("span", null, String(n)));
+        toc.append(a);
+        let carte;
+        if (!i) {
+          carte = mk("article", "box mv-card mv-current");
+          const r = ligne(b.t, b.d);
+          r.append(mk("span", "mv-tag", dire("En cours", "Current")));
+          carte.append(r);
+        } else {
+          carte = mk("details", "box mv-card");
+          const sum = mk("summary");
+          sum.append(mk("span", "mv-ver", b.t), mk("span", "mv-date", b.d));
+          let txt = `${n} ${dire(n > 1 ? "changements" : "changement", n > 1 ? "changes" : "change")}`;
+          if (b.subs.length)
+            txt += ` · ${b.subs.length} ${dire(b.subs.length > 1 ? "sous-versions" : "sous-version", b.subs.length > 1 ? "sub-versions" : "sub-version")}`;
+          sum.append(mk("span", "mv-count", txt), mk("span", "mv-chev", "▾"));
+          carte.append(sum);
+        }
+        if (b.ul) carte.append(b.ul);
+        if (b.subs.length) carte.append(sousBlocs(b.subs));
+        carte.id = id;
+        liste.append(carte);
+      });
+      const tete = mk("div", "box mv-head"),
+        hg = mk("div"),
+        badge = mk("span", "mv-badge");
+      badge.append(mk("i"), document.createTextNode(dire("Dernière version : ", "Latest version: ") + dernier));
+      hg.append(
+        badge,
+        mk(
+          "p",
+          null,
+          dire(
+            "Chaque changement du site, du plus récent au plus ancien.",
+            "Every change on the site, newest first.",
+          ),
+        ),
+      );
+      const st = mk("div", "mv-stat");
+      st.append(mk("b", null, String(data.length)), mk("small", null, "versions"));
+      tete.append(hg, st);
+      const mise = mk("div", "mv-layout");
+      mise.append(toc, liste);
+      sec.innerHTML = "";
+      sec.append(ban, tete, mise);
+      const liens = [...toc.querySelectorAll("a")],
+        actif = (a) => liens.forEach((x) => x.classList.toggle("on", x === a));
+      toc.addEventListener("click", (e) => {
+        const a = e.target.closest("a");
+        if (!a) return;
+        e.preventDefault();
+        const c = document.getElementById(a.hash.slice(1));
+        if (!c) return;
+        if (c.tagName === "DETAILS") c.open = true;
+        actif(a);
+        c.scrollIntoView({ block: "start" });
+      });
+      window.addEventListener(
+        "scroll",
+        () => {
+          let bon = liens[0];
+          for (const a of liens) {
+            const c = document.getElementById(a.hash.slice(1));
+            if (c && c.getBoundingClientRect().top <= 170) bon = a;
+          }
+          actif(bon);
+        },
+        { passive: true },
+      );
+    }
+  }
   /* accueil à la première visite */
   let nouveau = false;
   try {
@@ -4663,7 +4766,7 @@ render();
   );
   add("Onglet Membres réservé aux membres connectés.=Members tab is for signed-in members only.");
   add(
-    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Classement de la semaine=Weekly ranking|1 point par case, +3 par ligne ou diagonale, +10 pour la grille complète. Seules les runs notées cette semaine comptent.=1 point per box, +3 per line or diagonal, +10 for a full grid. Only runs recorded this week count.|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.",
+    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Classement de la semaine=Weekly ranking|1 point par case, +3 par ligne ou diagonale, +10 pour la grille complète. Seules les runs notées cette semaine comptent.=1 point per box, +3 per line or diagonal, +10 for a full grid. Only runs recorded this week count.|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten",
   );
   add(
     "Rouge / Bleu / Jaune=Red / Blue / Yellow|Or / Argent / Cristal=Gold / Silver / Crystal|Rouge Feu / Vert Feuille=FireRed / LeafGreen|Émeraude=Emerald|Platine=Platinum|Or HeartGold / Argent SoulSilver=HeartGold / SoulSilver|Noir / Blanc=Black / White|Noir 2 / Blanc 2=Black 2 / White 2|Rubis Oméga / Saphir Alpha=Omega Ruby / Alpha Sapphire|Soleil / Lune et Ultra=Sun / Moon and Ultra",
