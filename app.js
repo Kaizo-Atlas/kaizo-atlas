@@ -91,6 +91,34 @@ const G = {
     l: "Pavonnay,Ondes-sur-Mer,Volucité,Méanville,Port Yoneuve,Parsemille,Janusia,Papeloa,Ranch d’Amaillide,Égouts,Désert Délassant,Grotte Électrolithe,Mont Foré,Tour des Cieux,Frégate Plasma,Route Victoire,Ligue Pokémon",
   },
 };
+/* Formes régionales : seulement dans les jeux où elles existent */
+const FORMES = {
+  usul: [
+    ["Rattata d’Alola", "Alolan Rattata", 10091, ["Ténèbres", "Normal"], 253],
+    ["Rattatac d’Alola", "Alolan Raticate", 10092, ["Ténèbres", "Normal"], 413],
+    ["Raichu d’Alola", "Alolan Raichu", 10100, ["Électrik", "Psy"], 485],
+    ["Sabelette d’Alola", "Alolan Sandshrew", 10101, ["Glace", "Acier"], 300],
+    ["Sablaireau d’Alola", "Alolan Sandslash", 10102, ["Glace", "Acier"], 450],
+    ["Goupix d’Alola", "Alolan Vulpix", 10103, ["Glace"], 299],
+    ["Feunard d’Alola", "Alolan Ninetales", 10104, ["Glace", "Fée"], 505],
+    ["Taupiqueur d’Alola", "Alolan Diglett", 10105, ["Sol", "Acier"], 265],
+    ["Triopikeur d’Alola", "Alolan Dugtrio", 10106, ["Sol", "Acier"], 425],
+    ["Miaouss d’Alola", "Alolan Meowth", 10107, ["Ténèbres"], 290],
+    ["Persian d’Alola", "Alolan Persian", 10108, ["Ténèbres"], 440],
+    ["Racaillou d’Alola", "Alolan Geodude", 10109, ["Roche", "Électrik"], 300],
+    ["Gravalanch d’Alola", "Alolan Graveler", 10110, ["Roche", "Électrik"], 390],
+    ["Grolem d’Alola", "Alolan Golem", 10111, ["Roche", "Électrik"], 495],
+    ["Tadmorv d’Alola", "Alolan Grimer", 10112, ["Poison", "Ténèbres"], 325],
+    ["Grotadmorv d’Alola", "Alolan Muk", 10113, ["Poison", "Ténèbres"], 500],
+    ["Noadkoko d’Alola", "Alolan Exeggutor", 10114, ["Plante", "Dragon"], 530],
+    ["Ossatueur d’Alola", "Alolan Marowak", 10115, ["Feu", "Spectre"], 425],
+  ],
+};
+const FORME = {};
+for (const l of Object.values(FORMES))
+  for (const x of l)
+    FORME[x[0].toLowerCase()] = FORME[x[1].toLowerCase()] = { fr: x[0], en: x[1], id: x[2], types: x[3], bst: x[4] };
+const formeDe = (n) => FORME[String(n == null ? "" : n).trim().toLowerCase()];
 let jeu = "platine";
 try {
   jeu = localStorage.getItem("kaizo-jeu") || jeu;
@@ -149,15 +177,46 @@ const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const EN = ["Bulbasaur", "Ivysaur", "Venusaur", "Charmander", "Charmeleon", "Charizard", "Squirtle", "Wartortle", "Blastoise", "Caterpie", "Metapod", "Butterfree", "Weedle", "Kakuna", "Beedrill", "Pidgey", "Pidgeotto", "Pidgeot", "Rattata", "Raticate", "Spearow", "Fearow", "Ekans", "Arbok", "Pikachu", "Raichu", "Sandshrew", "Sandslash", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Clefairy", "Clefable", "Vulpix", "Ninetales", "Jigglypuff", "Wigglytuff", "Zubat", "Golbat", "Oddish", "Gloom", "Vileplume", "Paras", "Parasect", "Venonat", "Venomoth", "Diglett", "Dugtrio", "Meowth", "Persian", "Psyduck", "Golduck", "Mankey", "Primeape", "Growlithe", "Arcanine", "Poliwag", "Poliwhirl", "Poliwrath", "Abra", "Kadabra", "Alakazam", "Machop", "Machoke", "Machamp", "Bellsprout", "Weepinbell", "Victreebel", "Tentacool", "Tentacruel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash", "Slowpoke", "Slowbro", "Magnemite", "Magneton", "Farfetch’d", "Doduo", "Dodrio", "Seel", "Dewgong", "Grimer", "Muk", "Shellder", "Cloyster", "Gastly", "Haunter", "Gengar", "Onix", "Drowzee", "Hypno", "Krabby", "Kingler", "Voltorb", "Electrode", "Exeggcute", "Exeggutor", "Cubone", "Marowak", "Hitmonlee", "Hitmonchan", "Lickitung", "Koffing", "Weezing", "Rhyhorn", "Rhydon", "Chansey", "Tangela", "Kangaskhan", "Horsea", "Seadra", "Goldeen", "Seaking", "Staryu", "Starmie", "Mr. Mime", "Scyther", "Jynx", "Electabuzz", "Magmar", "Pinsir", "Tauros", "Magikarp", "Gyarados", "Lapras", "Ditto", "Eevee", "Vaporeon", "Jolteon", "Flareon", "Porygon", "Omanyte", "Omastar", "Kabuto", "Kabutops", "Aerodactyl", "Snorlax", "Articuno", "Zapdos", "Moltres", "Dratini", "Dragonair", "Dragonite", "Mewtwo", "Mew", "Chikorita", "Bayleef", "Meganium", "Cyndaquil", "Quilava", "Typhlosion", "Totodile", "Croconaw", "Feraligatr", "Sentret", "Furret", "Hoothoot", "Noctowl", "Ledyba", "Ledian", "Spinarak", "Ariados", "Crobat", "Chinchou", "Lanturn", "Pichu", "Cleffa", "Igglybuff", "Togepi", "Togetic", "Natu", "Xatu", "Mareep", "Flaaffy", "Ampharos", "Bellossom", "Marill", "Azumarill", "Sudowoodo", "Politoed", "Hoppip", "Skiploom", "Jumpluff", "Aipom", "Sunkern", "Sunflora", "Yanma", "Wooper", "Quagsire", "Espeon", "Umbreon", "Murkrow", "Slowking", "Misdreavus", "Unown", "Wobbuffet", "Girafarig", "Pineco", "Forretress", "Dunsparce", "Gligar", "Steelix", "Snubbull", "Granbull", "Qwilfish", "Scizor", "Shuckle", "Heracross", "Sneasel", "Teddiursa", "Ursaring", "Slugma", "Magcargo", "Swinub", "Piloswine", "Corsola", "Remoraid", "Octillery", "Delibird", "Mantine", "Skarmory", "Houndour", "Houndoom", "Kingdra", "Phanpy", "Donphan", "Porygon2", "Stantler", "Smeargle", "Tyrogue", "Hitmontop", "Smoochum", "Elekid", "Magby", "Miltank", "Blissey", "Raikou", "Entei", "Suicune", "Larvitar", "Pupitar", "Tyranitar", "Lugia", "Ho-Oh", "Celebi", "Treecko", "Grovyle", "Sceptile", "Torchic", "Combusken", "Blaziken", "Mudkip", "Marshtomp", "Swampert", "Poochyena", "Mightyena", "Zigzagoon", "Linoone", "Wurmple", "Silcoon", "Beautifly", "Cascoon", "Dustox", "Lotad", "Lombre", "Ludicolo", "Seedot", "Nuzleaf", "Shiftry", "Taillow", "Swellow", "Wingull", "Pelipper", "Ralts", "Kirlia", "Gardevoir", "Surskit", "Masquerain", "Shroomish", "Breloom", "Slakoth", "Vigoroth", "Slaking", "Nincada", "Ninjask", "Shedinja", "Whismur", "Loudred", "Exploud", "Makuhita", "Hariyama", "Azurill", "Nosepass", "Skitty", "Delcatty", "Sableye", "Mawile", "Aron", "Lairon", "Aggron", "Meditite", "Medicham", "Electrike", "Manectric", "Plusle", "Minun", "Volbeat", "Illumise", "Roselia", "Gulpin", "Swalot", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Numel", "Camerupt", "Torkoal", "Spoink", "Grumpig", "Spinda", "Trapinch", "Vibrava", "Flygon", "Cacnea", "Cacturne", "Swablu", "Altaria", "Zangoose", "Seviper", "Lunatone", "Solrock", "Barboach", "Whiscash", "Corphish", "Crawdaunt", "Baltoy", "Claydol", "Lileep", "Cradily", "Anorith", "Armaldo", "Feebas", "Milotic", "Castform", "Kecleon", "Shuppet", "Banette", "Duskull", "Dusclops", "Tropius", "Chimecho", "Absol", "Wynaut", "Snorunt", "Glalie", "Spheal", "Sealeo", "Walrein", "Clamperl", "Huntail", "Gorebyss", "Relicanth", "Luvdisc", "Bagon", "Shelgon", "Salamence", "Beldum", "Metang", "Metagross", "Regirock", "Regice", "Registeel", "Latias", "Latios", "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys", "Turtwig", "Grotle", "Torterra", "Chimchar", "Monferno", "Infernape", "Piplup", "Prinplup", "Empoleon", "Starly", "Staravia", "Staraptor", "Bidoof", "Bibarel", "Kricketot", "Kricketune", "Shinx", "Luxio", "Luxray", "Budew", "Roserade", "Cranidos", "Rampardos", "Shieldon", "Bastiodon", "Burmy", "Wormadam", "Mothim", "Combee", "Vespiquen", "Pachirisu", "Buizel", "Floatzel", "Cherubi", "Cherrim", "Shellos", "Gastrodon", "Ambipom", "Drifloon", "Drifblim", "Buneary", "Lopunny", "Mismagius", "Honchkrow", "Glameow", "Purugly", "Chingling", "Stunky", "Skuntank", "Bronzor", "Bronzong", "Bonsly", "Mime Jr.", "Happiny", "Chatot", "Spiritomb", "Gible", "Gabite", "Garchomp", "Munchlax", "Riolu", "Lucario", "Hippopotas", "Hippowdon", "Skorupi", "Drapion", "Croagunk", "Toxicroak", "Carnivine", "Finneon", "Lumineon", "Mantyke", "Snover", "Abomasnow", "Weavile", "Magnezone", "Lickilicky", "Rhyperior", "Tangrowth", "Electivire", "Magmortar", "Togekiss", "Yanmega", "Leafeon", "Glaceon", "Gliscor", "Mamoswine", "Porygon-Z", "Gallade", "Probopass", "Dusknoir", "Froslass", "Rotom", "Uxie", "Mesprit", "Azelf", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus", "Victini", "Snivy", "Servine", "Serperior", "Tepig", "Pignite", "Emboar", "Oshawott", "Dewott", "Samurott", "Patrat", "Watchog", "Lillipup", "Herdier", "Stoutland", "Purrloin", "Liepard", "Pansage", "Simisage", "Pansear", "Simisear", "Panpour", "Simipour", "Munna", "Musharna", "Pidove", "Tranquill", "Unfezant", "Blitzle", "Zebstrika", "Roggenrola", "Boldore", "Gigalith", "Woobat", "Swoobat", "Drilbur", "Excadrill", "Audino", "Timburr", "Gurdurr", "Conkeldurr", "Tympole", "Palpitoad", "Seismitoad", "Throh", "Sawk", "Sewaddle", "Swadloon", "Leavanny", "Venipede", "Whirlipede", "Scolipede", "Cottonee", "Whimsicott", "Petilil", "Lilligant", "Basculin", "Sandile", "Krokorok", "Krookodile", "Darumaka", "Darmanitan", "Maractus", "Dwebble", "Crustle", "Scraggy", "Scrafty", "Sigilyph", "Yamask", "Cofagrigus", "Tirtouga", "Carracosta", "Archen", "Archeops", "Trubbish", "Garbodor", "Zorua", "Zoroark", "Minccino", "Cinccino", "Gothita", "Gothorita", "Gothitelle", "Solosis", "Duosion", "Reuniclus", "Ducklett", "Swanna", "Vanillite", "Vanillish", "Vanilluxe", "Deerling", "Sawsbuck", "Emolga", "Karrablast", "Escavalier", "Foongus", "Amoonguss", "Frillish", "Jellicent", "Alomomola", "Joltik", "Galvantula", "Ferroseed", "Ferrothorn", "Klink", "Klang", "Klinklang", "Tynamo", "Eelektrik", "Eelektross", "Elgyem", "Beheeyem", "Litwick", "Lampent", "Chandelure", "Axew", "Fraxure", "Haxorus", "Cubchoo", "Beartic", "Cryogonal", "Shelmet", "Accelgor", "Stunfisk", "Mienfoo", "Mienshao", "Druddigon", "Golett", "Golurk", "Pawniard", "Bisharp", "Bouffalant", "Rufflet", "Braviary", "Vullaby", "Mandibuzz", "Heatmor", "Durant", "Deino", "Zweilous", "Hydreigon", "Larvesta", "Volcarona", "Cobalion", "Terrakion", "Virizion", "Tornadus", "Thundurus", "Reshiram", "Zekrom", "Landorus", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Chespin", "Quilladin", "Chesnaught", "Fennekin", "Braixen", "Delphox", "Froakie", "Frogadier", "Greninja", "Bunnelby", "Diggersby", "Fletchling", "Fletchinder", "Talonflame", "Scatterbug", "Spewpa", "Vivillon", "Litleo", "Pyroar", "Flabébé", "Floette", "Florges", "Skiddo", "Gogoat", "Pancham", "Pangoro", "Furfrou", "Espurr", "Meowstic", "Honedge", "Doublade", "Aegislash", "Spritzee", "Aromatisse", "Swirlix", "Slurpuff", "Inkay", "Malamar", "Binacle", "Barbaracle", "Skrelp", "Dragalge", "Clauncher", "Clawitzer", "Helioptile", "Heliolisk", "Tyrunt", "Tyrantrum", "Amaura", "Aurorus", "Sylveon", "Hawlucha", "Dedenne", "Carbink", "Goomy", "Sliggoo", "Goodra", "Klefki", "Phantump", "Trevenant", "Pumpkaboo", "Gourgeist", "Bergmite", "Avalugg", "Noibat", "Noivern", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Rowlet", "Dartrix", "Decidueye", "Litten", "Torracat", "Incineroar", "Popplio", "Brionne", "Primarina", "Pikipek", "Trumbeak", "Toucannon", "Yungoos", "Gumshoos", "Grubbin", "Charjabug", "Vikavolt", "Crabrawler", "Crabominable", "Oricorio", "Cutiefly", "Ribombee", "Rockruff", "Lycanroc", "Wishiwashi", "Mareanie", "Toxapex", "Mudbray", "Mudsdale", "Dewpider", "Araquanid", "Fomantis", "Lurantis", "Morelull", "Shiinotic", "Salandit", "Salazzle", "Stufful", "Bewear", "Bounsweet", "Steenee", "Tsareena", "Comfey", "Oranguru", "Passimian", "Wimpod", "Golisopod", "Sandygast", "Palossand", "Pyukumuku", "Type: Null", "Silvally", "Minior", "Komala", "Turtonator", "Togedemaru", "Mimikyu", "Bruxish", "Drampa", "Dhelmise", "Jangmo-o", "Hakamo-o", "Kommo-o", "Tapu Koko", "Tapu Lele", "Tapu Bulu", "Tapu Fini", "Cosmog", "Cosmoem", "Solgaleo", "Lunala", "Nihilego", "Buzzwole", "Pheromosa", "Xurkitree", "Celesteela", "Kartana", "Guzzlord", "Necrozma", "Magearna", "Marshadow", "Poipole", "Naganadel", "Stakataka", "Blacephalon", "Zeraora"];
 const id = (n) => {
-  const q = String(n).trim().toLowerCase();
+  const q = String(n).trim().toLowerCase(),
+    k = FORME[q];
+  if (k) return k.id;
   let i = N.findIndex((x) => x.toLowerCase() == q);
   if (i < 0) i = EN.slice(0, J.max).findIndex((x) => x.toLowerCase() == q);
   return i + 1;
 };
-const img = (n, c = "") =>
-  id(n)
-    ? `<img loading="lazy" class="${c}" alt="${esc(n)}" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/${J.dir}/${id(n)}.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id(n)}.png'">`
-    : "";
+const spriteId = (n) => {
+  const k = formeDe(n);
+  return k ? k.id : ALL.indexOf(String(n).trim()) + 1;
+};
+const nomFR = (n) => {
+  const k = formeDe(n);
+  return k ? k.fr : N[id(n) - 1] || (ALL.includes(String(n).trim()) ? String(n).trim() : "");
+};
+const nomEN = (n) => {
+  const k = formeDe(n);
+  if (k) return k.en;
+  const i = id(n) || ALL.indexOf(String(n).trim()) + 1;
+  return EN[i - 1] || "";
+};
+const typesDe = (n) => {
+  const k = formeDe(n);
+  return k ? k.types : (J.max > 649 ? TYN : TY)[id(n) - 1];
+};
+const bstDe = (n) => {
+  const k = formeDe(n);
+  return k ? k.bst : BST[id(n) - 1];
+};
+const dexOptions = () =>
+  N.map((n, i) => `<option value="${esc(n)}">${esc(EN[i])}</option>`).join("") +
+  (FORMES[jeu] || []).map((x) => `<option value="${esc(x[0])}">${esc(x[1])}</option>`).join("");
+const img = (n, c = "") => {
+  const i = id(n),
+    b = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
+  if (!i) return "";
+  return formeDe(n)
+    ? `<img loading="lazy" class="${c}" alt="${esc(n)}" src="${b}${i}.png">`
+    : `<img loading="lazy" class="${c}" alt="${esc(n)}" src="${b}versions/${J.dir}/${i}.png" onerror="this.onerror=null;this.src='${b}${i}.png'">`;
+};
 const variantes = (sp) => {
   const b = sp.replace(/-gen\d$/, "");
   return [...new Set([sp, b, b + "-gen3"])];
@@ -227,7 +286,7 @@ const top3 = (k) => {
     .slice(0, 3);
 };
 let edit = 0;
-$("#dex").innerHTML = N.map((n) => `<option value="${n}">`).join("");
+$("#dex").innerHTML = dexOptions();
 f.n.innerHTML =
   '<option value="0">Aucun</option>' + B.map((b, i) => `<option value="${i + 1}">${b[0]}</option>`).join("");
 function save() {
@@ -420,7 +479,7 @@ function render() {
   $("#list").innerHTML =
     L.map(
       (r, i) =>
-        `<details class="item${i >= 15 ? " sup" : ""}" data-num="${r.num}" data-t="${esc([r.t1, r.t2].join())}" data-win="${r.n == B.length ? 1 : 0}" data-n="${r.n}" data-ord="${i}" data-en="${esc([r.p, r.adv].map((n) => EN[id(n) - 1] || "").join(" "))}"><summary>${img(r.p, "mini")}<b>${i + 1}. ${esc(r.p)}</b>${
+        `<details class="item${i >= 15 ? " sup" : ""}" data-num="${r.num}" data-t="${esc([r.t1, r.t2].join())}" data-win="${r.n == B.length ? 1 : 0}" data-n="${r.n}" data-ord="${i}" data-en="${esc([r.p, r.adv].map((n) => nomEN(n)).join(" "))}"><summary>${img(r.p, "mini")}<b>${i + 1}. ${esc(r.p)}</b>${
           (() => {
             try {
               return JSON.parse(localStorage.getItem("kaizo-pub"))[[jeu, r.num, r.date].join("|")];
@@ -514,8 +573,8 @@ f.onsubmit = (e) => {
     return;
   }
   $("#err").textContent = "";
-  r.p = N[id(r.p) - 1];
-  r.adv = win ? "" : N[id(r.adv) - 1];
+  r.p = nomFR(r.p);
+  r.adv = win ? "" : nomFR(r.adv);
   r.n = +r.n || 0;
   if (!r.n && !(edit && (runs.find((x) => x.num == edit) || {}).n === 0)) {
     $("#err").textContent = "Il faut avoir battu au moins le premier champion pour enregistrer une run.";
@@ -678,7 +737,7 @@ function outilsStats() {
 async function dessinerStats() {
   const en = document.documentElement.lang == "en",
     P = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/";
-  const nom = (n) => (en ? EN[id(n) - 1] || n : n);
+  const nom = (n) => (en ? nomEN(n) || n : n);
   try {
     await Promise.all([
       document.fonts.load("800 48px Cinzel"),
@@ -1284,9 +1343,9 @@ $("#fmore").onclick = () => {
   chercher();
 };
 f.p.onchange = () => {
-  const i = id(f.p.value);
-  if (i) f.bst.value = BST[i - 1];
-  const t = (J.max > 649 ? TYN : TY)[id(f.p.value) - 1];
+  if (!id(f.p.value)) return;
+  f.bst.value = bstDe(f.p.value);
+  const t = typesDe(f.p.value);
   if (t) {
     f.t1.value = t[0];
     f.t2.value = t[1] || "";
@@ -1316,7 +1375,7 @@ function direct() {
   setTimeout(remplir);
   $("#lp").value = live.p;
   const fin = live.n >= B.length;
-  const types = (J.max > 649 ? TYN : TY)[id(live.p) - 1] || [];
+  const types = typesDe(live.p) || [];
   $("#lstate").innerHTML =
     `<div class="name">${live.p ? esc(live.p) : "Nouvelle run"}</div><div class="types">${types.map(type).join("")}</div><p>${live.n} / ${B.length} boss${fin ? "" : `, prochain : <b>${B[live.n][0]}</b>${niv(live.n).replace("<br>", " ")}`}</p>`;
   $("#path").innerHTML = strip(live.n);
@@ -1591,7 +1650,7 @@ const liste = (d) =>
   Object.entries(d)
     .map(([en, fr]) => `<option value="${esc(fr)}">${esc(en)}</option>`)
     .join("");
-$("#dex").innerHTML = N.map((n, i) => `<option value="${esc(n)}">${esc(EN[i])}</option>`).join("");
+$("#dex").innerHTML = dexOptions();
 $("#cap").innerHTML = liste(MEN);
 $("#tal").innerHTML = liste(AEN);
 const fr = (el, d) => {
@@ -1627,7 +1686,7 @@ const charge = (src) =>
 async function image(r) {
   const en = document.documentElement.lang == "en",
     P = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/";
-  const nom = (n) => (en ? EN[id(n) - 1] || n : n),
+  const nom = (n) => (en ? nomEN(n) || n : n),
     atk = (c) => (en ? Object.keys(MEN).find((k) => MEN[k] == c) || c : c),
     win = r.n == B.length;
   try {
@@ -2587,14 +2646,14 @@ function carte(x, pseudo) {
   const c = el("div", null, "pcarte"),
     g = G[x.game],
     t = g ? g.b.split(",").length : 0,
-    k = ALL.indexOf(x.pokemon);
-  if (k >= 0) {
+    k = spriteId(x.pokemon);
+  if (k) {
     const i = el("img");
     i.alt = "";
-    i.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${k + 1}.png`;
+    i.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${k}.png`;
     c.appendChild(i);
   }
-  c.appendChild(el("b", k >= 0 ? (loc() == "en" ? EN[k] : x.pokemon) : "Run"));
+  c.appendChild(el("b", k ? (loc() == "en" ? nomEN(x.pokemon) || x.pokemon : x.pokemon) : "Run"));
   c.appendChild(
     el("span", `${+x.bosses_defeated || 0} / ${t || "?"} boss${x.last_boss ? " · " + x.last_boss : ""}`),
   );
@@ -2675,7 +2734,7 @@ function record(r) {
   z.appendChild(
     el(
       "p",
-      `${loc() == "en" ? EN[id(r.p) - 1] || r.p : r.p} : ${r.n} / ${B.length} boss. ` +
+      `${loc() == "en" ? nomEN(r.p) || r.p : r.p} : ${r.n} / ${B.length} boss. ` +
         dire("Tu veux la partager ?", "Do you want to share it?"),
     ),
   );
@@ -2941,7 +3000,7 @@ async function classement() {
   data.forEach((x, i) => {
     const l = el("div", null, "row");
     if (v == "prog") l.appendChild(el("b", p * PAR + i + 1 + "."));
-    const n = ALL.indexOf(x.pokemon) + 1;
+    const n = spriteId(x.pokemon);
     if (n) {
       const im = el("img", null, "mini");
       im.alt = "";
@@ -2957,7 +3016,7 @@ async function classement() {
       el(
         "small",
         [
-          n ? (document.documentElement.lang == "en" ? EN[n - 1] : x.pokemon) : "",
+          n ? (document.documentElement.lang == "en" ? nomEN(x.pokemon) : x.pokemon) : "",
           new Date(x.created_at).toLocaleDateString(dire("fr-FR", "en-US")),
           x.verification_status == "verified" ? dire("✔ vérifiée", "✔ verified") : "",
         ]
@@ -3051,14 +3110,14 @@ function voirRun(x, pseudo) {
     };
   z.textContent = "";
   const tete = add(z, "div", null, "ftop"),
-    k = ALL.indexOf(x.pokemon);
-  if (k >= 0) {
+    k = spriteId(x.pokemon);
+  if (k) {
     const im = add(tete, "img");
     im.alt = "";
-    im.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${k + 1}.png`;
+    im.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${k}.png`;
   }
   const t = add(tete, "div");
-  add(t, "div", k >= 0 ? (en ? EN[k] : x.pokemon) : "Run", "name");
+  add(t, "div", k ? (en ? nomEN(x.pokemon) : x.pokemon) : "Run", "name");
   add(
     t,
     "small",
@@ -3422,11 +3481,11 @@ function carte_dresseur() {
     l.appendChild(el("b", G[x.k].nom));
     const e = el("div", null, "dequipe");
     for (const r of x.v.slice(-6)) {
-      const n = ALL.indexOf(r.p);
-      if (n >= 0)
+      const n = spriteId(r.p);
+      if (n)
         e.appendChild(
           imgd(
-            `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${n + 1}.png`,
+            `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${n}.png`,
             "",
             String(r.p),
           ),
@@ -4423,7 +4482,7 @@ const INTERDITES = new Set(
 function regles(nom, bst, talent, capacites) {
   const a = [],
     n = id(nom),
-    b = +bst || (n ? BST[n - 1] : 0);
+    b = +bst || (n ? bstDe(nom) || 0 : 0);
   if (n && LEGENDES.has(n))
     a.push(
       dire(
@@ -4526,15 +4585,18 @@ function grille(semaine) {
 
 /* types et BST viennent des données du site, jamais de ce que le joueur envoie */
 function coche(c, r) {
-  const n = ALL.indexOf(r.pokemon) + 1;
-  if (!n || !(+r.bosses >= c.n)) return false;
+  const n = ALL.indexOf(r.pokemon) + 1,
+    k = formeDe(r.pokemon);
+  if ((!n && !k) || !(+r.bosses >= c.n)) return false;
   if (c.type)
     return (
-      (n > 649 || !["rbj", "oac", "rfvf", "emeraude", "platine", "hgss", "nb", "n2b2"].includes(r.game)
-        ? TYN
-        : TY)[n - 1] || []
+      k
+        ? k.types
+        : (n > 649 || !["rbj", "oac", "rfvf", "emeraude", "platine", "hgss", "nb", "n2b2"].includes(r.game)
+            ? TYN
+            : TY)[n - 1] || []
     ).includes(c.type);
-  if (c.bst) return BST[n - 1] <= c.bst;
+  if (c.bst) return (k ? k.bst : BST[n - 1]) <= c.bst;
   return r.game == c.jeu;
 }
 const LIGNES = [
@@ -5513,7 +5575,7 @@ render();
   );
   add("Onglet Membres réservé aux membres connectés.=Members tab is for signed-in members only.");
   add(
-    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.|Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.=Sync runs with your account: upload and find your logbook on all your devices.|Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).=Bingo: history of past weeks and status of your submissions (pending or verified).|Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.=My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score.|Statistiques : objectif du prochain boss et image de tes statistiques à partager.=Stats: next boss goal and a stats image to share.|Statistiques : image repensée dans le style des fiches de run.=Stats: new image in the style of the run cards.|Chercher un Pokémon, un lieu, un dresseur=Search a Pokémon, a place, a trainer|Tous les résultats=All results|Victoires=Wins|Sans victoire=Without a win|Trier=Sort|Résultat=Result|Du meilleur au moins bon=Best to worst|Essai le plus récent=Newest attempt|Essai le plus ancien=Oldest attempt|Réinitialiser=Reset|Semaines passées=Past weeks|Les champions et leur grille.=Winners and their grid.",
+    "Page Bingo redessinée et plus claire.=Redesigned, clearer Bingo page.|Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.=A gym badge to win each week, collected on your trainer card.|Guide à côté de la grille du Bingo et cases sans jeu imposé.=Guide next to the Bingo grid, no more forced game.|Badges aléatoires et onglet « Badges » dans le profil.=Random badges and a Badges tab in the profile.|Badge attribué à partir de 10 points validés avec vidéo.=Badge awarded from 10 video-verified points.|5 runs publiées par jeu au lieu de 3.=5 published runs per game instead of 3.|Bingo : capture du jeu et du tracker à la place de la vidéo.=Bingo: screenshot of game and tracker instead of a video.|Page Bingo corrigée au changement de langue et mieux disposée.=Bingo page fixed on language switch, with a better layout.|Nettoyage du code et chargement des images optimisé.=Code cleanup and faster image loading.|Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.=New Bingo rewards with no review: sweets and Poké Dolls.|Collection de Pokémon shiny à la place des friandises et des Poké Poupées.=A shiny Pokémon collection replaces sweets and Poké Dolls.|Runs publiées déplacées dans « Mes runs ».=Published runs moved to My runs.|Badges classés par région.=Badges sorted by region.|Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.=New My shinies page: spotlight, partner and a box per generation.|Fenêtre du compte simplifiée.=Simpler account window.|Profil : informations visibles, déconnexion et enregistrement en bas.=Profile: details visible, sign out and save at the bottom.|Onglet « Mon carnet » et marges des runs publiées.=My logbook tab and spacing for published runs.|Grille du Bingo à la hauteur du guide.=Bingo grid as tall as the guide.|Boutons du profil inversés.=Profile buttons swapped.|Guide complété : compte, partage, Bingo et aide.=Expanded guide: account, sharing, Bingo and help.|Message d’accueil à la première visite.=Welcome message on first visit.|Anciennes versions repliées.=Older versions collapsed.|Bingo=Bingo|Bingo Kaizo=Kaizo Bingo|Bingo Kaizo de la semaine, avec classement et badge du gagnant.=Weekly Kaizo Bingo, with ranking and a winner badge.|Alerte quand un choix risque d’enfreindre les règles.=Warning when a choice may break the rules.|Code du site remis au propre.=Site code cleaned up.|Nouveau style calé sur le logo : violet cosmique, argent et rouge.=New look based on the logo: cosmic violet, silver and red.|Titres en lettres gravées et logo mis en valeur dans le menu.=Engraved-style headings and a highlighted logo in the menu.|Thèmes sombre et clair entièrement retravaillés.=Dark and light themes fully reworked.|Boutons, champs et fenêtres plus lisibles.=Clearer buttons, fields and windows.|Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.=Backup: last backup date, earlier reminder, dated export of all games.|Image de partage au nouveau style.=Share image in the new style.|Stats : évolution du record, taux de réussite par boss, export CSV.=Stats: record over time, boss win rate, CSV export.|Chargement allégé : style, script et images séparés.=Lighter loading: style, script and images split into files.|Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.=Accessibility: contrast, skip link, text alternatives and less motion.|Aller au contenu=Skip to content|Évolution du record=Record over time|Taux de réussite par boss=Boss win rate|Résumé et export=Summary and export|Logo du menu remis à sa forme d’origine.=Menu logo restored to its original shape.|Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.=Current run Pokémon field: pick another Pokémon without clearing the name.|Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.=Current run moves: pick another move without clearing the name.|Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.=English names: the move Vol now shows Fly, and the move list is no longer mistranslated.|Noms des Pokémon et des attaques vérifiés : complets et conformes.=Pokémon and move names checked: complete and correct.|Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.=Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards.|Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.=Redesigned Versions page: version list, card for the current version and older versions folded with their date.|Tape son nom, puis choisis-le dans la liste.=Type its name, then pick it from the list.|Fiche du Pokémon=Pokémon card|Facultatif, pour la fiche de run.=Optional, for the run card.|Fin de run=End of run|Ton Pokémon=Your Pokémon|Ton Pokémon est tombé ?=Did your Pokémon faint?|Note la run pour la retrouver dans Mes runs.=Record the run to find it again in My runs.|Une run terminée plus tôt ?=A run from earlier?|Ajoute-la à la main avec sa fiche complète.=Add it by hand with its full card.|Tout voir →=See all →|Les boss dans l’ordre ; les battus sont en couleur.=Bosses in order; beaten ones are in colour.|Boss battus=Bosses beaten|La grille de la semaine=This week’s grid|Coche les cases avec tes runs notées cette semaine.=Tick boxes with the runs you recorded this week.|point par case=point per box|par ligne ou diagonale=per line or diagonal|pour la grille complète=for a full grid|Seules les runs notées cette semaine comptent.=Only runs recorded this week count.|Classement de la semaine=This week’s leaderboard|Les points validés comptent pour le badge.=Verified points count towards the badge.|Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.=Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards.|Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.=Bingo grid: ticked boxes stand out more and a weekly progress bar.|Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.=Sync runs with your account: upload and find your logbook on all your devices.|Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).=Bingo: history of past weeks and status of your submissions (pending or verified).|Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.=My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score.|Statistiques : objectif du prochain boss et image de tes statistiques à partager.=Stats: next boss goal and a stats image to share.|Statistiques : image repensée dans le style des fiches de run.=Stats: new image in the style of the run cards.|Formes d’Alola ajoutées à la liste des Pokémon de Soleil / Lune et Ultra.=Alolan forms added to the Pokémon list for Sun / Moon and Ultra.|Chercher un Pokémon, un lieu, un dresseur=Search a Pokémon, a place, a trainer|Tous les résultats=All results|Victoires=Wins|Sans victoire=Without a win|Trier=Sort|Résultat=Result|Du meilleur au moins bon=Best to worst|Essai le plus récent=Newest attempt|Essai le plus ancien=Oldest attempt|Réinitialiser=Reset|Semaines passées=Past weeks|Les champions et leur grille.=Winners and their grid.",
   );
   add(
     "Rouge / Bleu / Jaune=Red / Blue / Yellow|Or / Argent / Cristal=Gold / Silver / Crystal|Rouge Feu / Vert Feuille=FireRed / LeafGreen|Émeraude=Emerald|Platine=Platinum|Or HeartGold / Argent SoulSilver=HeartGold / SoulSilver|Noir / Blanc=Black / White|Noir 2 / Blanc 2=Black 2 / White 2|Rubis Oméga / Saphir Alpha=Omega Ruby / Alpha Sapphire|Soleil / Lune et Ultra=Sun / Moon and Ultra",
@@ -5539,6 +5601,7 @@ render();
     });
   for (const d of [MEN, AEN]) for (const [en, fr] of Object.entries(d)) D[fr] = D[fr] || en;
   ALL.forEach((n, i) => (D[n] = D[n] || EN[i]));
+  for (const l of Object.values(FORMES)) for (const x of l) D[x[0]] = D[x[0]] || x[1];
   const R = [
     [/^Combat contre (.+) \((.+)\)$/, (m, n, l) => "Battle vs " + (D[n] || n) + " (" + (D[l] || l) + ")"],
     [/^Ligue : (.+)$/, (m, n) => "League: " + (D[n] || n)],
