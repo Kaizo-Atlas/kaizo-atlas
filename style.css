@@ -2277,11 +2277,17 @@ summary em {
 }
 #versions .mv-layout {
   display: grid;
-  grid-template-columns: 158px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 158px;
   gap: 16px;
   align-items: start;
 }
+#versions .mv-list {
+  grid-column: 1;
+  grid-row: 1;
+}
 #versions .mv-toc {
+  grid-column: 2;
+  grid-row: 1;
   position: sticky;
   top: 14px;
   display: flex;
@@ -2326,6 +2332,37 @@ summary em {
 }
 #versions .mv-list {
   min-width: 0;
+}
+#versions .mv-old-list {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+#versions details.mv-old-item {
+  border: 1px solid var(--l);
+  border-radius: 11px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--v) 5%, transparent);
+}
+#versions details.mv-old-item > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  list-style: none;
+}
+#versions details.mv-old-item > summary::-webkit-details-marker {
+  display: none;
+}
+#versions details.mv-old-item > summary .mv-count {
+  margin-left: auto;
+}
+#versions details.mv-old-item[open] > ul {
+  margin-top: 10px;
+}
+#versions details.mv-old-item[open] .mv-chev {
+  transform: rotate(180deg);
 }
 #versions .mv-card {
   margin: 0 0 12px;
@@ -2445,6 +2482,11 @@ summary em {
 @media (max-width: 900px) {
   #versions .mv-layout {
     grid-template-columns: 1fr;
+  }
+  #versions .mv-toc,
+  #versions .mv-list {
+    grid-column: auto;
+    grid-row: auto;
   }
   #versions .mv-toc {
     position: static;

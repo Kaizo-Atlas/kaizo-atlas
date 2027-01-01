@@ -5701,15 +5701,16 @@ function vueShiny() {
       const dernier = data[0].subs.length
         ? num(data[0].subs[data[0].subs.length - 1].t)
         : num(data[0].t);
-      data.forEach((b, i) => {
-        const id = idV(b.t),
-          n = compte(b),
-          a = mk("a", i ? null : "on", "");
+      const ajouterToc = (id, libelle, n, actif) => {
+        const a = mk("a", actif ? "on" : null, "");
         a.href = "#" + id;
-        a.append(mk("b", null, num(b.t)), mk("span", null, String(n)));
+        a.append(mk("b", null, libelle), mk("span", null, String(n)));
         toc.append(a);
+      };
+      const carteVersion = (b, premier) => {
+        const id = idV(b.t), n = compte(b);
         let carte;
-        if (!i) {
+        if (premier) {
           carte = mk("article", "box mv-card mv-current");
           const r = ligne(b.t, b.d);
           r.append(mk("span", "mv-tag", dire("En cours", "Current")));
@@ -5727,8 +5728,43 @@ function vueShiny() {
         if (b.ul) carte.append(b.ul);
         if (b.subs.length) carte.append(sousBlocs(b.subs));
         carte.id = id;
+        return { carte, id, n };
+      };
+      const recents = data.filter((b) => parseInt(num(b.t), 10) >= 2),
+        anciennes = data.filter((b) => parseInt(num(b.t), 10) < 2);
+      recents.forEach((b, i) => {
+        const { carte, id, n } = carteVersion(b, i === 0);
+        ajouterToc(id, num(b.t), n, i === 0);
         liste.append(carte);
       });
+      if (anciennes.length) {
+        const total = anciennes.reduce((a, b) => a + compte(b), 0);
+        ajouterToc("v1", "1.0 – 1.9", total, false);
+        const groupe = mk("details", "box mv-card mv-old");
+        groupe.id = "v1";
+        const sum = mk("summary");
+        sum.append(mk("span", "mv-ver", dire("Versions 1.0 à 1.9", "Versions 1.0 to 1.9")));
+        sum.append(
+          mk("span", "mv-count", `${anciennes.length} versions · ${total} ${dire("changements", "changes")}`),
+          mk("span", "mv-chev", "▾"),
+        );
+        groupe.append(sum);
+        const contenu = mk("div", "mv-old-list");
+        anciennes.forEach((b) => {
+          const d = mk("details", "mv-old-item"), s = mk("summary"), n = compte(b);
+          s.append(mk("span", "mv-ver sm", b.t), mk("span", "mv-date", b.d));
+          let txt = `${n} ${dire(n > 1 ? "changements" : "changement", n > 1 ? "changes" : "change")}`;
+          if (b.subs.length)
+            txt += ` · ${b.subs.length} ${dire(b.subs.length > 1 ? "sous-versions" : "sous-version", b.subs.length > 1 ? "sub-versions" : "sub-version")}`;
+          s.append(mk("span", "mv-count", txt), mk("span", "mv-chev", "▾"));
+          d.append(s);
+          if (b.ul) d.append(b.ul);
+          if (b.subs.length) d.append(sousBlocs(b.subs));
+          contenu.append(d);
+        });
+        groupe.append(contenu);
+        liste.append(groupe);
+      }
       const tete = mk("div", "box mv-head"),
         hg = mk("div"),
         badge = mk("span", "mv-badge");
@@ -5834,7 +5870,7 @@ render();
     "Mon Pokémon=My Pokémon|Route ou lieu=Route or place|Dresseur (ou sauvage)=Trainer (or wild)|Battu par=Beaten by|Dernier boss battu=Last boss beaten|Niveau=Level|Talent=Ability|Nature=Nature|Capacité 1=Move 1|Capacité 2=Move 2|Capacité 3=Move 3|Capacité 4=Move 4|Type 1=Type 1|Type 2=Type 2|Récit de la mort=Death story|Durée en minutes=Duration in minutes|Lien vidéo (clip ou replay)=Video link (clip or replay)|Minutes=Minutes|Coup critique, attaque ratée à 95 %…=Critical hit, 95% move missed…|Choisir un lieu=Choose a place|Aucun=None|Non notée=Not recorded|Non noté=Not recorded|Tous les types=All types|Chercher=Search|Routes=Routes|Villes et lieux=Towns and places|Autre=Other|Autre lieu=Other place",
   );
   add(
-    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.",
+    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.|Bingo : une même run ne peut plus être envoyée plusieurs fois.=Bingo: the same run can no longer be submitted more than once.|Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».=Bingo: duplicates are grouped in “My submissions this week”.|Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.=Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners.|Bingo : nettoyage automatique chaque mardi à 00h00 UTC.=Bingo: automatic cleanup every Tuesday at 00:00 UTC.|Versions 1.0 à 1.9=Versions 1.0 to 1.9|Sommaire=Contents|En cours=Current|versions=versions|changements=changes|changement=change|sous-versions=sub-versions|sous-version=sub-version",
   );
   add(
     "Ceux qui sont tombés au combat.=Those who fell in battle.|Meilleur run=Best run|Cimetière=Graveyard|Personne ici pour le moment.=Nobody here yet.|Ton record s’affichera ici.=Your record will appear here.|Lieu de la défaite=Where it fell|Dresseur=Trainer|Capacités=Moves|Profil=Profile|Durée=Duration|Récit=Story|Résultat=Result|Victoire !=Victory!|Non noté=Not recorded|Modifier=Edit|Supprimer=Delete|Cliquer encore pour confirmer=Click again to confirm|▶ Voir la vidéo=▶ Watch video|Dernier battu=Last beaten|Aucun boss battu=No boss beaten|Aucun boss=No boss|boss=bosses|Exemple=Example|exemple=example|Exemple de dresseur=Example trainer|Aucune run notée pour le moment.=No runs recorded yet.|Aucune run notée pour l’instant=No runs recorded yet|Pas encore de run sur ce jeu.=No runs for this game yet.",
