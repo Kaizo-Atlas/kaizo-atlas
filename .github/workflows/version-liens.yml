@@ -1,0 +1,41 @@
+name: Version des liens
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: version-liens
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Mettre à jour les liens CSS et JS
+        id: maj
+        run: |
+          SHA=$(git rev-parse --short=8 HEAD)
+          VERSION=$(node scripts/maj-version.mjs "$SHA")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Enregistrer la version
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Liens déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Version ${{ steps.maj.outputs.version }}"
+          git push origin HEAD:main
