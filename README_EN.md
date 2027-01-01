@@ -1,62 +1,80 @@
 # 🧭 Kaizo Atlas
+
 <p align="right">
   <a href="README.md">🇫🇷 Français</a> |
   <strong>🇬🇧 English</strong>
 </p>
 <p align="center">
-  <img src="assets/kaizo-atlas-logo.webp" alt="Kaizo Atlas Logo" width="220">
+  <img src="assets/kaizo-atlas-logo.webp" alt="Kaizo Atlas logo" width="220">
 </p>
 
 <h3 align="center">Your companion for Kaizo IronMON.</h3>
 
 <p align="center">
-  Track your runs, monitor your progress and keep every Pokémon adventure alive.
+  Track your runs, your progress and your Pokémon adventures, from your first Pokémon to the league.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.2-A970E8?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Languages-FR%20%2F%20EN-D9D9E2?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Project-Open%20Source-0B0B11?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Version-2.2.1-A970E8?style=for-the-badge" alt="Version 2.2.1">
+  <img src="https://img.shields.io/badge/Languages-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Languages FR / EN">
+  <img src="https://img.shields.io/badge/Project-Open%20Source-0B0B11?style=for-the-badge" alt="Open Source project">
 </p>
 
 ---
 
 ## ✨ About
 
-**Kaizo Atlas** is a companion tool designed for **Kaizo IronMON** players.
+**Kaizo Atlas** is an unofficial website for **Kaizo IronMON** players.
 
-It helps you track your runs, organize your progress and keep a record of your Pokémon adventures.
-
-The goal is simple: provide a clean, practical and enjoyable experience without getting in the way of the game itself.
+It works as a run log: record your runs, beaten bosses, statistics and run memories. The site works without an account. An optional account adds the community, sharing and sync across devices.
 
 ## 🎮 Features
 
-- 📋 **Run Tracking** — Record and review your adventures.
-- 📊 **Statistics** — Monitor your performance and progress.
-- 🏆 **Hall of Fame** — Keep track of your victories.
-- ⚰️ **Run Graveyard** — Remember your completed and failed runs.
-- 📈 **Progress Tracking** — Follow defeated bosses and milestones.
-- 🎒 **Pokémon Management** — Keep important information about your teams.
-- ⚖️ **Game Comparison** — Compare your results across different games.
-- 💾 **Backup & Restore** — Export and restore your data.
-- 🖼️ **Sharing** — Generate an image of your run summary.
-- 🌍 **Multilingual** — Available in French and English.
+### 📋 Run log
+
+- Current run tracking: Pokémon, level, ability, nature, moves, seed and timer.
+- Beaten bosses, progress and a full run card: place, trainer, opponent, story, duration and video.
+- Optional stats and IVs, entered manually or loaded from the PC companion.
+- My runs: search by Pokémon, place or trainer, filters, sorting, graveyard and Hall of Fame.
+
+### 📊 Statistics
+
+- Boss record, progress, win rate per boss and record over time.
+- Game comparison and next boss goal.
+- CSV export and a shareable stats image.
+
+### 🎲 Kaizo Bingo
+
+- A new grid every Monday, with points per box, line, diagonal and full grid.
+- Weekly gym badge and Pokémon shiny to collect.
+- Past weeks history, submission tracking and weekly leaderboard.
+
+### 🌐 Community
+
+- Optional account with nickname, profile picture and trainer card.
+- Badge collection, shiny collection and member profiles.
+- Run publishing in the leaderboard, up to 5 runs per game.
+- Logbook sync across multiple devices.
+
+### 💾 Data and comfort
+
+- Local tracking works without an account: data stays in your browser.
+- Full backup and restore, with a backup reminder.
+- Share image for a run card.
+- French and English interface, dark and light themes.
 
 ## 🧩 Project Philosophy
 
-Kaizo Atlas is first and foremost a personal tracking tool.
+Kaizo Atlas is first and foremost a simple, lightweight personal tracker.
 
-Individual tracking should remain accessible without an account, with data stored locally in the browser.
-
-A community experience is also in development, including leaderboards and sharing features.
+Individual tracking needs no account. Community features stay optional, and the site does not replace the official challenge rules.
 
 ## 🛠️ Technologies
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-- Supabase (community backend in preparation)
+- HTML, CSS and JavaScript, with no framework.
+- GitHub Pages for hosting.
+- Supabase for accounts, sync, Bingo and the leaderboard.
+- GitHub Actions for automatic Bingo cleanup and file versioning.
 
 ## 🌐 Visit the Website
 
@@ -64,7 +82,13 @@ A community experience is also in development, including leaderboards and sharin
 
 ## 📌 Project Status
 
-Kaizo Atlas is an evolving project. New features and improvements may be introduced over time.
+Kaizo Atlas grows with each version. New features are listed in the **Updates** tab on the site.
+
+## 🙏 Credits
+
+- [PokeAPI](https://pokeapi.co): Pokémon data, sprites and artwork.
+- [Pokémon Showdown](https://pokemonshowdown.com): trainer portraits.
+- [IronMON](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1): challenge created by iateyourpie, rules summarized from valiant-code.
 
 ---
 

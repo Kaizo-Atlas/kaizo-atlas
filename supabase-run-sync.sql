@@ -1,4 +1,4 @@
--- Kaizo Atlas 2.1 : synchronisation des runs avec le compte
+-- Kaizo Atlas 2.2.1 : synchronisation des runs avec le compte
 -- À exécuter une fois dans l'éditeur SQL de Supabase.
 
 create table if not exists public.run_sync (

@@ -1,3 +1,4 @@
+// Kaizo Atlas — Version 2.2.1
 // Nettoyage hebdomadaire du Bingo Kaizo Atlas.
 // Mardi 00h00 UTC (via .github/workflows/nettoyage-bingo.yml).
 // Garde les entrées des gagnants du badge et du shiny pour les semaines passées.

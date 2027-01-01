@@ -1,60 +1,80 @@
-
 # 🧭 Kaizo Atlas
+
 <p align="right">
   <strong>🇫🇷 Français</strong> |
   <a href="README_EN.md">🇬🇧 English</a>
 </p>
 <p align="center">
-  <img src="assets/kaizo-atlas-logo.webp" alt="Kaizo Atlas Logo" width="220">
+  <img src="assets/kaizo-atlas-logo.webp" alt="Logo Kaizo Atlas" width="220">
 </p>
 
-<h3 align="center">Votre compagnon pour le Kaizo IronMON.</h3>
-
-<p align="center">
-  Un carnet de suivi, des statistiques et une aventure Pokémon à suivre run après run.
-</p>
+<h3 align="center">Ton compagnon pour le Kaizo IronMON.</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.2-A970E8?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge">
+  Suis tes runs, ta progression et tes aventures Pokémon, du premier Pokémon jusqu’à la ligue.
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-2.2.1-A970E8?style=for-the-badge" alt="Version 2.2.1">
+  <img src="https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Langues FR / EN">
+  <img src="https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge" alt="Projet Open Source">
+</p>
+
 ---
 
 ## ✨ Présentation
 
-**Kaizo Atlas** est un outil dédié aux joueurs de **Kaizo IronMON**, conçu pour suivre leur progression, organiser leurs runs et conserver une trace de leurs aventures Pokémon.
+**Kaizo Atlas** est un site non officiel pour les joueurs de **Kaizo IronMON**.
 
-L'objectif est simple : proposer un espace clair, pratique et agréable à utiliser, sans alourdir l'expérience de jeu.
+Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes souvenirs de run. Le site fonctionne sans compte. Un compte facultatif ajoute la communauté, le partage et la synchronisation entre appareils.
 
 ## 🎮 Fonctionnalités
 
-- 📋 **Suivi des runs** — Enregistrez et consultez vos aventures.
-- 📊 **Statistiques** — Suivez vos performances et votre progression.
-- 🏆 **Hall of Fame** — Retrouvez vos victoires.
-- ⚰️ **Cimetière** — Gardez une trace de vos runs terminées.
-- 📈 **Progression** — Suivez les boss vaincus et les étapes franchies.
-- 🎒 **Gestion des Pokémon** — Conservez les informations importantes de vos équipes.
-- ⚖️ **Comparaison** — Comparez vos résultats entre différents jeux.
-- 💾 **Sauvegarde** — Exportez et restaurez vos données.
-- 🖼️ **Partage** — Générez une image de votre fiche de run.
-- 🌍 **Multilingue** — Interface disponible en français et en anglais.
+### 📋 Carnet de runs
+
+- Suivi de la run en cours : Pokémon, niveau, talent, nature, capacités, seed et chronomètre.
+- Boss battus, progression et fiche de run complète : lieu, dresseur, adversaire, récit, durée et vidéo.
+- Statistiques et IV facultatifs, avec saisie manuelle ou données du compagnon PC.
+- Mes runs : recherche par Pokémon, lieu ou dresseur, filtres, tri, cimetière et Hall of Fame.
+
+### 📊 Statistiques
+
+- Record, progression, taux de réussite par boss et évolution du record.
+- Comparaison entre jeux et objectif du prochain boss.
+- Export CSV et image de statistiques à partager.
+
+### 🎲 Bingo Kaizo
+
+- Nouvelle grille chaque lundi, avec points par case, ligne, diagonale et grille complète.
+- Badge d’arène hebdomadaire et Pokémon shiny de la semaine à collectionner.
+- Historique des semaines passées, suivi des envois et classement de la semaine.
+
+### 🌐 Communauté
+
+- Compte facultatif avec pseudo, photo de profil et carte de dresseur.
+- Collection de badges, collection de shiny et profil des membres.
+- Publication de runs dans le classement, dans la limite de 5 runs par jeu.
+- Synchronisation du carnet entre plusieurs appareils.
+
+### 💾 Données et confort
+
+- Le carnet local fonctionne sans compte : les données restent dans le navigateur.
+- Sauvegarde et restauration complètes, avec rappel de sauvegarde.
+- Image de partage pour une fiche de run.
+- Interface en français et en anglais, thèmes sombre et clair.
 
 ## 🧩 Philosophie du projet
 
-Kaizo Atlas est avant tout un carnet personnel.
+Kaizo Atlas reste d’abord un carnet personnel, simple et léger.
 
-Le suivi individuel doit rester accessible sans compte et conserver les données localement dans le navigateur.
-
-Une dimension communautaire est également en préparation, avec des classements et des fonctionnalités de partage.
+Le suivi individuel ne demande aucun compte. Les fonctions communautaires restent facultatives, et le site ne remplace pas les règles officielles du défi.
 
 ## 🛠️ Technologies
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-- Supabase (backend communautaire en préparation)
+- HTML, CSS et JavaScript, sans framework.
+- GitHub Pages pour l’hébergement.
+- Supabase pour les comptes, la synchronisation, le Bingo et le classement.
+- GitHub Actions pour le nettoyage automatique du Bingo et la version des fichiers.
 
 ## 🌐 Accéder au site
 
@@ -62,7 +82,13 @@ Une dimension communautaire est également en préparation, avec des classements
 
 ## 📌 État du projet
 
-Kaizo Atlas évolue progressivement. De nouvelles fonctionnalités et améliorations pourront être ajoutées au fil du temps.
+Kaizo Atlas évolue au fil des versions. Les nouveautés sont notées dans l’onglet **Mises à jour** du site.
+
+## 🙏 Crédits
+
+- [PokeAPI](https://pokeapi.co) : données, sprites et illustrations des Pokémon.
+- [Pokémon Showdown](https://pokemonshowdown.com) : portraits des Dresseurs.
+- [IronMON](https://gist.github.com/valiant-code/adb18d248fa0fae7da6b639e2ee8f9c1) : défi créé par iateyourpie, règles résumées d’après valiant-code.
 
 ---
 
