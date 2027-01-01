@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.3.3-A970E8?style=for-the-badge" alt="Version 2.3">
+  <img src="https://img.shields.io/badge/Version-2.4-A970E8?style=for-the-badge" alt="Version 2.4">
   <img src="https://img.shields.io/badge/Languages-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Languages FR / EN">
   <img src="https://img.shields.io/badge/Project-Open%20Source-0B0B11?style=for-the-badge" alt="Open Source project">
 </p>
