@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.9-A970E8?style=for-the-badge" alt="Version 2.9">
+  <img src="https://img.shields.io/badge/Version-3.0-A970E8?style=for-the-badge" alt="Version 3.0">
   <img src="https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Langues FR / EN">
   <img src="https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge" alt="Projet Open Source">
 </p>
@@ -59,7 +59,7 @@ Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes 
 ### 🖥️ Application PC
 
 - Kaizo Atlas Compagnon : suivi en direct avec BizHawk, envoi automatique des runs, synchronisation dans les deux sens et mode streamer.
-- [Télécharger Kaizo Atlas Compagnon 0.3.1 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.1/Kaizo-Atlas-Compagnon-Setup-0.3.1.exe). Le guide complet est dans l’onglet Guide du site.
+- [Télécharger Kaizo Atlas Compagnon 0.3.2 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.2/Kaizo-Atlas-Compagnon-Setup-0.3.2.exe). Le guide complet est dans l’onglet Guide du site.
 
 ### 💾 Données et confort
 
