@@ -1,4 +1,4 @@
-/* Kaizo Atlas — Version 2.2.1 */
+/* Kaizo Atlas — Version 2.3 */
 const ALL = ["Bulbizarre", "Herbizarre", "Florizarre", "Salamèche", "Reptincel", "Dracaufeu", "Carapuce", "Carabaffe", "Tortank", "Chenipan", "Chrysacier", "Papilusion", "Aspicot", "Coconfort", "Dardargnan", "Roucool", "Roucoups", "Roucarnage", "Rattata", "Rattatac", "Piafabec", "Rapasdepic", "Abo", "Arbok", "Pikachu", "Raichu", "Sabelette", "Sablaireau", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Mélofée", "Mélodelfe", "Goupix", "Feunard", "Rondoudou", "Grodoudou", "Nosferapti", "Nosferalto", "Mystherbe", "Ortide", "Rafflesia", "Paras", "Parasect", "Mimitoss", "Aéromite", "Taupiqueur", "Triopikeur", "Miaouss", "Persian", "Psykokwak", "Akwakwak", "Férosinge", "Colossinge", "Caninos", "Arcanin", "Ptitard", "Têtarte", "Tartard", "Abra", "Kadabra", "Alakazam", "Machoc", "Machopeur", "Mackogneur", "Chétiflor", "Boustiflor", "Empiflor", "Tentacool", "Tentacruel", "Racaillou", "Gravalanch", "Grolem", "Ponyta", "Galopa", "Ramoloss", "Flagadoss", "Magnéti", "Magnéton", "Canarticho", "Doduo", "Dodrio", "Otaria", "Lamantine", "Tadmorv", "Grotadmorv", "Kokiyas", "Crustabri", "Fantominus", "Spectrum", "Ectoplasma", "Onix", "Soporifik", "Hypnomade", "Krabby", "Krabboss", "Voltorbe", "Électrode", "Noeunoeuf", "Noadkoko", "Osselait", "Ossatueur", "Kicklee", "Tygnon", "Excelangue", "Smogo", "Smogogo", "Rhinocorne", "Rhinoféros", "Leveinard", "Saquedeneu", "Kangourex", "Hypotrempe", "Hypocéan", "Poissirène", "Poissoroy", "Stari", "Staross", "M. Mime", "Insécateur", "Lippoutou", "Élektek", "Magmar", "Scarabrute", "Tauros", "Magicarpe", "Léviator", "Lokhlass", "Métamorph", "Évoli", "Aquali", "Voltali", "Pyroli", "Porygon", "Amonita", "Amonistar", "Kabuto", "Kabutops", "Ptéra", "Ronflex", "Artikodin", "Électhor", "Sulfura", "Minidraco", "Draco", "Dracolosse", "Mewtwo", "Mew", "Germignon", "Macronium", "Méganium", "Héricendre", "Feurisson", "Typhlosion", "Kaiminus", "Crocrodil", "Aligatueur", "Fouinette", "Fouinar", "Hoothoot", "Noarfang", "Coxy", "Coxyclaque", "Mimigal", "Migalos", "Nostenfer", "Loupio", "Lanturn", "Pichu", "Mélo", "Toudoudou", "Togepi", "Togetic", "Natu", "Xatu", "Wattouat", "Lainergie", "Pharamp", "Joliflor", "Marill", "Azumarill", "Simularbre", "Tarpaud", "Granivol", "Floravol", "Cotovol", "Capumain", "Tournegrin", "Héliatronc", "Yanma", "Axoloto", "Maraiste", "Mentali", "Noctali", "Cornèbre", "Roigada", "Feuforêve", "Zarbi", "Qulbutoké", "Girafarig", "Pomdepik", "Foretress", "Insolourdo", "Scorplane", "Steelix", "Snubbull", "Granbull", "Qwilfish", "Cizayox", "Caratroc", "Scarhino", "Farfuret", "Teddiursa", "Ursaring", "Limagma", "Volcaropod", "Marcacrin", "Cochignon", "Corayon", "Rémoraid", "Octillery", "Cadoizo", "Démanta", "Airmure", "Malosse", "Démolosse", "Hyporoi", "Phanpy", "Donphan", "Porygon2", "Cerfrousse", "Queulorior", "Debugant", "Kapoera", "Lippouti", "Élekid", "Magby", "Écrémeuh", "Leuphorie", "Raikou", "Entei", "Suicune", "Embrylex", "Ymphect", "Tyranocif", "Lugia", "Ho-Oh", "Celebi", "Arcko", "Massko", "Jungko", "Poussifeu", "Galifeu", "Braségali", "Gobou", "Flobio", "Laggron", "Medhyèna", "Grahyèna", "Zigzaton", "Linéon", "Chenipotte", "Armulys", "Charmillon", "Blindalys", "Papinox", "Nénupiot", "Lombre", "Ludicolo", "Grainipiot", "Pifeuil", "Tengalice", "Nirondelle", "Hélédelle", "Goélise", "Bekipan", "Tarsal", "Kirlia", "Gardevoir", "Arakdo", "Maskadra", "Balignon", "Chapignon", "Parecool", "Vigoroth", "Monaflèmit", "Ningale", "Ninjask", "Munja", "Chuchmur", "Ramboum", "Brouhabam", "Makuhita", "Hariyama", "Azurill", "Tarinor", "Skitty", "Delcatty", "Ténéfix", "Mysdibule", "Galekid", "Galegon", "Galeking", "Méditikka", "Charmina", "Dynavolt", "Élecsprint", "Posipi", "Négapi", "Muciole", "Lumivole", "Rosélia", "Gloupti", "Avaltout", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Chamallot", "Camérupt", "Chartor", "Spoink", "Groret", "Spinda", "Kraknoix", "Vibraninf", "Libégon", "Cacnea", "Cacturne", "Tylton", "Altaria", "Mangriff", "Séviper", "Séléroc", "Solaroc", "Barloche", "Barbicha", "Écrapince", "Colhomard", "Balbuto", "Kaorine", "Lilia", "Vacilys", "Anorith", "Armaldo", "Barpau", "Milobellus", "Morphéo", "Kecleon", "Polichombr", "Branette", "Skelénox", "Téraclope", "Tropius", "Éoko", "Absol", "Okéoké", "Stalgamin", "Oniglali", "Obalie", "Phogleur", "Kaimorse", "Coquiperl", "Serpang", "Rosabyss", "Relicanth", "Lovdisc", "Draby", "Drackhaus", "Drattak", "Terhal", "Métang", "Métalosse", "Regirock", "Regice", "Registeel", "Latias", "Latios", "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys", "Tortipouss", "Boskara", "Torterra", "Ouisticram", "Chimpenfeu", "Simiabraz", "Tiplouf", "Prinplouf", "Pingoléon", "Étourmi", "Étourvol", "Étouraptor", "Keunotor", "Castorno", "Crikzik", "Mélokrik", "Lixy", "Luxio", "Luxray", "Rozbouton", "Roserade", "Kranidos", "Charkos", "Dinoclier", "Bastiodon", "Cheniti", "Cheniselle", "Papilord", "Apitrini", "Apireine", "Pachirisu", "Mustébouée", "Mustéflott", "Ceribou", "Ceriflor", "Sancoki", "Tritosor", "Capidextre", "Baudrive", "Grodrive", "Laporeille", "Lockpin", "Magirêve", "Corboss", "Chaglam", "Chaffreux", "Korillon", "Moufouette", "Moufflair", "Archéomire", "Archéodong", "Manzaï", "Mime Jr.", "Ptiravi", "Pijako", "Spiritomb", "Griknot", "Carmache", "Carchacrok", "Goinfrex", "Riolu", "Lucario", "Hippopotas", "Hippodocus", "Rapion", "Drascore", "Cradopaud", "Coatox", "Vortente", "Écayon", "Luminéon", "Babimanta", "Blizzi", "Blizzaroi", "Dimoret", "Magnézone", "Coudlangue", "Rhinastoc", "Bouldeneu", "Élekable", "Maganon", "Togekiss", "Yanmega", "Phyllali", "Givrali", "Scorvol", "Mammochon", "Porygon-Z", "Gallame", "Tarinorme", "Noctunoir", "Momartik", "Motisma", "Créhelf", "Créfollet", "Créfadet", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus", "Victini", "Vipélierre", "Lianaja", "Majaspic", "Gruikui", "Grotichon", "Roitiflam", "Moustillon", "Mateloutre", "Clamiral", "Ratentif", "Miradar", "Ponchiot", "Ponchien", "Mastouffe", "Chacripan", "Léopardus", "Feuillajou", "Feuiloutan", "Flamajou", "Flamoutan", "Flotajou", "Flotoutan", "Munna", "Mushana", "Poichigeon", "Colombeau", "Déflaisan", "Zébibron", "Zéblitz", "Nodulithe", "Géolithe", "Gigalithe", "Chovsourir", "Rhinolove", "Rototaupe", "Minotaupe", "Nanméouïe", "Charpenti", "Ouvrifier", "Bétochef", "Tritonde", "Batracné", "Crapustule", "Judokrak", "Karaclée", "Larveyette", "Couverdure", "Manternel", "Venipatte", "Scobolide", "Brutapode", "Doudouvet", "Farfaduvet", "Chlorobule", "Fragilady", "Bargantua", "Mascaïman", "Escroco", "Crocorible", "Darumarond", "Darumacho", "Maracachi", "Crabicoque", "Crabaraque", "Baggiguane", "Baggaïd", "Cryptéro", "Tutafeh", "Tutankafer", "Carapagos", "Mégapagos", "Arkéapti", "Aéroptéryx", "Miamiasme", "Miasmax", "Zorua", "Zoroark", "Chinchidou", "Pashmilla", "Scrutella", "Mesmérella", "Sidérella", "Nucléos", "Méios", "Symbios", "Couaneton", "Lakmécygne", "Sorbébé", "Sorboul", "Sorbouboul", "Vivaldaim", "Haydaim", "Emolga", "Carabing", "Lançargot", "Trompignon", "Gaulet", "Viskuse", "Moyade", "Mamanbo", "Statitik", "Mygavolt", "Grindur", "Noacier", "Tic", "Clic", "Cliticlic", "Anchwatt", "Lampéroie", "Ohmassacre", "Lewsor", "Neitram", "Funécire", "Mélancolux", "Lugulabre", "Coupenotte", "Incisache", "Tranchodon", "Polarhume", "Polagriffe", "Hexagel", "Escargaume", "Limaspeed", "Limonde", "Kungfouine", "Shaofouine", "Drakkarmin", "Gringolem", "Golemastoc", "Scalpion", "Scalproie", "Frison", "Furaiglon", "Gueriaigle", "Vostourno", "Vaututrice", "Aflamanoir", "Fermite", "Solochi", "Diamat", "Trioxhydre", "Pyronille", "Pyrax", "Cobaltium", "Terrakium", "Viridium", "Boréas", "Fulguris", "Reshiram", "Zekrom", "Démétéros", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Marisson", "Boguérisse", "Blindépique", "Feunnec", "Roussil", "Goupelin", "Grenousse", "Croâporal", "Amphinobi", "Sapereau", "Excavarenne", "Passerouge", "Braisillon", "Flambusard", "Lépidonille", "Pérégrain", "Prismillon", "Hélionceau", "Némélios", "Flabébé", "Floette", "Florges", "Cabriolaine", "Chevroum", "Pandespiègle", "Pandarbare", "Couafarel", "Psystigri", "Mistigrix", "Monorpale", "Dimoclès", "Exagide", "Fluvetin", "Cocotine", "Sucroquin", "Cupcanaille", "Sepiatop", "Sepiatroce", "Opermine", "Golgopathe", "Venalgue", "Kravarech", "Flingouste", "Gamblast", "Galvaran", "Iguolta", "Ptyranidur", "Rexillius", "Amagara", "Dragmara", "Nymphali", "Brutalibré", "Dedenne", "Strassie", "Mucuscule", "Colimucus", "Muplodocus", "Trousselin", "Brocélôme", "Desséliande", "Pitrouille", "Banshitrouye", "Grelaçon", "Séracrawl", "Sonistrelle", "Bruyverne", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Brindibou", "Efflèche", "Archéduc", "Flamiaou", "Matoufeu", "Félinferno", "Otaquin", "Otarlette", "Oratoria", "Picassaut", "Piclairon", "Bazoucan", "Manglouton", "Argouste", "Larvibule", "Chrysapile", "Lucanon", "Crabagarre", "Crabominable", "Plumeline", "Bombydou", "Rubombelle", "Rocabot", "Lougaroc", "Froussardine", "Vorastérie", "Prédastérie", "Tiboudet", "Bourrinos", "Araqua", "Tarenbulle", "Mimantis", "Floramantis", "Spododo", "Lampignon", "Tritox", "Malamandre", "Nounourson", "Chelours", "Croquine", "Candine", "Sucreine", "Guérilande", "Gouroutan", "Quartermac", "Sovkipou", "Sarmuraï", "Bacabouh", "Trépassable", "Concombaffe", "Type:0", "Silvallié", "Météno", "Dodoala", "Boumata", "Togedemaru", "Mimiqui", "Denticrisse", "Draïeul", "Sinistrail", "Bébécaille", "Écaïd", "Ékaïser", "Tokorico", "Tokopiyon", "Tokotoro", "Tokopisco", "Cosmog", "Cosmovum", "Solgaleo", "Lunala", "Zéroïd", "Mouscoto", "Cancrelove", "Câblifère", "Bamboiselle", "Katagami", "Engloutyran", "Necrozma", "Magearna", "Marshadow", "Vémini", "Mandrillon", "Ama-Ama", "Pierroteknik", "Zeraora"];
 // boss : sprite:nom:lieu:type (a arène, g équipe ennemie, x ligue ou final)
 const G = {
@@ -1370,6 +1370,7 @@ function view() {
       "hall",
       "options",
       "guide",
+      "application",
       "versions",
       "compte",
       "admin",
@@ -5699,30 +5700,270 @@ function vueShiny() {
       ],
     },
   ];
-  const credits = $("#credits"),
-    layout = el("div", null, "g-layout"),
-    grid = el("div", null, "g-grid"),
-    toc = el("nav", null, "box g-toc");
-  toc.setAttribute("aria-label", en ? "Guide contents" : "Sommaire du guide");
-  toc.appendChild(el("b", en ? "Contents" : "Sommaire"));
-  GUIDE.forEach((sec, i) => {
-    const num = String(i + 1).padStart(2, "0");
-    const a = el("a");
-    a.href = "#" + sec.id;
-    a.append(el("span", num), document.createTextNode(sec.court[k]));
-    toc.appendChild(a);
-    const card = el("article", null, "box g-card");
-    card.id = sec.id;
-    const head = el("div", null, "g-head");
-    head.append(el("span", num, "g-num"), el("h3", sec.titre[k]));
-    card.appendChild(head);
-    const ol = el("ol", null, "g-steps");
-    sec.lignes.forEach((l) => ol.appendChild(el("li", l[k])));
-    card.appendChild(ol);
-    grid.appendChild(card);
-  });
-  layout.append(toc, grid);
-  $("#guide").insertBefore(layout, credits);
+  const APP_GUIDE = [
+    {
+      id: "ga-install",
+      titre: ["Installer et lancer", "Install and start"],
+      court: ["Installer", "Install"],
+      lignes: [
+        ["Télécharge l’application Windows quand elle sera disponible (bientôt).", "Download the Windows app when it becomes available (soon)."],
+        ["Lance Kaizo Atlas Compagnon : une fenêtre compacte s’ouvre, en français ou en anglais.", "Start Kaizo Atlas Companion: a compact window opens, in French or English."],
+        ["Connecte-toi avec ton compte Kaizo Atlas : l’application utilise le même compte que le site.", "Sign in with your Kaizo Atlas account: the app uses the same account as the site."],
+        ["Au premier lancement, laisse l’application trouver le dossier du tracker Platine, ou choisis-le avec « Dossier… ».", "On first launch, let the app find the Platinum tracker folder, or pick it with “Folder…”"],
+      ],
+    },
+    {
+      id: "ga-compte",
+      titre: ["Compte et mode streamer", "Account and streamer mode"],
+      court: ["Compte", "Account"],
+      lignes: [
+        ["Un compte Kaizo Atlas est obligatoire pour utiliser l’application. Crée-le sur le site si besoin.", "A Kaizo Atlas account is required to use the app. Create one on the site if needed."],
+        ["L’application affiche ton pseudo, jamais ton email. La session reste ouverte entre deux lancements.", "The app shows your nickname, never your email. Your session stays signed in between launches."],
+        ["Mode streamer : l’email est remplacé par le pseudo et les chemins Windows sont masqués dans l’historique.", "Streamer mode: your email is replaced by your nickname and Windows paths are hidden in the history."],
+        ["Les détails du compte et les erreurs réseau restent dans un fichier local compagnon.log.", "Account details and network errors stay in a local compagnon.log file."],
+      ],
+    },
+    {
+      id: "ga-tracker",
+      titre: ["Surveiller le tracker Platine", "Watch the Platinum tracker"],
+      court: ["Tracker", "Tracker"],
+      lignes: [
+        ["L’application lit le dossier 3-Tracker du tracker IronMON FR (Platine), sans jamais modifier ses fichiers.", "The app reads the 3-Tracker folder of the IronMON FR tracker (Platinum), and never changes its files."],
+        ["Les runs déjà présentes avant la surveillance sont ignorées : seules les nouvelles runs comptent.", "Runs already present before watching starts are ignored: only new runs count."],
+        ["Une run en cours s’affiche avec le Pokémon de départ, le niveau, le talent, la nature et les attaques.", "A current run shows the starter Pokémon, level, ability, nature and moves."],
+        ["À chaque fin de run, la fiche se vide et attend la nouvelle partie.", "At the end of each run, the card clears and waits for the next game."],
+      ],
+    },
+    {
+      id: "ga-direct",
+      titre: ["Affichage en direct avec BizHawk", "Live view with BizHawk"],
+      court: ["Direct", "Live"],
+      lignes: [
+        ["Pour voir niveau, PV, stats, IV, attaques, talent, nature et boss en direct, ouvre la Lua Console de BizHawk (menu Tools / Outils).", "To see level, HP, stats, IVs, moves, ability, nature and bosses live, open BizHawk’s Lua Console (Tools menu)."],
+        ["File → Open script… puis choisis kaizo_compagnon_live.lua dans le dossier lua de l’application.", "File → Open script… then choose kaizo_compagnon_live.lua in the app’s lua folder."],
+        ["Laisse le tracker IronMON FR ouvert à côté : le script lit la mémoire et écrit un état mis à jour chaque seconde.", "Keep the IronMON FR tracker open next to it: the script reads memory and writes a state refreshed every second."],
+        ["Le voyant « En direct depuis BizHawk » s’allume. Sans fichier frais, l’application revient aux valeurs du tracker.", "The “Live from BizHawk” indicator turns on. Without a fresh file, the app falls back to tracker values."],
+      ],
+    },
+    {
+      id: "ga-envoi",
+      titre: ["Envoi automatique des runs", "Automatic run sending"],
+      court: ["Envoi", "Sending"],
+      lignes: [
+        ["Quand une run se termine (défaite ou victoire), l’application lit savedData/classement.txt et .pastlog.", "When a run ends (loss or win), the app reads savedData/classement.txt and .pastlog."],
+        ["Elle envoie la run sur ton compte Kaizo Atlas en moins d’une seconde, même si tu joues encore.", "It sends the run to your Kaizo Atlas account in under a second, even while you keep playing."],
+        ["Sur le site, va dans « Mes runs » puis clique sur « Synchroniser mes runs » pour la retrouver.", "On the site, go to “My runs” then click “Sync my runs” to find it."],
+        ["Le bouton « Simuler une fin de run (démo) » crée une run Platine fictive sans toucher au tracker.", "The “Simulate run end (demo)” button creates a fake Platinum run without touching the tracker."],
+      ],
+    },
+    {
+      id: "ga-donnees",
+      titre: ["Données lues et confidentialité", "Data read and privacy"],
+      court: ["Données", "Data"],
+      lignes: [
+        ["Fichiers lus : classement.txt, .pastlog, .trackerdata, *.nds.log, attempts/*.txt et le fichier temporaire du script Lua.", "Files read: classement.txt, .pastlog, .trackerdata, *.nds.log, attempts/*.txt and the Lua script’s temporary file."],
+        ["L’application n’écrit jamais dans le dossier du tracker et ne modifie pas le jeu.", "The app never writes to the tracker folder and does not change the game."],
+        ["Le suivi local du site reste sans compte. L’application demande juste un compte pour envoyer les runs.", "Local tracking on the site still needs no account. The app only asks for an account to send runs."],
+        ["La table Supabase run_sync doit être installée une fois avec le script supabase-run-sync.sql du dépôt.", "The Supabase run_sync table must be installed once with the repository’s supabase-run-sync.sql script."],
+      ],
+    },
+    {
+      id: "ga-aide",
+      titre: ["Dépannage et limites", "Troubleshooting and limits"],
+      court: ["Dépannage", "Help"],
+      lignes: [
+        ["Dossier introuvable : clique sur « Dossier… » et choisis le dossier 3-Tracker du jeu Platine.", "Folder not found: click “Folder…” and choose the Platinum game’s 3-Tracker folder."],
+        ["Connexion refusée : vérifie l’email, le mot de passe et la confirmation d’email sur le site.", "Sign-in refused: check your email, password and email confirmation on the site."],
+        ["Direct absent : recharge le script Lua dans BizHawk après une mise à jour de l’application.", "Live view missing: reload the Lua script in BizHawk after an app update."],
+        ["Prototype : seul Platine est géré. La durée n’est remplie que si l’application tourne depuis le début de la run.", "Prototype: only Platinum is supported. Duration is only filled if the app runs from the start of the run."],
+      ],
+    },
+  ];
+  const construireGuide = (panneau, sections, apercu) => {
+    const layout = el("div", null, "g-layout"),
+      grid = el("div", null, "g-grid"),
+      toc = el("nav", null, "box g-toc");
+    toc.setAttribute("aria-label", en ? "Guide contents" : "Sommaire du guide");
+    toc.appendChild(el("b", en ? "Contents" : "Sommaire"));
+    if (apercu) {
+      const shot = el("figure", null, "g-shot box g-card"),
+        im = el("img");
+      im.src = "assets/app-preview-run.png";
+      im.alt = en ? "Kaizo Atlas Companion main window" : "Fenêtre principale de Kaizo Atlas Compagnon";
+      im.loading = "lazy";
+      shot.append(
+        im,
+        el("figcaption", en ? "Live run card: boss progress, stats, IVs and moves." : "Fiche de run en direct : boss, stats, IV et attaques."),
+      );
+      grid.appendChild(shot);
+    }
+    sections.forEach((sec, i) => {
+      const num = String(i + 1).padStart(2, "0");
+      const a = el("a");
+      a.href = "#" + sec.id;
+      a.append(el("span", num), document.createTextNode(sec.court[k]));
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const cible = document.getElementById(sec.id);
+        if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
+        toc.querySelectorAll("a").forEach((x) => x.classList.toggle("actif", x === a));
+      });
+      toc.appendChild(a);
+      const card = el("article", null, "box g-card");
+      card.id = sec.id;
+      const head = el("div", null, "g-head");
+      head.append(el("span", num, "g-num"), el("h3", sec.titre[k]));
+      card.appendChild(head);
+      const ol = el("ol", null, "g-steps");
+      sec.lignes.forEach((l) => ol.appendChild(el("li", l[k])));
+      card.appendChild(ol);
+      grid.appendChild(card);
+    });
+    layout.append(toc, grid);
+    panneau.appendChild(layout);
+  };
+  const panneauSite = $("#gpanel-site"),
+    panneauApp = $("#gpanel-app");
+  if (panneauSite) construireGuide(panneauSite, GUIDE);
+  if (panneauApp) {
+    const intro = el("div", null, "box g-intro"),
+      txt = el("div", null, "g-intro-txt"),
+      quick = el("div", null, "g-quick");
+    txt.append(
+      el("span", en ? "PC companion" : "Compagnon PC", "g-kicker"),
+      el("h3", en ? "Kaizo Atlas Companion" : "Kaizo Atlas Compagnon"),
+      el(
+        "p",
+        en
+          ? "The desktop app watches the Platinum tracker, shows the current run live with BizHawk and sends finished runs to your Kaizo Atlas account. Download coming soon."
+          : "L’application de bureau surveille le tracker Platine, affiche la run en direct avec BizHawk et envoie les runs terminées sur ton compte Kaizo Atlas. Téléchargement bientôt disponible.",
+      ),
+    );
+    const lienApp = el("a", en ? "App page" : "Page Application");
+    lienApp.href = "#application";
+    quick.append(lienApp, el("span", en ? "Coming soon" : "Disponible prochainement", "g-soon"));
+    intro.append(txt, quick);
+    panneauApp.appendChild(intro);
+    construireGuide(panneauApp, APP_GUIDE, true);
+  }
+  const tabSite = $("#g-tab-site"),
+    tabApp = $("#g-tab-app");
+  const activerOnglet = (app) => {
+    if (!tabSite || !tabApp || !panneauSite || !panneauApp) return;
+    tabSite.classList.toggle("on", !app);
+    tabApp.classList.toggle("on", app);
+    tabSite.setAttribute("aria-selected", String(!app));
+    tabApp.setAttribute("aria-selected", String(app));
+    panneauSite.hidden = app;
+    panneauApp.hidden = !app;
+  };
+  if (tabSite && tabApp) {
+    tabSite.addEventListener("click", () => activerOnglet(false));
+    tabApp.addEventListener("click", () => activerOnglet(true));
+    document.querySelectorAll("[data-guide-app]").forEach((a) =>
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (location.hash !== "#guide") location.hash = "guide";
+        activerOnglet(true);
+        setTimeout(() => {
+          const sec = $("#guide");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 0);
+      }),
+    );
+  }
+  /* Page Application : présentation du compagnon PC */
+  {
+    const sec = $("#application");
+    if (sec) {
+    const hero = el("div", null, "box app-hero"),
+      top = el("div", null, "app-top"),
+      logo = el("img", null, "app-logo"),
+      txt = el("div", null, "app-txt");
+    logo.src = "assets/logo.webp";
+    logo.alt = "Kaizo Atlas";
+    logo.width = 160;
+    txt.append(el("span", en ? "PC companion" : "Compagnon PC", "app-kicker"));
+    txt.append(el("h3", en ? "Your run tracking, live on your PC" : "Ton suivi de run, sur ton PC"));
+    txt.append(
+      el(
+        "p",
+        en
+          ? "Kaizo Atlas Companion watches the Platinum tracker, shows your Pokémon live with BizHawk and sends finished runs to your account. It never writes to the tracker folder or changes the game."
+          : "Kaizo Atlas Compagnon surveille le tracker Platine, affiche ton Pokémon en direct avec BizHawk et envoie les runs terminées sur ton compte. Il n’écrit jamais dans le dossier du tracker et ne modifie pas le jeu.",
+      ),
+    );
+    const pills = el("div", null, "app-pills");
+    ["Windows", "BizHawk", "FR / EN", en ? "Coming soon" : "Disponible prochainement"].forEach((t, i) =>
+      pills.appendChild(el("span", t, i === 3 ? "soon" : "")),
+    );
+    txt.appendChild(pills);
+    top.append(logo, txt);
+    hero.appendChild(top);
+    const dl = el("div", null, "app-dl"),
+      btn = el("button", en ? "Download coming soon" : "Téléchargement bientôt disponible");
+    btn.type = "button";
+    btn.disabled = true;
+    dl.appendChild(btn);
+    dl.appendChild(el("small", en ? "Still in preparation: a few adjustments before release." : "Encore en préparation : quelques réglages avant la sortie."));
+    const lienGuide = el("a", en ? "Read the app guide" : "Voir le guide de l’application");
+    lienGuide.href = "#guide";
+    lienGuide.setAttribute("data-guide-app", "");
+    dl.appendChild(lienGuide);
+    hero.appendChild(dl);
+    sec.appendChild(hero);
+    const feats = [
+      [
+        en ? "Live tracking" : "Suivi en direct",
+        en
+          ? "Level, HP, stats, IVs, moves, ability, nature and bosses, updated every second with the BizHawk bridge."
+          : "Niveau, PV, stats, IV, attaques, talent, nature et boss, mis à jour chaque seconde avec le pont BizHawk.",
+      ],
+      [
+        en ? "Automatic sending" : "Envoi automatique",
+        en
+          ? "When a run ends, the app reads the Platinum tracker and sends the run to your account in under a second."
+          : "Quand une run se termine, l’application lit le tracker Platine et envoie la run sur ton compte en moins d’une seconde.",
+      ],
+      [
+        en ? "Streamer mode" : "Mode streamer",
+        en
+          ? "Email replaced by your nickname, Windows paths hidden and technical details kept in a local log file."
+          : "Email remplacé par ton pseudo, chemins Windows masqués et détails techniques gardés dans un fichier local.",
+      ],
+      [
+        en ? "Light and safe" : "Léger et sûr",
+        en
+          ? "A small Lua script for BizHawk, no changes in the game or tracker, and French / English interface."
+          : "Un petit script Lua pour BizHawk, aucune modification du jeu ni du tracker, et interface française / anglaise.",
+      ],
+    ];
+    const grille = el("div", null, "app-features");
+    feats.forEach(([titre, texte], i) => {
+      const f = el("div", null, "box app-feat");
+      f.append(el("span", String(i + 1).padStart(2, "0"), "app-num"), el("h3", titre), el("p", texte));
+      grille.appendChild(f);
+    });
+    sec.appendChild(grille);
+    const titreApercu = el("h3", en ? "Preview" : "Aperçu", "app-section-title");
+    sec.appendChild(titreApercu);
+    const galerie = el("div", null, "app-gallery");
+    [
+      ["assets/app-preview-run.png", en ? "Main run card" : "Fiche de run", en ? "Boss progress, live HP, stats, IVs and moves." : "Progression des boss, PV en direct, stats, IV et attaques."],
+      ["assets/app-preview-direct.png", en ? "Live setup" : "Activation du direct", en ? "The steps to load the Lua script in BizHawk." : "Les étapes pour charger le script Lua dans BizHawk."],
+    ].forEach(([src, titre, legende]) => {
+      const fig = el("figure", null, "box app-shot"),
+        im = el("img");
+      im.src = src;
+      im.alt = titre;
+      im.loading = "lazy";
+      fig.append(im, el("figcaption", null, ""));
+      fig.lastChild.append(el("b", titre), el("small", legende));
+      galerie.appendChild(fig);
+    });
+    sec.appendChild(galerie);
+    }
+  }
   /* historique : versions en cartes, la dernière ouverte, avec sommaire */
   {
     const sec = $("#versions"),
@@ -5941,7 +6182,7 @@ render();
     "Mon Pokémon=My Pokémon|Route ou lieu=Route or place|Dresseur (ou sauvage)=Trainer (or wild)|Battu par=Beaten by|Dernier boss battu=Last boss beaten|Niveau=Level|Talent=Ability|Nature=Nature|Capacité 1=Move 1|Capacité 2=Move 2|Capacité 3=Move 3|Capacité 4=Move 4|Type 1=Type 1|Type 2=Type 2|Récit de la mort=Death story|Durée en minutes=Duration in minutes|Lien vidéo (clip ou replay)=Video link (clip or replay)|Minutes=Minutes|Coup critique, attaque ratée à 95 %…=Critical hit, 95% move missed…|Choisir un lieu=Choose a place|Aucun=None|Non notée=Not recorded|Non noté=Not recorded|Tous les types=All types|Chercher=Search|Routes=Routes|Villes et lieux=Towns and places|Autre=Other|Autre lieu=Other place",
   );
   add(
-    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.|Bingo : une même run ne peut plus être envoyée plusieurs fois.=Bingo: the same run can no longer be submitted more than once.|Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».=Bingo: duplicates are grouped in “My submissions this week”.|Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.=Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners.|Bingo : nettoyage automatique chaque mardi à 00h00 UTC.=Bingo: automatic cleanup every Tuesday at 00:00 UTC.|Versions 1.0 à 1.9=Versions 1.0 to 1.9|Sommaire=Contents|En cours=Current|versions=versions|changements=changes|changement=change|sous-versions=sub-versions|sous-version=sub-version",
+    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.|Bingo : une même run ne peut plus être envoyée plusieurs fois.=Bingo: the same run can no longer be submitted more than once.|Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».=Bingo: duplicates are grouped in “My submissions this week”.|Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.=Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners.|Bingo : nettoyage automatique chaque mardi à 00h00 UTC.=Bingo: automatic cleanup every Tuesday at 00:00 UTC.|Versions 1.0 à 1.9=Versions 1.0 to 1.9|Sommaire=Contents|En cours=Current|versions=versions|changements=changes|changement=change|sous-versions=sub-versions|sous-version=sub-version|Application=Application|Le compagnon PC pour suivre tes runs en direct.=The PC companion to track your runs live.|Choisir un guide=Choose a guide|Guide du site=Site guide|Guide de l’application=App guide|Nouvelle page Application : présentation du compagnon PC, aperçus et téléchargement annoncé pour bientôt.=New Application page: PC companion overview, previews and download announced as coming soon.|Guide de l’application : installation, compte, suivi en direct avec BizHawk, envoi automatique et dépannage.=App guide: setup, account, live tracking with BizHawk, automatic sending and troubleshooting.|Guide du site : les liens du sommaire amènent maintenant au bon chapitre.=Site guide: contents links now scroll to the right section.",
   );
   add(
     "Ceux qui sont tombés au combat.=Those who fell in battle.|Meilleur run=Best run|Cimetière=Graveyard|Personne ici pour le moment.=Nobody here yet.|Ton record s’affichera ici.=Your record will appear here.|Lieu de la défaite=Where it fell|Dresseur=Trainer|Capacités=Moves|Profil=Profile|Durée=Duration|Récit=Story|Résultat=Result|Victoire !=Victory!|Non noté=Not recorded|Modifier=Edit|Supprimer=Delete|Cliquer encore pour confirmer=Click again to confirm|▶ Voir la vidéo=▶ Watch video|Dernier battu=Last beaten|Aucun boss battu=No boss beaten|Aucun boss=No boss|boss=bosses|Exemple=Example|exemple=example|Exemple de dresseur=Example trainer|Aucune run notée pour le moment.=No runs recorded yet.|Aucune run notée pour l’instant=No runs recorded yet|Pas encore de run sur ce jeu.=No runs for this game yet.",
