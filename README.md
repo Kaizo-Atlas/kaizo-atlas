@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.3-A970E8?style=for-the-badge" alt="Version 2.3">
+  <img src="https://img.shields.io/badge/Version-2.3.1-A970E8?style=for-the-badge" alt="Version 2.3">
   <img src="https://img.shields.io/badge/Langues-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Langues FR / EN">
   <img src="https://img.shields.io/badge/Projet-Open%20Source-0B0B11?style=for-the-badge" alt="Projet Open Source">
 </p>
@@ -54,11 +54,11 @@ Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes 
 - Compte facultatif avec pseudo, photo de profil et carte de dresseur.
 - Collection de badges, collection de shiny et profil des membres.
 - Publication de runs dans le classement, dans la limite de 5 runs par jeu.
-- Synchronisation du carnet entre plusieurs appareils.
+- Synchronisation automatique du carnet entre plusieurs appareils et avec l’application PC.
 
 ### 🖥️ Application PC (bientôt)
 
-- Kaizo Atlas Compagnon : suivi en direct avec BizHawk, envoi automatique des runs et mode streamer.
+- Kaizo Atlas Compagnon : suivi en direct avec BizHawk, envoi automatique des runs, synchronisation dans les deux sens et mode streamer.
 - Téléchargement disponible prochainement. Le guide complet est dans l’onglet Guide du site.
 
 ### 💾 Données et confort

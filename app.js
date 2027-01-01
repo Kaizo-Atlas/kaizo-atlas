@@ -1,4 +1,4 @@
-/* Kaizo Atlas — Version 2.3 */
+/* Kaizo Atlas — Version 2.3.1 */
 const ALL = ["Bulbizarre", "Herbizarre", "Florizarre", "Salamèche", "Reptincel", "Dracaufeu", "Carapuce", "Carabaffe", "Tortank", "Chenipan", "Chrysacier", "Papilusion", "Aspicot", "Coconfort", "Dardargnan", "Roucool", "Roucoups", "Roucarnage", "Rattata", "Rattatac", "Piafabec", "Rapasdepic", "Abo", "Arbok", "Pikachu", "Raichu", "Sabelette", "Sablaireau", "Nidoran♀", "Nidorina", "Nidoqueen", "Nidoran♂", "Nidorino", "Nidoking", "Mélofée", "Mélodelfe", "Goupix", "Feunard", "Rondoudou", "Grodoudou", "Nosferapti", "Nosferalto", "Mystherbe", "Ortide", "Rafflesia", "Paras", "Parasect", "Mimitoss", "Aéromite", "Taupiqueur", "Triopikeur", "Miaouss", "Persian", "Psykokwak", "Akwakwak", "Férosinge", "Colossinge", "Caninos", "Arcanin", "Ptitard", "Têtarte", "Tartard", "Abra", "Kadabra", "Alakazam", "Machoc", "Machopeur", "Mackogneur", "Chétiflor", "Boustiflor", "Empiflor", "Tentacool", "Tentacruel", "Racaillou", "Gravalanch", "Grolem", "Ponyta", "Galopa", "Ramoloss", "Flagadoss", "Magnéti", "Magnéton", "Canarticho", "Doduo", "Dodrio", "Otaria", "Lamantine", "Tadmorv", "Grotadmorv", "Kokiyas", "Crustabri", "Fantominus", "Spectrum", "Ectoplasma", "Onix", "Soporifik", "Hypnomade", "Krabby", "Krabboss", "Voltorbe", "Électrode", "Noeunoeuf", "Noadkoko", "Osselait", "Ossatueur", "Kicklee", "Tygnon", "Excelangue", "Smogo", "Smogogo", "Rhinocorne", "Rhinoféros", "Leveinard", "Saquedeneu", "Kangourex", "Hypotrempe", "Hypocéan", "Poissirène", "Poissoroy", "Stari", "Staross", "M. Mime", "Insécateur", "Lippoutou", "Élektek", "Magmar", "Scarabrute", "Tauros", "Magicarpe", "Léviator", "Lokhlass", "Métamorph", "Évoli", "Aquali", "Voltali", "Pyroli", "Porygon", "Amonita", "Amonistar", "Kabuto", "Kabutops", "Ptéra", "Ronflex", "Artikodin", "Électhor", "Sulfura", "Minidraco", "Draco", "Dracolosse", "Mewtwo", "Mew", "Germignon", "Macronium", "Méganium", "Héricendre", "Feurisson", "Typhlosion", "Kaiminus", "Crocrodil", "Aligatueur", "Fouinette", "Fouinar", "Hoothoot", "Noarfang", "Coxy", "Coxyclaque", "Mimigal", "Migalos", "Nostenfer", "Loupio", "Lanturn", "Pichu", "Mélo", "Toudoudou", "Togepi", "Togetic", "Natu", "Xatu", "Wattouat", "Lainergie", "Pharamp", "Joliflor", "Marill", "Azumarill", "Simularbre", "Tarpaud", "Granivol", "Floravol", "Cotovol", "Capumain", "Tournegrin", "Héliatronc", "Yanma", "Axoloto", "Maraiste", "Mentali", "Noctali", "Cornèbre", "Roigada", "Feuforêve", "Zarbi", "Qulbutoké", "Girafarig", "Pomdepik", "Foretress", "Insolourdo", "Scorplane", "Steelix", "Snubbull", "Granbull", "Qwilfish", "Cizayox", "Caratroc", "Scarhino", "Farfuret", "Teddiursa", "Ursaring", "Limagma", "Volcaropod", "Marcacrin", "Cochignon", "Corayon", "Rémoraid", "Octillery", "Cadoizo", "Démanta", "Airmure", "Malosse", "Démolosse", "Hyporoi", "Phanpy", "Donphan", "Porygon2", "Cerfrousse", "Queulorior", "Debugant", "Kapoera", "Lippouti", "Élekid", "Magby", "Écrémeuh", "Leuphorie", "Raikou", "Entei", "Suicune", "Embrylex", "Ymphect", "Tyranocif", "Lugia", "Ho-Oh", "Celebi", "Arcko", "Massko", "Jungko", "Poussifeu", "Galifeu", "Braségali", "Gobou", "Flobio", "Laggron", "Medhyèna", "Grahyèna", "Zigzaton", "Linéon", "Chenipotte", "Armulys", "Charmillon", "Blindalys", "Papinox", "Nénupiot", "Lombre", "Ludicolo", "Grainipiot", "Pifeuil", "Tengalice", "Nirondelle", "Hélédelle", "Goélise", "Bekipan", "Tarsal", "Kirlia", "Gardevoir", "Arakdo", "Maskadra", "Balignon", "Chapignon", "Parecool", "Vigoroth", "Monaflèmit", "Ningale", "Ninjask", "Munja", "Chuchmur", "Ramboum", "Brouhabam", "Makuhita", "Hariyama", "Azurill", "Tarinor", "Skitty", "Delcatty", "Ténéfix", "Mysdibule", "Galekid", "Galegon", "Galeking", "Méditikka", "Charmina", "Dynavolt", "Élecsprint", "Posipi", "Négapi", "Muciole", "Lumivole", "Rosélia", "Gloupti", "Avaltout", "Carvanha", "Sharpedo", "Wailmer", "Wailord", "Chamallot", "Camérupt", "Chartor", "Spoink", "Groret", "Spinda", "Kraknoix", "Vibraninf", "Libégon", "Cacnea", "Cacturne", "Tylton", "Altaria", "Mangriff", "Séviper", "Séléroc", "Solaroc", "Barloche", "Barbicha", "Écrapince", "Colhomard", "Balbuto", "Kaorine", "Lilia", "Vacilys", "Anorith", "Armaldo", "Barpau", "Milobellus", "Morphéo", "Kecleon", "Polichombr", "Branette", "Skelénox", "Téraclope", "Tropius", "Éoko", "Absol", "Okéoké", "Stalgamin", "Oniglali", "Obalie", "Phogleur", "Kaimorse", "Coquiperl", "Serpang", "Rosabyss", "Relicanth", "Lovdisc", "Draby", "Drackhaus", "Drattak", "Terhal", "Métang", "Métalosse", "Regirock", "Regice", "Registeel", "Latias", "Latios", "Kyogre", "Groudon", "Rayquaza", "Jirachi", "Deoxys", "Tortipouss", "Boskara", "Torterra", "Ouisticram", "Chimpenfeu", "Simiabraz", "Tiplouf", "Prinplouf", "Pingoléon", "Étourmi", "Étourvol", "Étouraptor", "Keunotor", "Castorno", "Crikzik", "Mélokrik", "Lixy", "Luxio", "Luxray", "Rozbouton", "Roserade", "Kranidos", "Charkos", "Dinoclier", "Bastiodon", "Cheniti", "Cheniselle", "Papilord", "Apitrini", "Apireine", "Pachirisu", "Mustébouée", "Mustéflott", "Ceribou", "Ceriflor", "Sancoki", "Tritosor", "Capidextre", "Baudrive", "Grodrive", "Laporeille", "Lockpin", "Magirêve", "Corboss", "Chaglam", "Chaffreux", "Korillon", "Moufouette", "Moufflair", "Archéomire", "Archéodong", "Manzaï", "Mime Jr.", "Ptiravi", "Pijako", "Spiritomb", "Griknot", "Carmache", "Carchacrok", "Goinfrex", "Riolu", "Lucario", "Hippopotas", "Hippodocus", "Rapion", "Drascore", "Cradopaud", "Coatox", "Vortente", "Écayon", "Luminéon", "Babimanta", "Blizzi", "Blizzaroi", "Dimoret", "Magnézone", "Coudlangue", "Rhinastoc", "Bouldeneu", "Élekable", "Maganon", "Togekiss", "Yanmega", "Phyllali", "Givrali", "Scorvol", "Mammochon", "Porygon-Z", "Gallame", "Tarinorme", "Noctunoir", "Momartik", "Motisma", "Créhelf", "Créfollet", "Créfadet", "Dialga", "Palkia", "Heatran", "Regigigas", "Giratina", "Cresselia", "Phione", "Manaphy", "Darkrai", "Shaymin", "Arceus", "Victini", "Vipélierre", "Lianaja", "Majaspic", "Gruikui", "Grotichon", "Roitiflam", "Moustillon", "Mateloutre", "Clamiral", "Ratentif", "Miradar", "Ponchiot", "Ponchien", "Mastouffe", "Chacripan", "Léopardus", "Feuillajou", "Feuiloutan", "Flamajou", "Flamoutan", "Flotajou", "Flotoutan", "Munna", "Mushana", "Poichigeon", "Colombeau", "Déflaisan", "Zébibron", "Zéblitz", "Nodulithe", "Géolithe", "Gigalithe", "Chovsourir", "Rhinolove", "Rototaupe", "Minotaupe", "Nanméouïe", "Charpenti", "Ouvrifier", "Bétochef", "Tritonde", "Batracné", "Crapustule", "Judokrak", "Karaclée", "Larveyette", "Couverdure", "Manternel", "Venipatte", "Scobolide", "Brutapode", "Doudouvet", "Farfaduvet", "Chlorobule", "Fragilady", "Bargantua", "Mascaïman", "Escroco", "Crocorible", "Darumarond", "Darumacho", "Maracachi", "Crabicoque", "Crabaraque", "Baggiguane", "Baggaïd", "Cryptéro", "Tutafeh", "Tutankafer", "Carapagos", "Mégapagos", "Arkéapti", "Aéroptéryx", "Miamiasme", "Miasmax", "Zorua", "Zoroark", "Chinchidou", "Pashmilla", "Scrutella", "Mesmérella", "Sidérella", "Nucléos", "Méios", "Symbios", "Couaneton", "Lakmécygne", "Sorbébé", "Sorboul", "Sorbouboul", "Vivaldaim", "Haydaim", "Emolga", "Carabing", "Lançargot", "Trompignon", "Gaulet", "Viskuse", "Moyade", "Mamanbo", "Statitik", "Mygavolt", "Grindur", "Noacier", "Tic", "Clic", "Cliticlic", "Anchwatt", "Lampéroie", "Ohmassacre", "Lewsor", "Neitram", "Funécire", "Mélancolux", "Lugulabre", "Coupenotte", "Incisache", "Tranchodon", "Polarhume", "Polagriffe", "Hexagel", "Escargaume", "Limaspeed", "Limonde", "Kungfouine", "Shaofouine", "Drakkarmin", "Gringolem", "Golemastoc", "Scalpion", "Scalproie", "Frison", "Furaiglon", "Gueriaigle", "Vostourno", "Vaututrice", "Aflamanoir", "Fermite", "Solochi", "Diamat", "Trioxhydre", "Pyronille", "Pyrax", "Cobaltium", "Terrakium", "Viridium", "Boréas", "Fulguris", "Reshiram", "Zekrom", "Démétéros", "Kyurem", "Keldeo", "Meloetta", "Genesect", "Marisson", "Boguérisse", "Blindépique", "Feunnec", "Roussil", "Goupelin", "Grenousse", "Croâporal", "Amphinobi", "Sapereau", "Excavarenne", "Passerouge", "Braisillon", "Flambusard", "Lépidonille", "Pérégrain", "Prismillon", "Hélionceau", "Némélios", "Flabébé", "Floette", "Florges", "Cabriolaine", "Chevroum", "Pandespiègle", "Pandarbare", "Couafarel", "Psystigri", "Mistigrix", "Monorpale", "Dimoclès", "Exagide", "Fluvetin", "Cocotine", "Sucroquin", "Cupcanaille", "Sepiatop", "Sepiatroce", "Opermine", "Golgopathe", "Venalgue", "Kravarech", "Flingouste", "Gamblast", "Galvaran", "Iguolta", "Ptyranidur", "Rexillius", "Amagara", "Dragmara", "Nymphali", "Brutalibré", "Dedenne", "Strassie", "Mucuscule", "Colimucus", "Muplodocus", "Trousselin", "Brocélôme", "Desséliande", "Pitrouille", "Banshitrouye", "Grelaçon", "Séracrawl", "Sonistrelle", "Bruyverne", "Xerneas", "Yveltal", "Zygarde", "Diancie", "Hoopa", "Volcanion", "Brindibou", "Efflèche", "Archéduc", "Flamiaou", "Matoufeu", "Félinferno", "Otaquin", "Otarlette", "Oratoria", "Picassaut", "Piclairon", "Bazoucan", "Manglouton", "Argouste", "Larvibule", "Chrysapile", "Lucanon", "Crabagarre", "Crabominable", "Plumeline", "Bombydou", "Rubombelle", "Rocabot", "Lougaroc", "Froussardine", "Vorastérie", "Prédastérie", "Tiboudet", "Bourrinos", "Araqua", "Tarenbulle", "Mimantis", "Floramantis", "Spododo", "Lampignon", "Tritox", "Malamandre", "Nounourson", "Chelours", "Croquine", "Candine", "Sucreine", "Guérilande", "Gouroutan", "Quartermac", "Sovkipou", "Sarmuraï", "Bacabouh", "Trépassable", "Concombaffe", "Type:0", "Silvallié", "Météno", "Dodoala", "Boumata", "Togedemaru", "Mimiqui", "Denticrisse", "Draïeul", "Sinistrail", "Bébécaille", "Écaïd", "Ékaïser", "Tokorico", "Tokopiyon", "Tokotoro", "Tokopisco", "Cosmog", "Cosmovum", "Solgaleo", "Lunala", "Zéroïd", "Mouscoto", "Cancrelove", "Câblifère", "Bamboiselle", "Katagami", "Engloutyran", "Necrozma", "Magearna", "Marshadow", "Vémini", "Mandrillon", "Ama-Ama", "Pierroteknik", "Zeraora"];
 // boss : sprite:nom:lieu:type (a arène, g équipe ennemie, x ligue ou final)
 const G = {
@@ -328,6 +328,7 @@ const setTotal = (n) => {
   } catch (e) {
     canSave = false;
   }
+  planifierSync();
 };
 const top3 = (k) => {
   const c = {};
@@ -340,6 +341,22 @@ let edit = 0;
 $("#dex").innerHTML = dexOptions();
 f.n.innerHTML =
   '<option value="0">Aucun</option>' + B.map((b, i) => `<option value="${i + 1}">${b[0]}</option>`).join("");
+/* synchronisation automatique avec le compte */
+let syncActif = false,
+  syncUser = null,
+  syncOccupe = false,
+  syncRelance = false,
+  syncTimer = null,
+  syncApplication = false,
+  syncErreurAuto = false;
+function planifierSync(delai) {
+  if (!syncActif || !syncUser || syncApplication) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    syncTimer = null;
+    if (syncActif && syncUser) syncMain(syncUser, null, false);
+  }, delai == null ? 900 : delai);
+}
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(runs));
@@ -347,6 +364,7 @@ function save() {
     canSave = false;
   }
   render();
+  planifierSync();
 }
 const dernier = (r) =>
   r.n
@@ -2213,6 +2231,7 @@ const erreur = (e) =>
     ]),
   );
 function etat(user) {
+  syncSuivreCompte(user);
   rendreSync(user);
   setTimeout(() => accesCompte(user));
   if ($("#mbadge")) setTimeout(() => monBadge(user));
@@ -2655,11 +2674,23 @@ const syncNote = (base, remote) => {
     localStorage.setItem("kaizo-sync-remote", remote || "");
   } catch (e) {}
 };
+/* texte stable : le même carnet donne toujours la même chaîne, quel que soit l’ordre des clés */
+const syncStable = (v) => {
+  if (Array.isArray(v)) return v.map(syncStable);
+  if (v && typeof v === "object")
+    return Object.fromEntries(
+      Object.keys(v)
+        .sort()
+        .map((k) => [k, syncStable(v[k])]),
+    );
+  return v;
+};
+const syncTexte = (v) => JSON.stringify(syncStable(v));
 function rendreSync(user) {
   const z = $("#syncbox");
   if (!z) return;
   z.textContent = "";
-  z.appendChild(el("b", dire("Synchronisation avec le compte", "Sync with your account")));
+  z.appendChild(el("b", dire("Synchronisation automatique avec le compte", "Automatic sync with your account")));
   if (!user) {
     z.appendChild(
       el(
@@ -2678,75 +2709,176 @@ function rendreSync(user) {
     el(
       "p",
       st.remote && !isNaN(Date.parse(st.remote))
-        ? dire("Dernière synchronisation : ", "Last sync: ") + new Date(st.remote).toLocaleString(loc)
+        ? dire("Dernière modification sur le compte : ", "Last change on your account: ") +
+            new Date(st.remote).toLocaleString(loc)
         : dire("Pas encore synchronisé sur cet appareil.", "Not synced on this device yet."),
       "sync-last",
     ),
   );
-  const b = el("button", dire("Synchroniser mes runs", "Sync my runs"), "go sync-go");
-  b.type = "button";
-  const msg = el("small", "", "sync-msg");
+  const msg = el(
+    "small",
+    dire("Synchronisation automatique activée.", "Automatic sync is on."),
+    "sync-msg",
+  );
   msg.setAttribute("role", "status");
-  b.onclick = () => syncMain(user, msg);
+  const b = el("button", dire("Synchroniser maintenant", "Sync now"), "go sync-go");
+  b.type = "button";
+  b.onclick = () => syncMain(user, msg, true);
   z.append(b, msg);
 }
-async function syncMain(user, msg) {
-  msg.textContent = dire("Synchronisation…", "Syncing…");
-  let final = "";
+function syncSuivreCompte(user) {
+  clearTimeout(syncTimer);
+  syncTimer = null;
+  if (!user) {
+    syncActif = false;
+    syncUser = null;
+    syncRelance = false;
+    return;
+  }
+  if (!syncUser || syncUser.id !== user.id) syncErreurAuto = false;
+  syncUser = user;
+  syncActif = true;
+  planifierSync(200);
+}
+async function syncMain(user, msg, manuel) {
+  if (!user || !sb) return "";
+  if (syncOccupe) {
+    syncRelance = true;
+    return "";
+  }
+  syncOccupe = true;
+  const etaitEnErreur = syncErreurAuto;
+  let final = "",
+    reconstruire = !!manuel;
+  if (manuel && msg) msg.textContent = dire("Synchronisation…", "Syncing…");
   try {
-    if (!sb) throw new Error("sb");
-    const local = syncTout();
-    const { data: ligne, error } = await sb
-      .from("run_sync")
-      .select("data,updated_at")
-      .eq("user_id", user.id)
-      .maybeSingle();
-    if (error) throw error;
-    const st = syncEtat(),
-      localTxt = JSON.stringify(local),
-      vide = !Object.values(local.jeux).some((j) => j.runs.length || j.essais),
-      changeLocal = st.base == null ? !vide : st.base !== localTxt;
-    const pousser = async (data, texte) => {
-      const { data: up, error: e2 } = await sb
+    let resultat = false;
+    for (let essai = 0; essai < 4 && !resultat; essai++) {
+      const { data: ligne, error } = await sb
         .from("run_sync")
-        .upsert({ user_id: user.id, data, updated_at: new Date().toISOString() })
-        .select("updated_at")
-        .single();
-      if (e2) throw e2;
-      syncNote(JSON.stringify(data), up.updated_at);
-      final = texte;
-    };
-    if (!ligne) await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
-    else {
-      const remoteTxt = JSON.stringify(ligne.data),
-        changeRemote = st.remote !== ligne.updated_at;
-      if (!changeLocal && !changeRemote) final = dire("Déjà à jour.", "Already up to date.");
-      else if (changeLocal && !changeRemote)
-        await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
-      else if (!changeLocal && changeRemote) {
-        syncAppliquer(ligne.data);
-        syncNote(remoteTxt, ligne.updated_at);
+        .select("data,updated_at")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (error) throw error;
+      const local = syncTout(),
+        localTxt = syncTexte(local),
+        st = syncEtat(),
+        vide = !Object.values(local.jeux).some((j) => j.runs.length || j.essais),
+        changeLocal = st.base == null ? !vide : st.base !== localTxt,
+        changeRemote = ligne ? st.remote !== ligne.updated_at : false;
+      const pousser = async (data, texte) => {
+        const ts = new Date().toISOString();
+        if (ligne) {
+          const { data: up, error: e2 } = await sb
+            .from("run_sync")
+            .update({ data, updated_at: ts })
+            .eq("user_id", user.id)
+            .eq("updated_at", ligne.updated_at)
+            .select("updated_at");
+          if (e2) throw e2;
+          if (!up || !up.length) return null;
+          final = texte;
+          reconstruire = true;
+          return { ts: up[0].updated_at, txt: syncTexte(data) };
+        }
+        const { data: up, error: e2 } = await sb
+          .from("run_sync")
+          .insert({ user_id: user.id, data, updated_at: ts })
+          .select("updated_at")
+          .single();
+        if (e2) {
+          if (e2.code === "23505" || e2.status === 409) return null;
+          throw e2;
+        }
+        final = texte;
+        reconstruire = true;
+        return { ts: up.updated_at, txt: syncTexte(data) };
+      };
+      if (!ligne) {
+        const r = await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
+        if (!r) continue;
+        syncNote(r.txt, r.ts);
+        resultat = true;
+      } else if (!changeLocal && !changeRemote) {
+        final = dire("Déjà à jour.", "Already up to date.");
+        resultat = true;
+      } else if (changeLocal && !changeRemote) {
+        const r = await pousser(local, dire("Runs envoyées sur ton compte.", "Runs uploaded to your account."));
+        if (!r) continue;
+        syncNote(r.txt, r.ts);
+        resultat = true;
+      } else if (!changeLocal && changeRemote) {
+        syncApplication = true;
+        try {
+          syncAppliquer(ligne.data);
+        } finally {
+          syncApplication = false;
+        }
+        syncNote(syncTexte(ligne.data), ligne.updated_at);
         final = dire("Runs récupérées depuis ton compte.", "Runs downloaded from your account.");
+        reconstruire = true;
+        resultat = true;
       } else {
         let base = null;
         try {
           base = JSON.parse(st.base || "null");
         } catch (e) {}
         const fus = syncFusion(ligne.data, local, base);
-        await pousser(fus, dire("Runs fusionnées : les deux côtés ont été gardés.", "Runs merged: both sides were kept."));
-        syncAppliquer(fus);
+        const r = await pousser(
+          fus,
+          dire("Runs fusionnées : les deux côtés ont été gardés.", "Runs merged: both sides were kept."),
+        );
+        if (!r) continue;
+        if (syncTexte(syncTout()) === localTxt) {
+          syncApplication = true;
+          try {
+            syncAppliquer(fus);
+          } finally {
+            syncApplication = false;
+          }
+          syncNote(r.txt, r.ts);
+        } else syncRelance = true;
+        resultat = true;
       }
     }
+    if (!resultat) throw new Error("conflit");
+    if (etaitEnErreur && final === dire("Déjà à jour.", "Already up to date.")) {
+      final = dire("Synchronisation rétablie.", "Sync restored.");
+      reconstruire = true;
+    }
+    syncErreurAuto = false;
   } catch (e) {
     final = dire(
       "Synchronisation impossible pour le moment. Vérifie ta connexion ou réessaie plus tard.",
       "Sync unavailable right now. Check your connection or try again later.",
     );
+    if (manuel || !syncErreurAuto) reconstruire = true;
+    syncErreurAuto = true;
+  } finally {
+    syncOccupe = false;
+    if (reconstruire && syncActif && syncUser) {
+      rendreSync(syncUser);
+      const m2 = $("#syncbox .sync-msg");
+      if (m2) m2.textContent = final;
+    }
+    if (syncRelance && syncActif && syncUser) {
+      syncRelance = false;
+      planifierSync(600);
+    }
   }
-  rendreSync(user);
-  const m2 = $("#syncbox .sync-msg");
-  if (m2) m2.textContent = final;
+  return final;
 }
+const syncAutoMaintenant = () => {
+  if (syncActif && syncUser && sb && !syncOccupe) syncMain(syncUser, null, false);
+};
+setInterval(() => {
+  if (!document.hidden) syncAutoMaintenant();
+}, 10000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) syncAutoMaintenant();
+});
+window.addEventListener("focus", syncAutoMaintenant);
+window.addEventListener("online", syncAutoMaintenant);
 
 /* publication : 5 runs par jeu, la moins avancée laisse sa place */
 async function publier(r, bouton) {
@@ -5752,7 +5884,7 @@ function vueShiny() {
       lignes: [
         ["Quand une run se termine (défaite ou victoire), l’application lit savedData/classement.txt et .pastlog.", "When a run ends (loss or win), the app reads savedData/classement.txt and .pastlog."],
         ["Elle envoie la run sur ton compte Kaizo Atlas en moins d’une seconde, même si tu joues encore.", "It sends the run to your Kaizo Atlas account in under a second, even while you keep playing."],
-        ["Sur le site, va dans « Mes runs » puis clique sur « Synchroniser mes runs » pour la retrouver.", "On the site, go to “My runs” then click “Sync my runs” to find it."],
+        ["Sur le site, va dans « Mes runs » : la run apparaît seule grâce à la synchronisation automatique, sans clic.", "On the site, go to “My runs”: the run appears by itself through automatic sync, with no click."],
         ["Le bouton « Simuler une fin de run (démo) » crée une run Platine fictive sans toucher au tracker.", "The “Simulate run end (demo)” button creates a fake Platinum run without touching the tracker."],
       ],
     },
@@ -5920,10 +6052,10 @@ function vueShiny() {
           : "Niveau, PV, stats, IV, attaques, talent, nature et boss, mis à jour chaque seconde avec le pont BizHawk.",
       ],
       [
-        en ? "Automatic sending" : "Envoi automatique",
+        en ? "Automatic two-way sync" : "Synchronisation automatique",
         en
-          ? "When a run ends, the app reads the Platinum tracker and sends the run to your account in under a second."
-          : "Quand une run se termine, l’application lit le tracker Platine et envoie la run sur ton compte en moins d’une seconde.",
+          ? "When a run ends, the app sends it to your account. The site and the app sync both ways without clicking, and without overwriting the other side."
+          : "Quand une run se termine, l’application l’envoie sur ton compte. Le site et l’application se synchronisent dans les deux sens sans clic, sans écraser l’autre côté.",
       ],
       [
         en ? "Streamer mode" : "Mode streamer",
@@ -6182,7 +6314,7 @@ render();
     "Mon Pokémon=My Pokémon|Route ou lieu=Route or place|Dresseur (ou sauvage)=Trainer (or wild)|Battu par=Beaten by|Dernier boss battu=Last boss beaten|Niveau=Level|Talent=Ability|Nature=Nature|Capacité 1=Move 1|Capacité 2=Move 2|Capacité 3=Move 3|Capacité 4=Move 4|Type 1=Type 1|Type 2=Type 2|Récit de la mort=Death story|Durée en minutes=Duration in minutes|Lien vidéo (clip ou replay)=Video link (clip or replay)|Minutes=Minutes|Coup critique, attaque ratée à 95 %…=Critical hit, 95% move missed…|Choisir un lieu=Choose a place|Aucun=None|Non notée=Not recorded|Non noté=Not recorded|Tous les types=All types|Chercher=Search|Routes=Routes|Villes et lieux=Towns and places|Autre=Other|Autre lieu=Other place",
   );
   add(
-    "5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.|Bingo : une même run ne peut plus être envoyée plusieurs fois.=Bingo: the same run can no longer be submitted more than once.|Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».=Bingo: duplicates are grouped in “My submissions this week”.|Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.=Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners.|Bingo : nettoyage automatique chaque mardi à 00h00 UTC.=Bingo: automatic cleanup every Tuesday at 00:00 UTC.|Versions 1.0 à 1.9=Versions 1.0 to 1.9|Sommaire=Contents|En cours=Current|versions=versions|changements=changes|changement=change|sous-versions=sub-versions|sous-version=sub-version|Application=Application|Le compagnon PC pour suivre tes runs en direct.=The PC companion to track your runs live.|Choisir un guide=Choose a guide|Guide du site=Site guide|Guide de l’application=App guide|Nouvelle page Application : présentation du compagnon PC, aperçus et téléchargement annoncé pour bientôt.=New Application page: PC companion overview, previews and download announced as coming soon.|Guide de l’application : installation, compte, suivi en direct avec BizHawk, envoi automatique et dépannage.=App guide: setup, account, live tracking with BizHawk, automatic sending and troubleshooting.|Guide du site : les liens du sommaire amènent maintenant au bon chapitre.=Site guide: contents links now scroll to the right section.",
+    "Synchronisation automatique dans les deux sens entre le site et l’application : les runs arrivent sans cliquer sur « Synchroniser mes runs ».=Automatic two-way sync between the site and the app: runs arrive without clicking “Sync my runs”.|Le compagnon envoie ses nouvelles runs et récupère les modifications du site sans écraser les données de l’autre côté.=The companion sends new runs and pulls site changes without overwriting data on the other side.|Le bouton « Synchroniser maintenant » reste disponible pour forcer la mise à jour.=The “Sync now” button is still available to force an update.|5. Stats et IV (facultatif)=5. Stats and IVs (optional)|PV=HP|ATQ=ATK|DÉF=DEF|ATQ SP=SP.ATK|DÉF SP=SP.DEF|VIT=SPE|IV max=IV max|IV moyen=IV avg|IV min=IV min|Export CSV : stats et IV ajoutés.=CSV export: stats and IVs added.|Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.=Run card: stats and IVs, from the companion or manual entry, for all games.|Image de partage et runs publiées : stats et IV affichés.=Share image and published runs: stats and IVs shown.|Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.=Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site.|Anciennes runs de ces jeux : nom lisible et bon nombre de boss.=Old runs from these games: readable name and correct boss count.|Synchronisation : l’effacement des stats/IV se propage proprement.=Sync: clearing stats/IVs now propagates cleanly.|Bingo : une même run ne peut plus être envoyée plusieurs fois.=Bingo: the same run can no longer be submitted more than once.|Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».=Bingo: duplicates are grouped in “My submissions this week”.|Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.=Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners.|Bingo : nettoyage automatique chaque mardi à 00h00 UTC.=Bingo: automatic cleanup every Tuesday at 00:00 UTC.|Versions 1.0 à 1.9=Versions 1.0 to 1.9|Sommaire=Contents|En cours=Current|versions=versions|changements=changes|changement=change|sous-versions=sub-versions|sous-version=sub-version|Application=Application|Le compagnon PC pour suivre tes runs en direct.=The PC companion to track your runs live.|Choisir un guide=Choose a guide|Guide du site=Site guide|Guide de l’application=App guide|Nouvelle page Application : présentation du compagnon PC, aperçus et téléchargement annoncé pour bientôt.=New Application page: PC companion overview, previews and download announced as coming soon.|Guide de l’application : installation, compte, suivi en direct avec BizHawk, envoi automatique et dépannage.=App guide: setup, account, live tracking with BizHawk, automatic sending and troubleshooting.|Guide du site : les liens du sommaire amènent maintenant au bon chapitre.=Site guide: contents links now scroll to the right section.",
   );
   add(
     "Ceux qui sont tombés au combat.=Those who fell in battle.|Meilleur run=Best run|Cimetière=Graveyard|Personne ici pour le moment.=Nobody here yet.|Ton record s’affichera ici.=Your record will appear here.|Lieu de la défaite=Where it fell|Dresseur=Trainer|Capacités=Moves|Profil=Profile|Durée=Duration|Récit=Story|Résultat=Result|Victoire !=Victory!|Non noté=Not recorded|Modifier=Edit|Supprimer=Delete|Cliquer encore pour confirmer=Click again to confirm|▶ Voir la vidéo=▶ Watch video|Dernier battu=Last beaten|Aucun boss battu=No boss beaten|Aucun boss=No boss|boss=bosses|Exemple=Example|exemple=example|Exemple de dresseur=Example trainer|Aucune run notée pour le moment.=No runs recorded yet.|Aucune run notée pour l’instant=No runs recorded yet|Pas encore de run sur ce jeu.=No runs for this game yet.",

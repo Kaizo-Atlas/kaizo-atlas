@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.3-A970E8?style=for-the-badge" alt="Version 2.3">
+  <img src="https://img.shields.io/badge/Version-2.3.1-A970E8?style=for-the-badge" alt="Version 2.3">
   <img src="https://img.shields.io/badge/Languages-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Languages FR / EN">
   <img src="https://img.shields.io/badge/Project-Open%20Source-0B0B11?style=for-the-badge" alt="Open Source project">
 </p>
@@ -54,11 +54,11 @@ It works as a run log: record your runs, beaten bosses, statistics and run memor
 - Optional account with nickname, profile picture and trainer card.
 - Badge collection, shiny collection and member profiles.
 - Run publishing in the leaderboard, up to 5 runs per game.
-- Logbook sync across multiple devices.
+- Automatic logbook sync across devices and with the PC app.
 
 ### 🖥️ PC app (soon)
 
-- Kaizo Atlas Companion: live tracking with BizHawk, automatic run sending and streamer mode.
+- Kaizo Atlas Companion: live tracking with BizHawk, automatic run sending, two-way sync and streamer mode.
 - Download coming soon. The full guide is in the site’s Guide tab.
 
 ### 💾 Data and comfort
