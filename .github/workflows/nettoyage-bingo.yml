@@ -1,0 +1,28 @@
+name: Nettoyage Bingo
+
+on:
+  schedule:
+    # Chaque mardi à 00h00 UTC (lundi 00h00 UTC = début du nouveau Bingo)
+    - cron: "0 0 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nettoyage-bingo
+  cancel-in-progress: false
+
+jobs:
+  nettoyage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Nettoyer les entrées Bingo
+        run: node scripts/nettoyage-bingo.mjs
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

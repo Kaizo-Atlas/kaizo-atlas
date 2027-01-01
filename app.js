@@ -5126,23 +5126,35 @@ function reduireCapture(fichier) {
   });
 }
 function saisie(z, envoyees) {
-  const toutes = [];
+  const toutes = [], vues = new Set();
   for (const k of ORDRE) {
     let l = [];
     try { const v = JSON.parse(localStorage.getItem("kaizo-" + k)); if (Array.isArray(v)) l = v; } catch (e) {}
-    for (const r of l)
-      if (r && +r.n > 0 && String(r.date || "").slice(0, 10) >= lundi() &&
-        !envoyees.some((e) => e.game == k && e.pokemon == r.p && e.bosses == +r.n && (e.has_shot || e.verified)))
-        toutes.push({ k, r });
+    for (const r of l) {
+      if (!r || !(+r.n > 0) || String(r.date || "").slice(0, 10) < lundi()) continue;
+      const cle = k + "|" + r.p + "|" + +r.n;
+      if (vues.has(cle) || envoyees.some((e) => e.game == k && e.pokemon == r.p && e.bosses == +r.n)) continue;
+      vues.add(cle);
+      toutes.push({ k, r });
+    }
   }
   z.appendChild(el("h3", dire("Valider une run", "Submit a run")));
   z.appendChild(el("p", dire("Choisis une run notée cette semaine. Pour le badge, joins une capture du jeu avec le tracker.", "Pick a run recorded this week. For the badge, attach a screenshot of game and tracker."), "bg-lead"));
   if (envoyees.length) {
-    const w = el("div", null, "bg-sent");
+    const w = el("div", null, "bg-sent"),
+      deja = new Set();
     w.appendChild(el("b", dire("Mes envois de la semaine", "My submissions this week")));
     [...envoyees]
-      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+      .sort(
+        (a, b) =>
+          Number(b.verified) - Number(a.verified) ||
+          Number(b.has_shot) - Number(a.has_shot) ||
+          String(b.created_at).localeCompare(String(a.created_at)),
+      )
       .forEach((e) => {
+        const cle = e.game + "|" + e.pokemon + "|" + e.bosses;
+        if (deja.has(cle)) return;
+        deja.add(cle);
         const l = el("div", null, "bg-sent-row"),
           st = e.verified
             ? [dire("Validé", "Verified"), "ok"]
@@ -5221,6 +5233,142 @@ function guideBingo() {
   prixWrap.appendChild(prix);
   prixShiny(prixWrap);
 }
+let bingoMsgNettoyage = "", bingoNettoyageOccupe = false;
+const messageNettoyageBingo = (s) =>
+  dire(
+    `Nettoyage terminé : ${s.shots} capture(s), ${s.doublons} doublon(s), ${s.anciennes} vieille(s) entrée(s) supprimée(s).`,
+    `Cleanup done: ${s.shots} screenshot(s), ${s.doublons} duplicate(s), ${s.anciennes} old entry(ies) deleted.`,
+  );
+async function chargerBingoComplet() {
+  const lignes = [];
+  let debut = 0;
+  for (let page = 0; page < 500; page++) {
+    const { data, error } = await sb
+      .from("bingo_entries")
+      .select(COLONNES_BINGO)
+      .order("week", { ascending: true })
+      .order("id", { ascending: true })
+      .range(debut, debut + 999);
+    if (error) throw error;
+    if (!Array.isArray(data) || !data.length) break;
+    lignes.push(...data);
+    debut += data.length;
+  }
+  return lignes;
+}
+async function supprimerBingoIds(ids) {
+  for (let i = 0; i < ids.length; i += 100) {
+    const { error } = await sb.from("bingo_entries").delete().in("id", ids.slice(i, i + 100));
+    if (error) throw error;
+  }
+}
+function gagnantsSemaineBingo(semaine, entrees) {
+  const garder = new Set(), parJoueur = new Map();
+  for (const e of entrees) {
+    if (!parJoueur.has(e.user_id)) parJoueur.set(e.user_id, []);
+    parJoueur.get(e.user_id).push(e);
+  }
+  for (const [uid, le] of parJoueur) {
+    const b = classer(semaine, le);
+    if (b.length && b[0].points >= SEUIL_SHINY) garder.add(uid);
+  }
+  const verifies = entrees.filter((e) => e.verified);
+  const cl = verifies.length ? classer(semaine, verifies) : [];
+  if (cl.length && cl[0].points >= SEUIL) cl.filter((x) => x.points === cl[0].points).forEach((x) => garder.add(x.uid));
+  return garder;
+}
+async function nettoyerBingo() {
+  const toutes = await chargerBingoComplet();
+  const stats = { shots: 0, doublons: 0, anciennes: 0 };
+  stats.shots = toutes.filter((e) => e.verified && e.has_shot).length;
+  const { error: eShot } = await sb
+    .from("bingo_entries")
+    .update({ shot: null })
+    .eq("verified", true)
+    .not("shot", "is", null);
+  if (eShot) throw eShot;
+  const groupes = new Map();
+  for (const e of toutes) {
+    const cle = [e.user_id, e.week, e.game, e.pokemon, e.bosses].join("|");
+    if (!groupes.has(cle)) groupes.set(cle, []);
+    groupes.get(cle).push(e);
+  }
+  const rang = (e) => (e.verified ? 0 : e.has_shot ? 1 : 2);
+  const idsDoublons = new Set();
+  for (const l of groupes.values()) {
+    if (l.length < 2) continue;
+    l.sort((a, b) => rang(a) - rang(b) || String(a.created_at).localeCompare(String(b.created_at)));
+    for (const e of l.slice(1)) idsDoublons.add(e.id);
+  }
+  await supprimerBingoIds([...idsDoublons]);
+  stats.doublons = idsDoublons.size;
+  const restantes = toutes.filter((e) => !idsDoublons.has(e.id));
+  const semaineActuelle = lundi();
+  const parSem = new Map();
+  for (const e of restantes) {
+    if (typeof e.week !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(e.week) || e.week >= semaineActuelle) continue;
+    if (!parSem.has(e.week)) parSem.set(e.week, []);
+    parSem.get(e.week).push(e);
+  }
+  const idsAnciens = new Set();
+  for (const [w, l] of parSem) {
+    const garder = gagnantsSemaineBingo(w, l);
+    for (const e of l) if (!garder.has(e.user_id)) idsAnciens.add(e.id);
+  }
+  await supprimerBingoIds([...idsAnciens]);
+  stats.anciennes = idsAnciens.size;
+  gagnants = null;
+  return stats;
+}
+function panneauNettoyageBingo() {
+  const b = el("div", null, "box amessage");
+  b.appendChild(el("b", dire("Nettoyage Bingo", "Bingo cleanup")));
+  b.appendChild(
+    el(
+      "small",
+      dire(
+        "Lancé automatiquement chaque mardi à 00h00 UTC par le workflow GitHub Actions (ou manuellement ici). Supprime les captures validées et les doublons. Pour toutes les semaines passées, garde seulement les gagnants du badge et du shiny (historique et badges conservés).",
+        "Runs automatically every Tuesday at 00:00 UTC through the GitHub Actions workflow (or manually here). Deletes verified screenshots and duplicates. For all past weeks, keeps only badge and shiny winners (history and badges preserved).",
+      ),
+    ),
+  );
+  b.appendChild(
+    bouton(dire("Nettoyer maintenant", "Clean up now"), async (k) => {
+      if (
+        !confirm(
+          dire(
+            "Nettoyer le Bingo maintenant ? Les entrées des semaines passées seront supprimées, sauf celles des gagnants du badge et du shiny, et les captures validées.",
+            "Clean the Bingo now? Entries from past weeks will be deleted, except those of badge and shiny winners, and verified screenshots.",
+          ),
+        )
+      )
+        return;
+      if (bingoNettoyageOccupe) return;
+      bingoNettoyageOccupe = true;
+      k.disabled = true;
+      const msg = $("#bnettoyage-msg");
+      if (msg) msg.textContent = dire("Nettoyage…", "Cleaning…");
+      try {
+        const s = await nettoyerBingo();
+        bingoMsgNettoyage = messageNettoyageBingo(s);
+        await bingoAdmin();
+      } catch (e) {
+        k.disabled = false;
+        const m = $("#bnettoyage-msg");
+        if (m) m.textContent = dire("Nettoyage impossible.", "Cleanup failed.");
+        refus(e || {});
+      } finally {
+        bingoNettoyageOccupe = false;
+      }
+    }),
+  );
+  const st = el("small", bingoMsgNettoyage);
+  st.id = "bnettoyage-msg";
+  st.setAttribute("role", "status");
+  b.appendChild(st);
+  bingoMsgNettoyage = "";
+  return b;
+}
 async function bingoAdmin() {
   const z = $("#alist");
   z.classList.remove("pgrille");
@@ -5255,6 +5403,7 @@ async function bingoAdmin() {
     }));
     z.appendChild(b);
   }
+  if (estAdmin()) z.appendChild(panneauNettoyageBingo());
 }
 /* récompenses sans vérification : un shiny par semaine réussie, un légendaire bonus toutes les 5 */
 const SEUIL_SHINY = 6;
