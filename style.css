@@ -825,6 +825,231 @@ li {
 #guide h3 {
   margin-top: 0;
 }
+/* Guide : introduction, cartes d’étapes et sommaire à droite */
+#guide .g-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 24px;
+  background:
+    radial-gradient(ellipse 70% 120% at 0% 0%, color-mix(in srgb, var(--v) 16%, transparent), transparent 70%),
+    var(--card-bg);
+}
+#guide .g-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v);
+}
+#guide .g-intro h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+#guide .g-intro p {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--m);
+  line-height: 1.6;
+  font-size: 13.5px;
+}
+#guide .g-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+#guide .g-quick a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid var(--l);
+  border-radius: 11px;
+  background: var(--s);
+  color: var(--t);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+#guide .g-quick a:first-child {
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 6px 16px var(--glow);
+}
+#guide .g-quick a:hover {
+  border-color: color-mix(in srgb, var(--v) 55%, transparent);
+  transform: translateY(-1px);
+}
+#guide .g-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 165px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 14px;
+}
+#guide .g-grid {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+#guide .g-card {
+  margin: 0;
+  padding: 18px 20px;
+  scroll-margin-top: 16px;
+  transition: border-color 0.15s;
+}
+#guide .g-card:hover {
+  border-color: color-mix(in srgb, var(--v) 45%, transparent);
+}
+#guide .g-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+#guide .g-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
+  box-shadow: 0 4px 12px var(--glow);
+}
+#guide .g-head h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+}
+#guide .g-steps {
+  list-style: none;
+  padding: 0;
+  margin: 13px 0 0;
+  display: grid;
+  gap: 8px;
+  counter-reset: g;
+}
+#guide .g-steps li {
+  counter-increment: g;
+  position: relative;
+  margin: 0;
+  padding-left: 27px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--t);
+}
+#guide .g-steps li::before {
+  content: counter(g);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--m);
+  background: var(--s);
+  border: 1px solid var(--l);
+}
+#guide .g-toc {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#guide .g-toc b {
+  padding: 0 8px 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m);
+}
+#guide .g-toc a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--m);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+#guide .g-toc a span {
+  font-size: 10.5px;
+  opacity: 0.65;
+  font-weight: 700;
+}
+#guide .g-toc a:hover {
+  background: color-mix(in srgb, var(--v) 12%, transparent);
+  color: var(--t);
+}
+#guide #credits {
+  margin-top: 14px;
+}
+@media (max-width: 900px) {
+  #guide .g-layout {
+    grid-template-columns: 1fr;
+  }
+  #guide .g-toc,
+  #guide .g-grid {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  #guide .g-toc {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #guide .g-toc b {
+    display: none;
+  }
+  #guide .g-toc a {
+    padding: 6px 10px;
+    border-color: var(--l);
+  }
+}
+@media (max-width: 700px) {
+  #guide .g-intro {
+    grid-template-columns: 1fr;
+  }
+  #guide .g-quick {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  #guide .g-quick a {
+    flex: 1;
+    min-width: 120px;
+  }
+  #guide .g-grid {
+    grid-template-columns: 1fr;
+  }
+}
 #menu nav {
   height: 100vh;
 }

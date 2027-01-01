@@ -5625,33 +5625,104 @@ function vueShiny() {
 {
   const en = document.documentElement.lang == "en", k = en ? 1 : 0;
   const GUIDE = [
-    [["Créer un compte (facultatif)", "Create an account (optional)"], [
-      ["Le carnet marche sans compte. Le compte sert à la Communauté.", "The tracker works without an account. An account is for the Community."],
-      ["Clique sur « Connexion / Inscription » en haut à gauche, choisis un pseudo, puis confirme ton email (regarde aussi les indésirables).", "Click Sign in / Sign up at the top left, pick a nickname, then confirm your email (check spam too)."],
-      ["Mot de passe oublié : le lien est sous le formulaire.", "Forgotten password: the link is under the form."]]],
-    [["Partager ses runs", "Share your runs"], [
-      ["Dans « Mes runs », ouvre une fiche puis clique sur « Publier » (dès le premier boss battu).", "In My runs, open a card and click Publish (from the first boss beaten)."],
-      ["5 runs publiées par jeu au maximum. Tu les retrouves dans l’onglet « Publiées ».", "Up to 5 published runs per game. Find them in the Published tab."],
-      ["« Partager la fiche » crée une image à envoyer à tes amis.", "Share this card creates an image to send to friends."],
-      ["L’onglet Communauté montre le classement, Membres les autres joueurs.", "The Community tab shows the leaderboard, Members the other players."]]],
-    [["Bingo Kaizo", "Kaizo Bingo"], [
-      ["Une nouvelle grille chaque lundi. Note ta run dans « Jouer », puis valide-la sous la grille.", "A new grid every Monday. Record your run in Play, then submit it below the grid."],
-      ["6 points : tu captures le Pokémon shiny de la semaine.", "6 points: you catch the week’s shiny Pokémon."],
-      ["Badge d’arène : meilleur score de la semaine, 10 points au minimum, avec une capture du jeu et du tracker validée.", "Gym badge: best score of the week, at least 10 points, with a verified screenshot of game and tracker."],
-      ["Badges, shiny et carte de dresseur sont dans ton compte.", "Badges, shinies and the trainer card are in your account."]]],
-    [["Aide", "Help"], [
-      ["Une question ou un bug ? Utilise l’onglet Contact. La réponse s’affiche au même endroit.", "A question or a bug? Use the Contact tab. The reply shows up there."],
-      ["Une run te paraît fausse ? Ouvre son récap et signale-la.", "A run looks fake? Open its recap and report it."]]],
+    {
+      id: "g-jouer",
+      titre: ["Démarrer une run", "Start a run"],
+      court: ["Démarrer", "Start"],
+      lignes: [
+        ["Choisis ton jeu en haut de la page.", "Choose your game at the top of the page."],
+        ["Dans « Jouer », entre le nom de ton Pokémon et prends-le dans les suggestions.", "In Play, type your Pokémon and pick it from the suggestions."],
+        ["Clique sur « Boss battu » après chaque victoire. Le chrono suit ta durée.", "Click Boss beaten after each win. The timer tracks your time."],
+      ],
+    },
+    {
+      id: "g-fin",
+      titre: ["Quand la run se termine", "When the run ends"],
+      court: ["Fin de run", "End of run"],
+      lignes: [
+        ["Clique sur « Mon Pokémon est tombé ».", "Click My Pokémon fainted."],
+        ["Complète la fiche (lieu, dresseur, adversaire) puis ajoute-la au classement.", "Fill in the sheet (place, trainer, opponent) and add it to the ranking."],
+        ["Pour noter une ancienne run, utilise « Noter une run à la main ».", "For an old run, use Add a run manually."],
+        ["« Abandonner cette run » l’efface sans créer de fiche.", "Abandon this run clears it without a sheet."],
+      ],
+    },
+    {
+      id: "g-compte",
+      titre: ["Créer un compte (facultatif)", "Create an account (optional)"],
+      court: ["Compte", "Account"],
+      lignes: [
+        ["Le carnet marche sans compte. Le compte sert à la Communauté.", "The tracker works without an account. An account is for the Community."],
+        ["Clique sur « Connexion / Inscription » en haut à gauche, choisis un pseudo, puis confirme ton email (regarde aussi les indésirables).", "Click Sign in / Sign up at the top left, pick a nickname, then confirm your email (check spam too)."],
+        ["Mot de passe oublié : le lien est sous le formulaire.", "Forgotten password: the link is under the form."],
+      ],
+    },
+    {
+      id: "g-partage",
+      titre: ["Partager ses runs", "Share your runs"],
+      court: ["Partager", "Share"],
+      lignes: [
+        ["Dans « Mes runs », ouvre une fiche puis clique sur « Publier » (dès le premier boss battu).", "In My runs, open a card and click Publish (from the first boss beaten)."],
+        ["5 runs publiées par jeu au maximum. Tu les retrouves dans l’onglet « Publiées ».", "Up to 5 published runs per game. Find them in the Published tab."],
+        ["« Partager la fiche » crée une image à envoyer à tes amis.", "Share this card creates an image to send to friends."],
+        ["L’onglet Communauté montre le classement, Membres les autres joueurs.", "The Community tab shows the leaderboard, Members the other players."],
+      ],
+    },
+    {
+      id: "g-bingo",
+      titre: ["Bingo Kaizo", "Kaizo Bingo"],
+      court: ["Bingo", "Bingo"],
+      lignes: [
+        ["Une nouvelle grille chaque lundi. Note ta run dans « Jouer », puis valide-la sous la grille.", "A new grid every Monday. Record your run in Play, then submit it below the grid."],
+        ["6 points : tu captures le Pokémon shiny de la semaine.", "6 points: you catch the week’s shiny Pokémon."],
+        ["Badge d’arène : meilleur score de la semaine, 10 points au minimum, avec une capture du jeu et du tracker validée.", "Gym badge: best score of the week, at least 10 points, with a verified screenshot of game and tracker."],
+        ["Badges, shiny et carte de dresseur sont dans ton compte.", "Badges, shinies and the trainer card are in your account."],
+      ],
+    },
+    {
+      id: "g-sauvegarde",
+      titre: ["Retrouver et protéger ses runs", "Find and protect your runs"],
+      court: ["Sauvegarder", "Backup"],
+      lignes: [
+        ["Mes runs contient tes fiches, à ouvrir d’un clic, et le cimetière.", "My runs holds your sheets, one click to open, and the graveyard."],
+        ["Stats montre ta progression, et Hall of Fame tes victoires.", "Stats shows your progress, and Hall of Fame your wins."],
+        ["Dans Mes runs, « Tout sauvegarder » crée un fichier à conserver.", "In My runs, Back up everything creates a file to keep."],
+        ["Ce même écran permet de le restaurer.", "The same screen restores it."],
+      ],
+    },
+    {
+      id: "g-aide",
+      titre: ["Aide", "Help"],
+      court: ["Aide", "Help"],
+      lignes: [
+        ["Une question ou un bug ? Utilise l’onglet Contact. La réponse s’affiche au même endroit.", "A question or a bug? Use the Contact tab. The reply shows up there."],
+        ["Une run te paraît fausse ? Ouvre son récap et signale-la.", "A run looks fake? Open its recap and report it."],
+      ],
+    },
   ];
-  const credits = $("#credits");
-  for (const [titre, lignes] of GUIDE) {
-    const b = el("div", null, "box");
-    b.appendChild(el("h3", titre[k]));
-    const ol = el("ol");
-    lignes.forEach((l) => ol.appendChild(el("li", l[k])));
-    b.appendChild(ol);
-    $("#guide").insertBefore(b, credits);
-  }
+  const credits = $("#credits"),
+    layout = el("div", null, "g-layout"),
+    grid = el("div", null, "g-grid"),
+    toc = el("nav", null, "box g-toc");
+  toc.setAttribute("aria-label", en ? "Guide contents" : "Sommaire du guide");
+  toc.appendChild(el("b", en ? "Contents" : "Sommaire"));
+  GUIDE.forEach((sec, i) => {
+    const num = String(i + 1).padStart(2, "0");
+    const a = el("a");
+    a.href = "#" + sec.id;
+    a.append(el("span", num), document.createTextNode(sec.court[k]));
+    toc.appendChild(a);
+    const card = el("article", null, "box g-card");
+    card.id = sec.id;
+    const head = el("div", null, "g-head");
+    head.append(el("span", num, "g-num"), el("h3", sec.titre[k]));
+    card.appendChild(head);
+    const ol = el("ol", null, "g-steps");
+    sec.lignes.forEach((l) => ol.appendChild(el("li", l[k])));
+    card.appendChild(ol);
+    grid.appendChild(card);
+  });
+  layout.append(toc, grid);
+  $("#guide").insertBefore(layout, credits);
   /* historique : versions en cartes, la dernière ouverte, avec sommaire */
   {
     const sec = $("#versions"),
