@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-2.3.1-A970E8?style=for-the-badge" alt="Version 2.3">
+  <img src="https://img.shields.io/badge/Version-2.3.3-A970E8?style=for-the-badge" alt="Version 2.3">
   <img src="https://img.shields.io/badge/Languages-FR%20%2F%20EN-D9D9E2?style=for-the-badge" alt="Languages FR / EN">
   <img src="https://img.shields.io/badge/Project-Open%20Source-0B0B11?style=for-the-badge" alt="Open Source project">
 </p>
@@ -56,10 +56,10 @@ It works as a run log: record your runs, beaten bosses, statistics and run memor
 - Run publishing in the leaderboard, up to 5 runs per game.
 - Automatic logbook sync across devices and with the PC app.
 
-### 🖥️ PC app (soon)
+### 🖥️ PC app
 
 - Kaizo Atlas Companion: live tracking with BizHawk, automatic run sending, two-way sync and streamer mode.
-- Download coming soon. The full guide is in the site’s Guide tab.
+- [Download Kaizo Atlas Companion 0.2.4 for Windows 10/11 (64-bit)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.2.4/Kaizo-Atlas-Compagnon-Setup-0.2.4.exe). The full guide is in the site’s Guide tab.
 
 ### 💾 Data and comfort
 

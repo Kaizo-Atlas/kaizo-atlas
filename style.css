@@ -1,4 +1,4 @@
-/* Kaizo Atlas — Version 2.3.1 */
+/* Kaizo Atlas — Version 2.3.3 */
 :root {
   --bg: #f4f6f9;
   --c: #fff;
@@ -3742,7 +3742,7 @@ summary em {
   padding-top: 16px;
   border-top: 1px solid var(--l);
 }
-#application .app-dl button {
+#application .app-dl a.btn-dl {
   width: auto;
   border: 0;
   border-radius: 12px;
@@ -3750,8 +3750,12 @@ summary em {
   background: linear-gradient(180deg, var(--btn-1), var(--btn-2));
   color: #fff;
   font-weight: 700;
-  opacity: 0.6;
-  cursor: not-allowed;
+  text-decoration: none;
+  box-shadow: 0 4px 12px var(--glow);
+}
+#application .app-dl a.btn-dl:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
 }
 #application .app-dl small {
   color: var(--m);
