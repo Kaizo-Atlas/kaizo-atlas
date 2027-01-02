@@ -3977,6 +3977,48 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, tex
 .v-arch summary::after { content: "▾"; margin-left: 4px; color: var(--m); font-size: 12px; transition: transform 0.15s; }
 .v-arch[open] summary::after { transform: rotate(180deg); }
 .v-arch[open] { border-color: rgba(139, 92, 246, 0.35); }
+.v-group {
+  border-radius: 17px;
+  border: 1px solid var(--l);
+  background: var(--card-bg);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.v-group[open] { border-color: rgba(139, 92, 246, 0.35); }
+.v-group > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.v-group > summary::-webkit-details-marker { display: none; }
+.v-group > summary:hover { background: rgba(139, 92, 246, 0.08); }
+.v-group > summary h4 {
+  margin: 0;
+  font-family: Cinzel, Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--title);
+}
+.v-group-count {
+  margin-left: auto;
+  color: var(--m);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.v-group > summary::after {
+  content: "▾";
+  color: var(--m);
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.v-group[open] > summary::after { transform: rotate(180deg); }
+.v-group-list { display: grid; gap: 9px; padding: 0 12px 12px; }
+.v-group-list .v-item { background: var(--field); box-shadow: none; }
 .v-dl { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; background: linear-gradient(110deg, rgba(139, 92, 246, 0.16), rgba(255, 96, 104, 0.07)); }
 .v-dl h4 { margin: 3px 0 4px; font-family: Cinzel, Georgia, serif; font-size: 18px; color: var(--title); }
 .v-dl p { margin: 0; color: var(--m); font-size: 13px; max-width: 52ch; }
@@ -4139,6 +4181,10 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, tex
   .moves.col .move::before { width: 50px; font-size: 8px; }
   .v-tabs { width: 100%; }
   .v-tabs button { flex: 1; padding: 8px 10px; font-size: 12px; }
+  .v-group > summary { padding: 13px 14px; gap: 8px; }
+  .v-group > summary h4 { font-size: 14px; }
+  .v-group-count { margin-left: 0; }
+  .v-group-list { padding: 0 8px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ab-pulse { animation: none; }

@@ -6072,7 +6072,7 @@ function vueShiny() {
     const sec = $("#application");
     if (sec) {
     const APP_DL_URL =
-      "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe";
+      "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.4/Kaizo-Atlas-Compagnon-Setup-0.3.4.exe";
     const hero = el("div", null, "box app-hero"),
       top = el("div", null, "app-top"),
       logo = el("img", null, "app-logo"),
@@ -6105,8 +6105,8 @@ function vueShiny() {
       el(
         "small",
         en
-          ? "Version 0.3.3 · Windows 10/11 64-bit"
-          : "Version 0.3.3 · Windows 10/11 64 bits",
+          ? "Version 0.3.4 · Windows 10/11 64-bit"
+          : "Version 0.3.4 · Windows 10/11 64 bits",
       ),
     );
     const lienGuide = el("a", en ? "Read the app guide" : "Voir le guide de l’application");
@@ -6409,15 +6409,29 @@ const V_SITE = [
     date: "02/01/2027",
     actuel: true,
     items: [
-      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.3.", "Windows app update: Kaizo Atlas Companion 0.3.3."],
-      ["Correction des IV manquants sur les fiches de run : les stats de base du randomizer sont actualisées à chaque nouvelle run, et les stats et IV sont lus dans le fichier .pastlog quand le direct n’a rien vu.", "Fixed missing IVs on run cards: randomizer base stats now refresh for each new run, and stats and IVs are read from the .pastlog file when live view saw nothing."],
-      ["Nouveau design du site, toujours calé sur le logo : violet cosmique, argent et rouge.", "New site design, still based on the logo: cosmic purple, silver and red."],
-      ["Bannière de sortie de l’application dans l’en-tête, avec les versions du site et de l’application.", "App release banner in the header, with the site and app versions."],
-      ["Page Mises à jour séparée en deux journaux : le site et l’application Windows.", "Updates page split into two logs: the site and the Windows app."],
-      ["Bingo connecté à l’application : les runs envoyées remplissent la grille et comptent pour le badge, sans capture ni validation manuelle.", "Bingo connected to the app: submitted runs fill the grid and count for the badge, with no screenshot or manual review."],
-      ["Fiche de run plus compacte : les capacités passent à gauche, sous le profil, et les stats remontent.", "More compact run card: moves move to the left, under the profile, and stats move up."],
-      ["Vraie page de profil quand on clique sur son pseudo, avec progression, badges, shiny et runs publiées.", "Real profile page when clicking your nickname, with progress, badges, shinies and published runs."],
-      ["Navigation par groupes, panneau Admin, guides et règles Kaizo nettoyés.", "Grouped navigation, Admin panel, guides and Kaizo rules cleaned up."],
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.4, avec son installeur et la mise à jour automatique.", "Windows app update: Kaizo Atlas Companion 0.3.4, with its installer and automatic updates."],
+      ["Correction des IV sur les fiches de run : les stats de base du randomizer sont actualisées à chaque nouvelle run ou changement de jeu, au lieu de rester en cache.", "Fixed IVs on run cards: randomizer base stats now refresh for each new run or game change, instead of staying in cache."],
+      ["Le fichier .nds.log le plus récent est choisi et les logs du randomizer sont lus plus souplement.", "The most recent .nds.log file is picked and randomizer logs are parsed more flexibly."],
+      ["Les stats et les IV d’une run terminée sont lus dans le fichier .pastlog quand le direct BizHawk n’a rien vu.", "Stats and IVs of a finished run are read from the .pastlog file when BizHawk live view saw nothing."],
+      ["Les stats vues en direct sont oubliées au changement de jeu, et les runs envoyées contiennent leurs stats et leurs IV même sans direct.", "Live stats are cleared when changing game, and submitted runs include their stats and IVs even without live view."],
+      ["Nouveau design du site calé sur le logo : violet cosmique, argent et rouge, titres gravés, cartes retravaillées et fond étoilé.", "New site design based on the logo: cosmic purple, silver and red, engraved headings, reworked cards and a starry background."],
+      ["Thèmes sombre et clair retravaillés : boutons, champs et fenêtres plus lisibles, avec une mise en page adaptée aux petits écrans.", "Dark and light themes reworked: clearer buttons, fields and windows, with a layout suited to small screens."],
+      ["Nouvel en-tête avec une bannière de sortie de l’application : versions du site et de l’application, badge BÊTA et bouton de téléchargement.", "New header with an app release banner: site and app versions, BETA tag and download button."],
+      ["Navigation réorganisée en groupes : Carnet, Communauté, Découvrir et Infos, avec le panneau Admin rangé en bas.", "Navigation reorganised into groups: Logbook, Community, Discover and Info, with the Admin panel at the bottom."],
+      ["Page Mises à jour séparée en trois journaux : Site, Application Windows et Archives, avec une carte pour la version en cours et un journal détaillé.", "Updates page split into three logs: Site, Windows App and Archives, with a card for the current version and a detailed changelog."],
+      ["Page Application mise à jour : version 0.3.4, installeur Windows et guide du compagnon.", "App page updated: version 0.3.4, Windows installer and companion guide."],
+      ["Archives du site réunies en deux séries : versions 2.0 à 2.9 et versions 1.0 à 1.9, chaque version restant dépliable.", "Site archives grouped into two series: versions 2.0 to 2.9 and versions 1.0 to 1.9, with each version still expandable."],
+      ["Journal de l’application complété pour les versions 0.3.4 à 0.2.4, et journal 3.0 détaillé.", "App changelog completed for versions 0.3.4 to 0.2.4, and detailed 3.0 changelog."],
+      ["Bingo connecté à l’application : les runs terminées cette semaine avec le compagnon remplissent la grille automatiquement, sans capture ni validation manuelle.", "Bingo connected to the app: runs finished this week with the companion fill the grid automatically, with no screenshot or manual review."],
+      ["Les points de l’application comptent pour le badge hebdomadaire, avec le classement de la semaine et l’historique des semaines passées.", "App points count for the weekly badge, with the weekly ranking and past weeks history."],
+      ["Nouvelle page Mon profil accessible depuis le pseudo : identité de dresseur, date d’inscription, pays, âge, progression, carte de dresseur et runs publiées.", "New My profile page accessible from your nickname: trainer identity, join date, country, age, progress, trainer card and published runs."],
+      ["Le profil réunit aussi les badges Bingo, la collection de shiny, le nombre de runs notées, les victoires Kaizo et le meilleur run.", "The profile also gathers Bingo badges, the shiny collection, recorded runs, Kaizo wins and the best run."],
+      ["Fiche de run plus compacte : les capacités passent à gauche sous le profil du Pokémon et les statistiques remontent au-dessus.", "More compact run card: moves move to the left under the Pokémon profile and stats move up."],
+      ["Nouvelle section IV sur les fiches : IV minimum, moyen et maximum, total, qualité globale et verdict.", "New IV section on run cards: minimum, average and maximum IVs, total, overall quality and verdict."],
+      ["Titre de la carte adapté aux données : Stats, Stats & IV ou IV selon les informations disponibles.", "Card title adapts to the data: Stats, Stats & IV or IV depending on available information."],
+      ["Parcours des boss sur Or HeartGold / Argent SoulSilver : les 26 boss tiennent dans la bande, même avec une fenêtre étroite.", "HeartGold / SoulSilver boss path: all 26 bosses fit in the strip, even in a narrow window."],
+      ["Panneau Admin, guides et règles Kaizo nettoyés et réorganisés.", "Admin panel, guides and Kaizo rules cleaned up and reorganised."],
+      ["Textes français et anglais mis à jour pour les nouvelles sections, le journal et le profil.", "French and English texts updated for the new sections, changelog and profile."],
     ],
   },
   {
@@ -6847,67 +6861,103 @@ const V_SITE = [
 ];
 const V_APP = [
   {
-    v: "0.3.3",
+    v: "0.3.4",
     date: "02/01/2027",
     actuel: true,
     items: [
-      ["Correction des IV sur les runs : l’application garde les bonnes stats de base du randomizer après une nouvelle run ou un changement de jeu.", "Fixed IVs on runs: the app now keeps the correct randomizer base stats after a new run or a game change."],
-      ["Les stats et les IV d’une run terminée sont aussi récupérés dans le fichier .pastlog quand le direct BizHawk n’a rien vu.", "Stats and IVs of a finished run are also read from the .pastlog file when BizHawk live view saw nothing."],
+      ["Nouvel emblème Kaizo Atlas à côté du sélecteur de jeu : plus net, plus lisible et non coupé.", "New Kaizo Atlas emblem next to the game selector: sharper, clearer and not cut off."],
+      ["Sélecteur de jeu plus compact : police Outfit plus petite et largeur réduite pour laisser plus de place à l’en-tête.", "More compact game selector: smaller Outfit font and reduced width to give the header more room."],
+      ["La date et le numéro d’essai passent sous le sélecteur de jeu : les drapeaux FR / EN ne chevauchent plus la date pendant une run.", "Date and attempt number now sit under the game selector: FR / EN flags no longer overlap the date during a run."],
+      ["Le reste de la 0.3.3 est conservé : correction des IV, lecture du fichier .pastlog, changement de jeu et envoi des stats et des IV.", "The rest of 0.3.3 is kept: IV fix, .pastlog file reading, game change and sending stats and IVs."],
+    ],
+  },
+  {
+    v: "0.3.3",
+    date: "02/01/2027",
+    items: [
+      ["Correction des IV sur les runs : l’application actualise les stats de base du randomizer à chaque nouvelle run ou changement de jeu, au lieu de garder les anciennes en cache.", "Fixed IVs on runs: the app now refreshes randomizer base stats for each new run or game change, instead of keeping old stats in cache."],
+      ["Choix du fichier .nds.log le plus récent et lecture plus souple des logs du randomizer.", "The most recent .nds.log file is picked and randomizer logs are parsed more flexibly."],
+      ["Les stats et les IV d’une run terminée sont lus dans le fichier .pastlog quand le direct BizHawk n’a rien vu.", "Stats and IVs of a finished run are read from the .pastlog file when BizHawk live view saw nothing."],
+      ["Les stats vues en direct sont oubliées au changement de jeu pour éviter de mélanger deux runs.", "Live stats are cleared when changing game to avoid mixing two runs."],
+      ["Les runs envoyées au site contiennent leurs stats et leurs IV, même sans direct actif.", "Runs sent to the site include their stats and IVs, even without live view."],
+      ["Le parcours Or HeartGold / Argent SoulSilver, les IV en direct, le bon dossier de tracker, le bouton « Activer le direct » et la mise à jour automatique sont conservés.", "HeartGold / SoulSilver path, live IVs, correct tracker folder, Enable live button and automatic updates are kept."],
     ],
   },
   {
     v: "0.3.2",
     date: "02/01/2027",
     items: [
-      ["Parcours Or HeartGold / Argent SoulSilver : les 26 boss tiennent maintenant dans la bande, même avec une fenêtre étroite. Auguste, Blue et Red ne sont plus coupés.", "HeartGold / SoulSilver path: all 26 bosses now fit in the strip, even in a narrow window. Blaine, Blue and Red are no longer cut off."],
+      ["Parcours Or HeartGold / Argent SoulSilver : les 26 boss tiennent dans la bande, même avec une fenêtre étroite.", "HeartGold / SoulSilver path: all 26 bosses now fit in the strip, even in a narrow window."],
+      ["Les derniers boss de la bande (Auguste, Blue et Red) ne sont plus coupés.", "The last bosses in the strip (Blaine, Blue and Red) are no longer cut off."],
+      ["Le reste de la 0.3.1 est conservé : correction des IV HeartGold / SoulSilver et bon dossier de tracker au changement de jeu et au démarrage.", "The rest of 0.3.1 is kept: HeartGold / SoulSilver IV fix and correct tracker folder on game change and at startup."],
     ],
   },
   {
     v: "0.3.1",
     date: "02/01/2027",
     items: [
-      ["IV en direct sur Or HeartGold / Argent SoulSilver : l’application utilise le bon dossier du tracker.", "Live IVs on HeartGold / SoulSilver: the app uses the correct tracker folder."],
-      ["Au démarrage, un dossier resté sur l’autre jeu est corrigé automatiquement.", "At startup, a folder still on the other game is fixed automatically."],
+      ["Correction des IV en direct sur Or HeartGold / Argent SoulSilver : au changement de jeu, l’application utilise le bon dossier de tracker et lit les stats de base au bon endroit.", "Fixed live IVs on HeartGold / SoulSilver: when changing game, the app now uses the correct tracker folder and reads base stats in the right place."],
+      ["Les IV s’affichent à nouveau correctement sur HeartGold / SoulSilver.", "IVs now show correctly again on HeartGold / SoulSilver."],
+      ["Au démarrage, l’application corrige aussi un dossier de tracker resté sur l’autre jeu.", "At startup, the app also fixes a tracker folder left on the other game."],
+      ["Le reste de la 0.3.0 est conservé : bouton « Activer le direct », direct BizHawk Platine et HeartGold / SoulSilver, boss, dossier universel et mise à jour automatique.", "The rest of 0.3.0 is kept: Enable live button, BizHawk live view for Platinum and HeartGold / SoulSilver, bosses, universal folder and automatic updates."],
     ],
   },
   {
     v: "0.3.0",
     date: "01/01/2027",
     items: [
-      ["Bouton « Activer le direct » : le script Lua se charge tout seul dans BizHawk.", "“Enable live” button: the Lua script loads by itself in BizHawk."],
-      ["Affichage en direct étendu à Or HeartGold / Argent SoulSilver.", "Live display extended to HeartGold / SoulSilver."],
-      ["Fenêtre « Version » allégée : version installée et version précédente.", "Lighter Version window: installed version and previous version."],
+      ["Bouton « Activer le direct » : le script Lua se charge tout seul dans BizHawk, sans manipulation dans le menu Lua.", "“Enable live” button: the Lua script loads by itself in BizHawk, with no action in the Lua menu."],
+      ["Un clic active le direct, un autre clic le désactive, sans relancer BizHawk ni le tracker.", "One click turns live on, another click turns it off, without restarting BizHawk or the tracker."],
+      ["Si BizHawk n’est pas lancé, l’application demande de lancer BizHawk avec ton tracker, puis active le direct dès son démarrage.", "If BizHawk is not running, the app asks you to start BizHawk with your tracker, then turns live on as soon as it starts."],
+      ["Affichage en direct BizHawk étendu à Or HeartGold / Argent SoulSilver : niveau, PV, stats, IV, attaques, talent, nature et badges en direct, comme sur Pokémon Platine.", "BizHawk live display extended to HeartGold / SoulSilver: level, HP, stats, IVs, moves, ability, nature and badges live, as on Pokémon Platinum."],
+      ["Boss en direct sur HeartGold / SoulSilver : Proton, Lambda, Ariane, Amos, le Conseil 4, Peter, Blue et Red sont lus dans les flags de la sauvegarde.", "Live bosses on HeartGold / SoulSilver: Proton, Petrel, Ariana, Archer, the Elite Four, Lance, Blue and Red are read from the save flags."],
+      ["La fenêtre « Version » affiche seulement la version installée et la version précédente.", "The Version window now shows only the installed version and the previous version."],
+      ["Le dossier du tracker universel, le menu du jeu, la mise à jour automatique et l’envoi automatique sont conservés de la 0.2.7.", "The universal tracker folder, game menu, automatic updates and automatic sending are kept from 0.2.7."],
     ],
   },
   {
     v: "0.2.7",
     date: "01/01/2027",
     items: [
-      ["Fenêtre de mise à jour au style de l’application, avec barre de chargement et bouton « Installer et redémarrer ».", "Update window in the app style, with a loading bar and Install and restart button."],
-      ["Fenêtre « Mise à jour installée » au redémarrage.", "Update installed window at restart."],
+      ["Fenêtre de mise à jour au style de l’application : barre de chargement pendant le téléchargement de la nouvelle version.", "Update window in the app's style: loading bar while downloading the new version."],
+      ["À la fin du téléchargement, la fenêtre montre les nouveautés et un bouton « Installer et redémarrer ».", "When download ends, the window shows what's new and an Install and restart button."],
+      ["Au redémarrage, une fenêtre « Mise à jour installée » montre les nouveautés avec un bouton OK.", "At restart, an Update installed window shows what's new with an OK button."],
+      ["Le bouton « Vérifier les mises à jour », le dossier du tracker universel, le menu du jeu et l’envoi automatique sont conservés de la 0.2.6.", "The Check for updates button, universal tracker folder, game menu and automatic sending are kept from 0.2.6."],
     ],
   },
   {
     v: "0.2.6",
     date: "01/01/2027",
     items: [
-      ["Bouton « Vérifier les mises à jour » et états de recherche affichés.", "Check for updates button with search status."],
+      ["Nouveau bouton « Vérifier les mises à jour » en bas de l’application : il lance la recherche tout de suite, sans redémarrer ni attendre les 4 heures.", "New Check for updates button at the bottom of the app: it starts the check right away, without restarting or waiting 4 hours."],
+      ["Le bouton affiche l’état de la recherche : « Recherche… », « À jour ✓ », « Téléchargement… » ou « Mise à jour prête ».", "The button shows the check status: Checking…, Up to date ✓, Downloading… or Update ready."],
+      ["Le dossier du tracker universel, le menu du jeu, le suivi HeartGold / SoulSilver et l’envoi automatique sont conservés de la 0.2.5.", "The universal tracker folder, game menu, HeartGold / SoulSilver tracking and automatic sending are kept from 0.2.5."],
     ],
   },
   {
     v: "0.2.5",
     date: "01/01/2027",
     items: [
-      ["Dossier du tracker universel et choix du jeu suivi.", "Universal tracker folder and game selection."],
-      ["Guide de l’application mis à jour.", "App guide updated."],
+      ["Dossier du tracker universel : choisis n’importe quel dossier de tracker avec « Dossier… », où qu’il soit.", "Universal tracker folder: choose any tracker folder with Folder…, wherever it is."],
+      ["Au choix du dossier, l’application reconnaît le jeu d’après les fichiers du tracker.", "When choosing the folder, the app recognises the game from the tracker files."],
+      ["Menu déroulant pour choisir le jeu suivi : Pokémon Platine ou Or HeartGold / Argent SoulSilver. Le choix est gardé.", "Drop-down menu to choose the tracked game: Pokémon Platinum or HeartGold / SoulSilver. Your choice is kept."],
+      ["HeartGold / SoulSilver : lecture des runs terminées et du Pokémon de départ, comptage sur 26 boss et envoi automatique vers le jeu choisi sur le site.", "HeartGold / SoulSilver: finished runs and starter Pokémon are read, bosses are counted out of 26 and runs are sent to the game chosen on the site."],
+      ["Affichage en direct BizHawk : disponible pour Pokémon Platine pour le moment. Pour HeartGold / SoulSilver, l’application lit les valeurs enregistrées par le tracker.", "BizHawk live display: available for Pokémon Platinum for now. For HeartGold / SoulSilver, the app reads values saved by the tracker."],
+      ["Mise à jour automatique, synchronisation avec le site, compte obligatoire et mode streamer conservés de la 0.2.4.", "Automatic updates, site sync, required account and streamer mode are kept from 0.2.4."],
     ],
   },
   {
     v: "0.2.4",
     date: "01/01/2027",
     items: [
-      ["Nouvelle icône Kaizo Atlas et nouveau logo dans l’application.", "New Kaizo Atlas icon and logo in the app."],
-      ["Alerte de mise à jour cliquable en bas de l’application.", "Clickable update notice at the bottom of the app."],
+      ["Nouvelle icône Kaizo Atlas pour l’application, les raccourcis Bureau et menu Démarrer, et l’entrée de désinstallation.", "New Kaizo Atlas icon for the app, Desktop and Start menu shortcuts, and the uninstall entry."],
+      ["Nouveau petit logo à gauche du nom du jeu, PLATINE.", "New small logo to the left of the PLATINUM game name."],
+      ["Mise à jour automatique : une alerte s’affiche en bas à côté de la version ; un clic sur « Mise à jour prête · Installer » synchronise les runs puis lance l’installation.", "Automatic update: a notice appears at the bottom next to the version; clicking Update ready · Install syncs runs and then starts installation."],
+      ["Boutons de mise à jour retirés de la fenêtre Compte.", "Update buttons removed from the Account window."],
+      ["Bouton « Version » avec l’historique des nouveautés publiques.", "Version button with the public changelog."],
+      ["Synchronisation automatique des runs avec le site dans les deux sens.", "Automatic two-way run sync with the site."],
+      ["Affichage en direct depuis BizHawk : niveau, PV, stats, IV, attaques, talent, nature et boss.", "BizHawk live display: level, HP, stats, IVs, moves, ability, nature and bosses."],
+      ["Mode streamer : pseudo à la place de l’email, chemins Windows masqués et journal local séparé.", "Streamer mode: nickname instead of email, hidden Windows paths and a separate local log."],
     ],
   },
 ];
@@ -6933,10 +6983,10 @@ function dessinerVersions() {
   const dl = el("div", null, "v-dl box");
   const dt = el("div");
   dt.appendChild(el("span", dire("APPLICATION WINDOWS · 10/11 64 BITS", "WINDOWS APP · 10/11 64-BIT"), "v-kicker"));
-  dt.appendChild(el("h4", "Kaizo Atlas Compagnon 0.3.3"));
+  dt.appendChild(el("h4", "Kaizo Atlas Compagnon 0.3.4"));
   dt.appendChild(el("p", dire("Le compagnon PC pour suivre tes runs en direct et les envoyer au site automatiquement.", "The PC companion to track your runs live and send them to the site automatically.")));
   const a = el("a", dire("Télécharger l’installeur", "Download the installer"), "btn-dl");
-  a.href = "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe";
+  a.href = "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.4/Kaizo-Atlas-Compagnon-Setup-0.3.4.exe";
   dl.append(dt, a);
   za.appendChild(dl);
   V_APP.forEach((e) => za.appendChild(carte(e)));
@@ -6945,9 +6995,31 @@ function dessinerVersions() {
     const archives = V_SITE.filter((e) => parseFloat(e.v) < 3);
     const note = el("div", null, "box v-archive-note");
     note.appendChild(el("b", dire(`Archives du site · ${archives.length} versions`, `Site archive · ${archives.length} versions`)));
-    note.appendChild(el("p", dire("Toutes les versions du site avant la 3.0. Les versions de l’application restent dans l’onglet Application jusqu’à la 1.0.", "All site versions before 3.0. App versions stay in the App tab until 1.0.")));
+    note.appendChild(el("p", dire("Toutes les versions du site avant la 3.0, réunies par série : 2.x et 1.x. Ouvre une série, puis une version pour voir le détail.", "All site versions before 3.0, grouped by series: 2.x and 1.x. Open a series, then a version to see the details.")));
     zi.appendChild(note);
-    archives.forEach((e) => zi.appendChild(carte(e, true)));
+    const nombre = (v) => String(v).split(".").map((n) => parseInt(n, 10) || 0);
+    const comparer = (a, b) => {
+      const x = nombre(a.v), y = nombre(b.v);
+      for (let i = 0; i < Math.max(x.length, y.length); i++) {
+        const d = (y[i] || 0) - (x[i] || 0);
+        if (d) return d;
+      }
+      return 0;
+    };
+    [2, 1].forEach((serie) => {
+      const versions = archives.filter((e) => Math.floor(parseFloat(e.v)) === serie).sort(comparer);
+      if (!versions.length) return;
+      const groupe = el("details", null, "v-group");
+      const tete = el("summary", null, "v-group-head");
+      tete.appendChild(el("span", null, "v-dot"));
+      tete.appendChild(el("h4", dire(`Versions ${serie}.0 à ${serie}.9`, `Versions ${serie}.0 to ${serie}.9`)));
+      tete.appendChild(el("span", dire(`${versions.length} versions`, `${versions.length} versions`), "v-group-count"));
+      groupe.appendChild(tete);
+      const liste = el("div", null, "v-group-list");
+      versions.forEach((e) => liste.appendChild(carte(e, true)));
+      groupe.appendChild(liste);
+      zi.appendChild(groupe);
+    });
   }
 }
 function montrerVersion(v) {
@@ -7203,7 +7275,7 @@ render();
     "Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.2.=Windows app update: Kaizo Atlas Companion 0.3.2.|Correction du parcours Or HeartGold / Argent SoulSilver : les 26 boss tiennent maintenant dans la bande, même avec une fenêtre étroite. Auguste, Blue et Red ne sont plus coupés.=Fixed the HeartGold / SoulSilver path: all 26 bosses now fit in the strip, even in a narrow window. Blaine, Blue and Red are no longer cut off.",
   );
   add(
-    "Mon profil=My profile|Ton identité de dresseur, ta progression et ta collection.=Your trainer identity, progress and collection.|NOUVEAU · APPLICATION WINDOWS=NEW · WINDOWS APP|Télécharger=Download|Découvrir Kaizo Atlas Compagnon 0.3.3=Discover Kaizo Atlas Companion 0.3.3|Carnet=Logbook|Découvrir=Discover|Statistiques=Stats|Le journal du site et de l’application Windows.=The site and Windows app changelog.|Journal de bord=Changelog|Une grande mise à jour du site : nouveau design, Bingo connecté à l’application, vraie page de profil et fiches de run plus compactes.=A major site update: new design, Bingo connected to the app, a real profile page and more compact run cards.|Design, Bingo, profil, fiches=Design, Bingo, profile, cards|Télécharger l’installeur=Download the installer|Choisir le journal=Choose the changelog|Mises à jour du site=Site updates|Mises à jour de l’application=App updates|Les runs envoyées par l’application remplissent la grille automatiquement.=Runs sent by the app fill the grid automatically.|Seules les runs terminées cette semaine avec l’application comptent. Aucune validation manuelle.=Only runs finished this week with the app count. No manual review.|Tous les points de l’application comptent pour le badge.=All app points count for the badge.|Infos=Info|BÊTA=BETA|Avant la 3.0=Before 3.0|Toutes les versions du site=All site versions",
+    "Mon profil=My profile|Ton identité de dresseur, ta progression et ta collection.=Your trainer identity, progress and collection.|NOUVEAU · APPLICATION WINDOWS=NEW · WINDOWS APP|Télécharger=Download|Découvrir Kaizo Atlas Compagnon 0.3.4=Discover Kaizo Atlas Companion 0.3.4|Carnet=Logbook|Découvrir=Discover|Statistiques=Stats|Le journal du site et de l’application Windows.=The site and Windows app changelog.|Journal de bord=Changelog|Une grande mise à jour du site : nouveau design, Bingo connecté à l’application, vraie page de profil et fiches de run plus compactes.=A major site update: new design, Bingo connected to the app, a real profile page and more compact run cards.|Design, Bingo, profil, fiches=Design, Bingo, profile, cards|Télécharger l’installeur=Download the installer|Choisir le journal=Choose the changelog|Mises à jour du site=Site updates|Mises à jour de l’application=App updates|Les runs envoyées par l’application remplissent la grille automatiquement.=Runs sent by the app fill the grid automatically.|Seules les runs terminées cette semaine avec l’application comptent. Aucune validation manuelle.=Only runs finished this week with the app count. No manual review.|Tous les points de l’application comptent pour le badge.=All app points count for the badge.|Infos=Info|BÊTA=BETA|Avant la 3.0=Before 3.0|Toutes les versions du site=All site versions",
   );
   node(document.body);
   new window.MutationObserver((l) =>

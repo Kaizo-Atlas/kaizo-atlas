@@ -60,7 +60,7 @@ Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes 
 ### 🖥️ Application PC
 
 - Kaizo Atlas Compagnon : suivi en direct avec BizHawk, envoi automatique des runs, synchronisation dans les deux sens et mode streamer.
-- [Télécharger Kaizo Atlas Compagnon 0.3.3 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe). Le guide complet est dans l’onglet Guide du site.
+- [Télécharger Kaizo Atlas Compagnon 0.3.4 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.4/Kaizo-Atlas-Compagnon-Setup-0.3.4.exe). Le guide complet est dans l’onglet Guide du site.
 
 ### 💾 Données et confort
 

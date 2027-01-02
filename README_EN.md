@@ -60,7 +60,7 @@ It works as a run log: record your runs, beaten bosses, statistics and run memor
 ### 🖥️ PC app
 
 - Kaizo Atlas Companion: live tracking with BizHawk, automatic run sending, two-way sync and streamer mode.
-- [Download Kaizo Atlas Companion 0.3.3 for Windows 10/11 (64-bit)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe). The full guide is in the site’s Guide tab.
+- [Download Kaizo Atlas Companion 0.3.4 for Windows 10/11 (64-bit)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.4/Kaizo-Atlas-Compagnon-Setup-0.3.4.exe). The full guide is in the site’s Guide tab.
 
 ### 💾 Data and comfort
 
