@@ -342,6 +342,7 @@ $("#dex").innerHTML = dexOptions();
 f.n.innerHTML =
   '<option value="0">Aucun</option>' + B.map((b, i) => `<option value="${i + 1}">${b[0]}</option>`).join("");
 /* synchronisation automatique avec le compte */
+let utilisateurCourant = null;
 let syncActif = false,
   syncUser = null,
   syncOccupe = false,
@@ -396,7 +397,8 @@ function ficheStats(r) {
 function fiche(r, rang, sans, cl = "") {
   
   const bloc = (t, c) => `<div class="info"><small>${t}</small><div>${c}</div></div>`,
-    win = r.n == B.length;
+    win = r.n == B.length,
+    titreStats = r.stats && r.iv ? dire("Stats & IV", "Stats & IV") : r.stats ? dire("Stats", "Stats") : "IV";
   return `<div class="box fiche ${cl}" data-t="${esc([r.t1, r.t2].join())}"><div class="ftop">${img(r.p)}<div><div class="name">${esc(r.p)}</div><div class="types">${type(r.t1)}${type(r.t2)}</div><small>${r.num ? "Essai n° " + r.num : "Exemple"}${r.date ? " · " + new Date(r.date).toLocaleDateString(document.documentElement.lang == "en" ? "en-US" : "fr-FR") : ""}</small></div><div class="score"><strong>${r.n} / ${B.length}</strong><small>boss</small></div></div>
 <div class="bar"><span style="width:${(r.n / B.length) * 100}%"></span></div>
 <div class="fgrid"><div class="side">${bloc(
@@ -410,8 +412,8 @@ function fiche(r, rang, sans, cl = "") {
     ]
       .map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(v) : "–"}</dd>`)
       .join("")}</dl>`,
-  )}</div>
-<div><div class="infos">${win ? bloc("Résultat", "<b>Victoire !</b>") : bloc("Lieu de la défaite", esc(r.lieu)) + bloc("Dresseur", esc(r.dres)) + bloc("Battu par", `${img(r.adv, "mini")} ${esc(r.adv)}`)}</div>${bloc("Capacités", attaques(r))}${r.stats || r.iv ? bloc(dire("Stats & IV", "Stats & IV"), ficheStats(r)) : ""}</div></div>
+  )}${bloc(dire("Capacités", "Moves"), attaques(r, true))}</div>
+<div class="fmain"><div class="infos">${win ? bloc("Résultat", "<b>Victoire !</b>") : bloc("Lieu de la défaite", esc(r.lieu)) + bloc("Dresseur", esc(r.dres)) + bloc("Battu par", `${img(r.adv, "mini")} ${esc(r.adv)}`)}</div>${r.stats || r.iv ? bloc(titreStats, ficheStats(r)) : ""}</div></div>
 ${r.note ? bloc("Récit", esc(r.note)) : ""}<div class="info"><small>Parcours</small>${strip(r.n)}</div>
 ${/^https?:\/\//i.test(r.video || "") ? `<p><a href="${esc(r.video)}" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo</a></p>` : ""}
 ${
@@ -474,13 +476,14 @@ const typeAtk = (n) => {
   let i = k ? MT[k] : 0;
   return i == 18 && J.max <= 649 ? 1 : i;
 };
-const attaques = (r) =>
-  `<div class="moves">${[r.c1, r.c2, r.c3, r.c4]
-    .map((c) => {
+const attaques = (r, col) =>
+  `<div class="moves${col ? " col" : ""}">${[r.c1, r.c2, r.c3, r.c4]
+    .map((c, n) => {
       const i = typeAtk(c);
+      const lab = `data-cap="${dire("Capacité", "Move")} ${n + 1}"`;
       return i
-        ? `<span class="move" style="background:${COL[i - 1]};color:${clair(i)}">${icone(i)}${esc(c)}</span>`
-        : `<span class="move">${c ? esc(c) : "–"}</span>`;
+        ? `<span class="move" ${lab} style="background:${COL[i - 1]};color:${clair(i)}">${icone(i)}${esc(c)}</span>`
+        : `<span class="move" ${lab}>${c ? esc(c) : "–"}</span>`;
     })
     .join("")}</div>`;
 
@@ -1381,8 +1384,9 @@ function statsPlus() {
 }
 
 function view() {
-  const P = [
+  const     P = [
       "jouer",
+      "profil",
       "runs",
       "stats",
       "hall",
@@ -1401,6 +1405,7 @@ function view() {
   P.forEach((p) => $("#" + p).classList.toggle("on", p == h));
   document.querySelectorAll("nav a").forEach((a) => a.classList.toggle("on", a.hash == "#" + h));
   window.scrollTo && scrollTo(0, 0);
+  if (h == "profil" && typeof profilPage == "function") profilPage();
 }
 $("#jeux").innerHTML = [
   "rfvf",
@@ -2231,16 +2236,20 @@ const erreur = (e) =>
     ]),
   );
 function etat(user) {
+  utilisateurCourant = user || null;
   syncSuivreCompte(user);
   rendreSync(user);
   setTimeout(() => accesCompte(user));
   if ($("#mbadge")) setTimeout(() => monBadge(user));
   const bt = $("#bcompte");
   const lb = $("#blabel") || bt;
+  if (bt) bt.classList.toggle("logged", !!user);
   if (lb)
     lb.textContent = user
       ? dire("Mon compte", "My account")
       : dire("Connexion / Inscription", "Sign in / Sign up");
+  if (typeof majAvatarEntete == "function") majAvatarEntete();
+  if (location.hash == "#profil" && typeof profilPage == "function") setTimeout(profilPage, 0);
   $("#cauth").classList.toggle("hide", !!user);
   $("#cuser").classList.toggle("hide", !user);
   $("#cmail").textContent = user ? user.email : "";
@@ -2255,6 +2264,7 @@ function etat(user) {
   }
   setTimeout(async () => {
     await chargerPhoto(user.id);
+    if (typeof majAvatarEntete == "function") majAvatarEntete();
     monPseudo();
     setTimeout(pastilles, 800);
     if (await equipe(user.id)) {
@@ -2262,6 +2272,7 @@ function etat(user) {
       setTimeout(pastilles, 100);
       if (location.hash == "#admin") admin();
     }
+    if (location.hash == "#profil" && typeof profilPage == "function") profilPage();
   });
   setTimeout(() => mesRuns(user.id));
   setTimeout(async () => {
@@ -2269,6 +2280,7 @@ function etat(user) {
     $("#cpseudo").textContent = data ? data.username : "?";
     if (data && $("#blabel")) $("#blabel").textContent = data.username;
     if (error || !data) info("Profil introuvable pour le moment.", "Profile not available right now.");
+    if (location.hash == "#profil" && typeof profilPage == "function") profilPage();
   });
 }
 function charger() {
@@ -3139,7 +3151,11 @@ for (const [i, k] of Object.entries(CHAMPS)) {
 }
 remplir();
 /* thème en bas du menu */
-$("#menu nav").insertBefore($("#theme"), $('#menu a[href="#versions"]'));
+{
+  const a = $("#menu a[href=\"#versions\"]");
+  const nav = $("#menu nav");
+  if (a && nav) nav.insertBefore($("#theme"), a.closest(".nav-group") || a);
+}
 /* avertir avant de quitter s'il y a des changements non sauvegardés */
 const signature = () =>
   Object.keys(G)
@@ -3460,38 +3476,50 @@ function voirRun(x, pseudo) {
   if (total) {
     add(add(z, "div", null, "bar"), "span").style.width = Math.min(100, (n / total) * 100) + "%";
   }
-  const gr = add(z, "div", null, "infos"),
-    bloc = (titre, v) => {
-      if (!v) return;
-      const b = add(gr, "div", null, "info");
+  const grille = add(z, "div", null, "fgrid"),
+    side = add(grille, "div", null, "side"),
+    main = add(grille, "div", null, "fmain"),
+    bloc = (parent, titre, html) => {
+      if (!html) return;
+      const b = add(parent, "div", null, "info");
       add(b, "small", titre);
-      add(b, "div", s(v));
+      add(b, "div").innerHTML = html;
     };
-  bloc(dire("Dernier boss battu", "Last boss beaten"), x.last_boss);
-  bloc(dire("Lieu de la défaite", "Where it fell"), d.lieu);
-  bloc(dire("Dresseur", "Trainer"), d.dres);
-  bloc(dire("Battu par", "Beaten by"), d.adv);
-  bloc(dire("Niveau", "Level"), d.niv);
-  bloc("BST", d.bst);
-  bloc(dire("Talent", "Ability"), d.talent);
-  bloc("Nature", d.nat && natTxt(s(d.nat)));
-  bloc("Seed", d.seed);
+  const profil = `<dl>${[
+    [dire("Niveau", "Level"), d.niv],
+    ["BST", d.bst],
+    [dire("Talent", "Ability"), d.talent],
+    ["Nature", d.nat && natTxt(s(d.nat))],
+    ["Seed", d.seed],
+  ]
+    .map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(s(v)) : "–"}</dd>`)
+    .join("")}</dl>`;
+  bloc(side, dire("Profil", "Profile"), profil);
   const cs = [d.c1, d.c2, d.c3, d.c4];
   if (cs.some(Boolean)) {
-    const m = add(z, "div", null, "moves");
-    cs.forEach((c) => {
-      const e = add(m, "span", c ? s(c) : "–", "move"),
-        i = typeAtk(c);
-      if (i) {
-        e.style.background = COL[i - 1];
-        e.style.color = clair(i);
-      }
-    });
+    const mv = cs
+      .map((c, n) => {
+        const i = typeAtk(c),
+          lab = `data-cap="${dire("Capacité", "Move")} ${n + 1}"`,
+          st = i ? ` style="background:${COL[i - 1]};color:${clair(i)}"` : "";
+        return `<span class="move" ${lab}${st}>${i ? icone(i) : ""}${c ? esc(s(c)) : "–"}</span>`;
+      })
+      .join("");
+    bloc(side, dire("Capacités", "Moves"), `<div class="moves col">${mv}</div>`);
   }
+  const gr = add(main, "div", null, "infos");
+  bloc(gr, dire("Dernier boss battu", "Last boss beaten"), x.last_boss ? esc(s(x.last_boss)) : "");
+  bloc(gr, dire("Lieu de la défaite", "Where it fell"), d.lieu ? esc(s(d.lieu)) : "");
+  bloc(gr, dire("Dresseur", "Trainer"), d.dres ? esc(s(d.dres)) : "");
+  bloc(
+    gr,
+    dire("Battu par", "Beaten by"),
+    d.adv ? `${img(s(d.adv), "mini")} ${esc(s(d.adv))}` : "",
+  );
   const pr = propre({ stats: d.stats, iv: d.iv });
   if (pr.stats || pr.iv) {
-    const b = add(z, "div", null, "info recstats");
-    add(b, "small", "Stats & IV");
+    const b = add(main, "div", null, "info recstats");
+    add(b, "small", pr.stats && pr.iv ? "Stats & IV" : pr.stats ? "Stats" : "IV");
     add(b, "div").innerHTML = ficheStats(pr);
   }
   if (d.note) add(z, "p", s(d.note));
@@ -3531,6 +3559,11 @@ bc.id = "bcompte";
 bc.textContent = dire("Connexion / Inscription", "Sign in / Sign up");
 $("#lang").after(bc);
 bc.onclick = () => {
+  if (utilisateurCourant) {
+    if (location.hash == "#profil") profilPage();
+    else location.hash = "#profil";
+    return;
+  }
   ouvrirFen(compteFen);
   charger();
 };
@@ -3606,7 +3639,11 @@ $("#cprofil").onsubmit = async (e) => {
     const { error } = await sb.auth.updateUser({
       data: { age: a === "" ? null : +a, sex: $("#csexe").value || null, country: $("#cpays").value || null },
     });
-    error ? erreur(error) : info("Profil enregistré.", "Profile saved.");
+    if (error) erreur(error);
+    else {
+      info("Profil enregistré.", "Profile saved.");
+      if (location.hash == "#profil" && typeof profilPage == "function") profilPage();
+    }
   } catch (x) {
     erreur(x);
   }
@@ -4164,7 +4201,7 @@ if (location.hash == "#membres") membres();
   const en = document.documentElement.lang == "en",
     k = en ? 1 : 0;
   const T = [[["Sans compte","Without an account"],["Tes runs, réglages et sauvegardes restent dans ton navigateur. Ils ne sont pas envoyés au site.","Your runs, settings and backups stay in your browser. They are not sent to the site."]],
-[["Avec un compte","With an account"],["Adresse email et mot de passe (géré et chiffré par Supabase), pseudo et date d’inscription.","Email address and password (handled and hashed by Supabase), nickname and join date."],["Facultatif : âge, sexe et pays. Les autres joueurs ne les voient pas, l’administrateur de la base peut y accéder.","Optional: age, gender and country. Other players cannot see them; the database administrator can."],["Capture jointe au Bingo : vue par les seuls modérateurs, effacée de la base après validation ou refus.","Bingo screenshot: seen by moderators only, erased from the database once verified or rejected."]],
+[["Avec un compte","With an account"],["Adresse email et mot de passe (géré et chiffré par Supabase), pseudo et date d’inscription.","Email address and password (handled and hashed by Supabase), nickname and join date."],["Facultatif : âge, sexe et pays. Les autres joueurs ne les voient pas, l’administrateur de la base peut y accéder.","Optional: age, gender and country. Other players cannot see them; the database administrator can."],["Bingo : les runs envoyées par l’application, le Pokémon, les boss battus et leur date, pour le classement et les badges. Aucune capture d’écran n’est demandée.","Bingo: runs sent by the app, the Pokémon, beaten bosses and their date, for the leaderboard and badges. No screenshot is requested."]],
 [["Ce qui est public","What is public"],["Pseudo et badge. La liste des membres, leur date d’inscription et leur photo ne sont montrées qu’aux membres connectés.","Nickname and badge. The member list, join dates and pictures are shown to signed-in members only."],["Les runs que tu choisis de publier, avec leurs détails, ton récit et ton lien vidéo.","The runs you choose to publish, with their details, your story and video link."]],
 [["Pourquoi","Why"],["Faire fonctionner les comptes, le classement et la modération. Pas de publicité, pas de revente de données.","To run accounts, the leaderboard and moderation. No advertising, no selling of data."]],
 [["Services utilisés","Services used"],["Supabase (comptes et base de données, région Paris) et GitHub Pages (hébergement).","Supabase (accounts and database, Paris region) and GitHub Pages (hosting)."],["Images, police et bibliothèque viennent de GitHub, Pokémon Showdown, Google Fonts, jsDelivr et wsrv.nl, qui reçoivent ton adresse IP.","Images, font and library come from GitHub, Pokémon Showdown, Google Fonts, jsDelivr and wsrv.nl, which receive your IP address."],["Le navigateur garde ta session de connexion. Aucun cookie publicitaire n’est posé par le site.","Your browser keeps your sign-in session. The site sets no advertising cookies."]],
@@ -5075,6 +5112,53 @@ function enteteBingo(etat) {
   z.appendChild(side);
   etatShiny(side, etat);
 }
+/* runs envoyées par l’application : seules celles-ci remplissent le Bingo */
+const estRunApp = (r) => /\(compagnon PC\)\s*$/i.test(String((r && r.note) || "").trim());
+const lundiDe = (date) => {
+  const d = new Date(date);
+  if (isNaN(d.getTime())) return "";
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+const runsAppSemaine = (data, semaine) => {
+  const out = [], vus = new Set();
+  const jeux = (data && data.jeux) || {};
+  for (const k of ORDRE) {
+    const l = (jeux[k] && Array.isArray(jeux[k].runs) && jeux[k].runs) || [];
+    for (const r of l) {
+      if (!r || !estRunApp(r) || !(+r.n > 0) || lundiDe(r.date) != semaine) continue;
+      const cle = [k, r.p, +r.n].join("|");
+      if (vus.has(cle)) continue;
+      vus.add(cle);
+      out.push({ game: k, pokemon: String(r.p), bosses: +r.n });
+    }
+  }
+  return out;
+};
+async function synchroniserBingoApp(uid, semaine) {
+  const { data: ligne, error } = await sb.from("run_sync").select("data").eq("user_id", uid).maybeSingle();
+  if (error) return { err: error };
+  const runs = runsAppSemaine(ligne && ligne.data, semaine);
+  if (!runs.length) return { runs, err: null };
+  const rpc = await sb.rpc("sync_bingo_app", { p_week: semaine });
+  if (!rpc.error) return { runs, err: null };
+  const { data: deja, error: e2 } = await sb
+    .from("bingo_entries")
+    .select("game,pokemon,bosses")
+    .eq("user_id", uid)
+    .eq("week", semaine)
+    .eq("verified", true);
+  if (e2) return { runs, err: e2 };
+  const cle = (e) => [e.game, e.pokemon, +e.bosses].join("|");
+  const vues = new Set((deja || []).map(cle));
+  const manque = runs.filter((e) => !vues.has(cle(e)));
+  if (!manque.length) return { runs, err: null };
+  const { error: e3 } = await sb
+    .from("bingo_entries")
+    .insert(manque.map((e) => ({ ...e, verified: true })));
+  return { runs, err: e3 || null };
+}
 async function bingo() {
   const sem = lundi(),
     cases = grille(sem),
@@ -5095,27 +5179,37 @@ async function bingo() {
     zc.textContent = dire("Classement indisponible pour le moment.", "Leaderboard unavailable right now.");
     return;
   }
-  const { data, error } = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("week", sem).limit(1000);
+  let { data, error } = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("week", sem).limit(1000);
   if (error || !Array.isArray(data)) {
     zc.textContent = dire("Bingo indisponible pour le moment.", "Bingo unavailable right now.");
     return;
   }
   const { data: s } = await sb.auth.getSession(),
     moi = s.session && s.session.user.id;
+  let infoApp = null;
   if (moi) {
-    enteteBingo(bilan(cases, data.filter((e) => e.user_id == moi)));
-    dessiner(
-      bilan(
-        cases,
-        data.filter((e) => e.user_id == moi),
-      ).ok,
+    infoApp = await synchroniserBingoApp(moi, sem);
+    if (!infoApp.err) {
+      const r = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("week", sem).limit(1000);
+      if (!r.error && Array.isArray(r.data)) data = r.data;
+    }
+  }
+  const valides = data.filter((e) => e.verified === true),
+    miennes = moi ? valides.filter((e) => e.user_id == moi) : [];
+  if (moi) {
+    enteteBingo(bilan(cases, miennes));
+    dessiner(bilan(cases, miennes).ok);
+    saisie(zs, miennes, infoApp);
+  } else {
+    const p = el("div", null, "bg-app-etat");
+    p.append(
+      el("b", dire("Le Bingo lit les runs de l’application", "The Bingo reads runs from the app")),
+      el("p", dire("Connecte-toi avec ton compte Kaizo Atlas pour que tes runs terminées avec le compagnon PC remplissent la grille.", "Sign in with your Kaizo Atlas account so runs finished with the PC companion fill the grid.")),
+      bouton(dire("Se connecter", "Sign in"), () => $("#bcompte").click()),
     );
-    saisie(
-      zs,
-      data.filter((e) => e.user_id == moi),
-    );
-  } else zs.appendChild(el("p", dire("Connecte-toi pour valider tes runs.", "Sign in to submit your runs.")));
-  const top = classer(sem, data),
+    zs.appendChild(p);
+  }
+  const top = classer(sem, valides),
     ids = top.map((x) => x.uid),
     noms = {};
   if (ids.length) {
@@ -5124,7 +5218,7 @@ async function bingo() {
   }
   zc.textContent = top.length
     ? ""
-    : dire("Personne n’a encore coché de case.", "Nobody has ticked a box yet.");
+    : dire("Aucune run de l’application cette semaine pour le moment.", "No app run this week yet.");
   top.slice(0, 30).forEach((x, i) => {
     const l = el("div", null, "row");
     l.appendChild(el("b", i + 1 + "."));
@@ -5132,7 +5226,7 @@ async function bingo() {
     t.appendChild(el("b", noms[x.uid] || "?"));
     t.appendChild(pastille(x.uid));
     l.appendChild(t);
-    l.appendChild(el("span", `${x.ok.filter(Boolean).length} / 9 · ${x.points} pts · ✔ ${bilan(cases, data.filter((e) => e.user_id == x.uid && e.verified)).points}`));
+    l.appendChild(el("span", `${x.ok.filter(Boolean).length} / 9 · ${x.points} pts`));
     if (moi && cacheR[moi] && cacheR[moi] != "member" && x.uid != moi)
       l.appendChild(
         bouton(dire("Retirer", "Remove"), async (b) => {
@@ -5236,96 +5330,71 @@ async function historiqueBingo(moi) {
   dessinerHistorique(data, noms, moi);
 }
 
-/* capture jeu + tracker : réduite sur l’appareil, visible seulement des modérateurs */
-const CAPTURE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
-function reduireCapture(fichier) {
-  return new Promise((ok, ko) => {
-    if (!/^image\/(png|jpeg|webp)$/.test(fichier.type) || fichier.size > 12e6) return ko();
-    const url = URL.createObjectURL(fichier), im = new Image();
-    im.onerror = ko;
-    im.onload = () => {
-      URL.revokeObjectURL(url);
-      for (const [large, qualite] of [[1000, 0.75], [800, 0.65], [640, 0.55]]) {
-        const c = document.createElement("canvas"), k = Math.min(1, large / im.width);
-        c.width = Math.round(im.width * k);
-        c.height = Math.round(im.height * k);
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-        const data = c.toDataURL("image/jpeg", qualite);
-        if (data.length < 200000) return ok(data);
-      }
-      ko();
-    };
-    im.src = url;
-  });
-}
-function saisie(z, envoyees) {
-  const toutes = [], vues = new Set();
-  for (const k of ORDRE) {
-    let l = [];
-    try { const v = JSON.parse(localStorage.getItem("kaizo-" + k)); if (Array.isArray(v)) l = v; } catch (e) {}
-    for (const r of l) {
-      if (!r || !(+r.n > 0) || String(r.date || "").slice(0, 10) < lundi()) continue;
-      const cle = k + "|" + r.p + "|" + +r.n;
-      if (vues.has(cle) || envoyees.some((e) => e.game == k && e.pokemon == r.p && e.bosses == +r.n)) continue;
-      vues.add(cle);
-      toutes.push({ k, r });
-    }
+function saisie(z, envoyees, infoApp) {
+  const app = el("div", null, "bg-app-etat");
+  app.appendChild(el("span", dire("SYNCHRONISATION AUTOMATIQUE", "AUTOMATIC SYNC"), "bg-kicker"));
+  app.appendChild(el("h3", dire("Tes runs de l’application", "Your app runs")));
+  app.appendChild(
+    el(
+      "p",
+      dire(
+        "Kaizo Atlas Compagnon lit ton tracker et envoie chaque run terminée sur ton compte. Le Bingo reprend ces runs tout seul : aucune capture, aucun envoi et aucune validation manuelle.",
+        "Kaizo Atlas Companion reads your tracker and sends each finished run to your account. The Bingo picks them up by itself: no screenshot, no submission and no manual review.",
+      ),
+      "bg-lead",
+    ),
+  );
+  if (infoApp && infoApp.err) {
+    app.appendChild(
+      el(
+        "p",
+        dire(
+          "Impossible de lire tes runs de l’application pour le moment. Réessaie dans un instant.",
+          "Cannot read your app runs right now. Try again in a moment.",
+        ),
+        "bg-err",
+      ),
+    );
+  } else {
+    const runs = (infoApp && infoApp.runs) || [];
+    app.appendChild(
+      el(
+        "p",
+        runs.length
+          ? dire(
+              `${runs.length} run(s) terminée(s) avec l’application cette semaine. Elles comptent pour la grille et pour le badge.`,
+              `${runs.length} run(s) finished with the app this week. They count for the grid and for the badge.`,
+            )
+          : dire(
+              "Aucune run terminée avec l’application cette semaine. Termine une run en jeu pour remplir la grille.",
+              "No run finished with the app this week. Finish a run in game to fill the grid.",
+            ),
+        "bg-lead",
+      ),
+    );
   }
-  z.appendChild(el("h3", dire("Valider une run", "Submit a run")));
-  z.appendChild(el("p", dire("Choisis une run notée cette semaine. Pour le badge, joins une capture du jeu avec le tracker.", "Pick a run recorded this week. For the badge, attach a screenshot of game and tracker."), "bg-lead"));
   if (envoyees.length) {
     const w = el("div", null, "bg-sent"),
       deja = new Set();
-    w.appendChild(el("b", dire("Mes envois de la semaine", "My submissions this week")));
-    [...envoyees]
-      .sort(
-        (a, b) =>
-          Number(b.verified) - Number(a.verified) ||
-          Number(b.has_shot) - Number(a.has_shot) ||
-          String(b.created_at).localeCompare(String(a.created_at)),
-      )
-      .forEach((e) => {
-        const cle = e.game + "|" + e.pokemon + "|" + e.bosses;
-        if (deja.has(cle)) return;
-        deja.add(cle);
-        const l = el("div", null, "bg-sent-row"),
-          st = e.verified
-            ? [dire("Validé", "Verified"), "ok"]
-            : e.has_shot
-              ? [dire("En attente", "Pending"), "wait"]
-              : [dire("Sans capture", "No screenshot"), "none"];
-        l.appendChild(el("span", st[0], "bg-st " + st[1]));
-        l.appendChild(el("b", `${e.pokemon} · ${e.bosses} boss · ${nomJeuDB(e.game)}`));
-        w.appendChild(l);
-      });
-    z.appendChild(w);
+    w.appendChild(el("b", dire("Runs prises en compte cette semaine", "Runs counted this week")));
+    envoyees.forEach((e) => {
+      const cle = e.game + "|" + e.pokemon + "|" + e.bosses;
+      if (deja.has(cle)) return;
+      deja.add(cle);
+      const l = el("div", null, "bg-sent-row");
+      l.appendChild(el("span", dire("Application", "App"), "bg-st ok"));
+      l.appendChild(el("b", `${e.pokemon} · ${e.bosses} boss · ${nomJeuDB(e.game)}`));
+      w.appendChild(l);
+    });
+    app.appendChild(w);
   }
-  if (!toutes.length) {
-    z.appendChild(el("p", dire("Aucune nouvelle run cette semaine. Note une run dans « Jouer », puis reviens ici.", "No new run this week. Record one in Play, then come back.")));
-    return;
-  }
-  const sel = el("select");
-  sel.id = "bchoix";
-  toutes.forEach((x, i) => sel.add(new Option(`${x.r.p} · ${x.r.n} boss · ${G[x.k].nom}`, i)));
-  const fichier = el("input");
-  fichier.type = "file";
-  fichier.id = "bcapture";
-  fichier.accept = "image/png,image/jpeg,image/webp";
-  const etiquette = el("label", dire("Capture du jeu + tracker (nécessaire pour le badge)", "Screenshot of game + tracker (required for the badge)"));
-  etiquette.appendChild(fichier);
-  z.append(sel, etiquette, bouton(dire("Valider pour le bingo", "Submit to the bingo"), async (b) => {
-    const x = toutes[+sel.value];
-    b.disabled = true;
-    let shot = null;
-    if (fichier.files[0]) {
-      try { shot = await reduireCapture(fichier.files[0]); }
-      catch (e) { b.disabled = false; return avis("Image illisible ou trop lourde (PNG, JPEG ou WebP).", "Unreadable or too large image (PNG, JPEG or WebP)."); }
-    }
-    const { error } = await sb.from("bingo_entries").insert({ game: x.k, pokemon: x.r.p, bosses: +x.r.n, shot });
-    if (error) { b.disabled = false; return refus(error); }
-    avis("Run validée.", "Run submitted.");
-    bingo();
-  }));
+  app.appendChild(
+    bouton(dire("Actualiser mes runs", "Refresh my runs"), async (b) => {
+      b.disabled = true;
+      await bingo();
+    }),
+  );
+  z.appendChild(app);
 }
 window.addEventListener &&
   window.addEventListener("hashchange", () => {
@@ -5344,15 +5413,15 @@ function guideBingo() {
   z.textContent = "";
   const tete = el("div", null, "bg-guide-head");
   tete.appendChild(el("h3", dire("Comment ça marche", "How it works")));
-  tete.appendChild(el("small", dire("Cinq étapes pour comprendre le Bingo.", "Five steps to understand the Bingo.")));
+  tete.appendChild(el("small", dire("L’application fait le suivi, le Bingo compte les points.", "The app tracks runs, the Bingo counts the points.")));
   z.appendChild(tete);
   const ol = el("ol", null, "bg-steps");
   [
-    dire("Fais une run qui remplit une ou plusieurs cases, sur le jeu de ton choix.", "Play a run that fills one or more boxes, on any game."),
-    dire("Note-la dans « Jouer », puis valide-la sous la grille.", "Record it in Play, then submit it below the grid."),
+    dire("Lance Kaizo Atlas Compagnon avec ton compte pendant une run.", "Run Kaizo Atlas Companion signed in during a run."),
+    dire("Quand la run se termine, l’application envoie le Pokémon et les boss battus sur ton compte.", "When the run ends, the app sends the Pokémon and beaten bosses to your account."),
+    dire("Reviens sur cette page : la grille se remplit toute seule avec tes runs de l’application.", "Come back to this page: the grid fills by itself with your app runs."),
     dire("1 point par case, +3 par ligne ou diagonale, +10 pour la grille complète.", "1 point per box, +3 per line or diagonal, +10 for a full grid."),
-    dire(`Pour le badge : joins une capture du jeu avec le tracker et atteins ${SEUIL} points validés par un modérateur.`, `For the badge: attach a screenshot of game and tracker and reach ${SEUIL} points verified by a moderator.`),
-    dire("Le meilleur score validé de la semaine gagne.", "The best verified score of the week wins."),
+    dire(`Le meilleur score de l’application avec au moins ${SEUIL} points gagne le badge de la semaine. Aucune validation manuelle.`, `The best app score with at least ${SEUIL} points wins the badge of the week. No manual review.`),
   ].forEach((t) => ol.appendChild(el("li", t)));
   z.appendChild(ol);
   const prixWrap = el("div", null, "bg-prizes");
@@ -5361,7 +5430,7 @@ function guideBingo() {
   prix.appendChild(imgd(imageBadge(lundi()), "bgros", dire("Badge de la semaine", "Badge of the week")));
   const pt = el("div", null, "bg-prix-txt");
   pt.appendChild(el("b", dire("Le gagnant obtient", "The winner gets")));
-  pt.appendChild(el("small", dire("ce badge dans sa collection et le titre « Champion » à côté de son pseudo pendant une semaine.", "this badge in their collection and the Champion title next to their name for a week.")));
+  pt.appendChild(el("small", dire("ce badge dans sa collection et le titre « Champion » à côté de son pseudo pendant une semaine. Les runs doivent venir de l’application Kaizo Atlas Compagnon.", "this badge in their collection and the Champion title next to their name for a week. Runs must come from the Kaizo Atlas Companion app.")));
   prix.appendChild(pt);
   prixWrap.appendChild(prix);
   prixShiny(prixWrap);
@@ -5369,8 +5438,8 @@ function guideBingo() {
 let bingoMsgNettoyage = "", bingoNettoyageOccupe = false;
 const messageNettoyageBingo = (s) =>
   dire(
-    `Nettoyage terminé : ${s.shots} capture(s), ${s.doublons} doublon(s), ${s.anciennes} vieille(s) entrée(s) supprimée(s).`,
-    `Cleanup done: ${s.shots} screenshot(s), ${s.doublons} duplicate(s), ${s.anciennes} old entry(ies) deleted.`,
+    `Nettoyage terminé : ${s.doublons} doublon(s), ${s.anciennes} vieille(s) entrée(s) supprimée(s).`,
+    `Cleanup done: ${s.doublons} duplicate(s), ${s.anciennes} old entry(ies) deleted.`,
   );
 async function chargerBingoComplet() {
   const lignes = [];
@@ -5460,8 +5529,8 @@ function panneauNettoyageBingo() {
     el(
       "small",
       dire(
-        "Lancé automatiquement chaque mardi à 00h00 UTC par le workflow GitHub Actions (ou manuellement ici). Supprime les captures validées et les doublons. Pour toutes les semaines passées, garde seulement les gagnants du badge et du shiny (historique et badges conservés).",
-        "Runs automatically every Tuesday at 00:00 UTC through the GitHub Actions workflow (or manually here). Deletes verified screenshots and duplicates. For all past weeks, keeps only badge and shiny winners (history and badges preserved).",
+        "Lancé automatiquement chaque mardi à 00h00 UTC par le workflow GitHub Actions (ou manuellement ici). Supprime les doublons et les vieilles entrées. Pour toutes les semaines passées, garde seulement les gagnants du badge et du shiny (historique et badges conservés).",
+        "Runs automatically every Tuesday at 00:00 UTC through the GitHub Actions workflow (or manually here). Deletes duplicates and old entries. For all past weeks, keeps only badge and shiny winners (history and badges preserved).",
       ),
     ),
   );
@@ -5470,8 +5539,8 @@ function panneauNettoyageBingo() {
       if (
         !confirm(
           dire(
-            "Nettoyer le Bingo maintenant ? Les entrées des semaines passées seront supprimées, sauf celles des gagnants du badge et du shiny, et les captures validées.",
-            "Clean the Bingo now? Entries from past weeks will be deleted, except those of badge and shiny winners, and verified screenshots.",
+            "Nettoyer le Bingo maintenant ? Les entrées des semaines passées seront supprimées, sauf celles des gagnants du badge et du shiny.",
+            "Clean the Bingo now? Entries from past weeks will be deleted, except those of badge and shiny winners.",
           ),
         )
       )
@@ -5505,37 +5574,54 @@ function panneauNettoyageBingo() {
 async function bingoAdmin() {
   const z = $("#alist");
   z.classList.remove("pgrille");
-  const { data, error } = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("verified", false).eq("has_shot", true).order("created_at", { ascending: true }).limit(30);
+  z.textContent = dire("Chargement…", "Loading…");
+  const sem = lundi(), cases = grille(sem);
+  const { data, error } = await sb
+    .from("bingo_entries")
+    .select(COLONNES_BINGO)
+    .eq("week", sem)
+    .eq("verified", true)
+    .order("created_at", { ascending: false })
+    .limit(500);
   if (error || !Array.isArray(data)) { z.textContent = error ? error.message : ""; return; }
-  const noms = {};
-  if (data.length) {
-    const r = await sb.from("profiles").select("id,username").in("id", [...new Set(data.map((x) => x.user_id))]);
+  const ids = [...new Set(data.map((x) => x.user_id))], noms = {};
+  if (ids.length) {
+    const r = await sb.from("profiles").select("id,username").in("id", ids);
     (r.data || []).forEach((x) => (noms[x.id] = x.username));
   }
-  z.textContent = data.length ? "" : dire("Aucune entrée à vérifier.", "No entry to review.");
-  for (const x of data) {
-    const b = el("div", null, "box amessage");
-    b.appendChild(el("b", `${noms[x.user_id] || "?"} · ${x.pokemon} · ${x.bosses} boss · ${nomJeuDB(x.game)}`));
-    b.appendChild(el("small", dire("Semaine du ", "Week of ") + x.week));
-    b.appendChild(bouton(dire("Voir la capture", "Show screenshot"), async (k) => {
-      const { data: image } = await sb.rpc("bingo_shot", { p_id: x.id });
-      if (!CAPTURE.test(image || "")) return avis("Capture indisponible.", "Screenshot unavailable.");
-      k.replaceWith(imgd(image, "bshot", dire("Capture envoyée", "Submitted screenshot")));
-    }));
-    b.appendChild(bouton(dire("Valider", "Verify"), async (k) => {
-      k.disabled = true;
-      const { data: d, error } = await sb.from("bingo_entries").update({ verified: true, shot: null }).eq("id", x.id).select("id");
-      if (error || !d.length) { k.disabled = false; return refus(error || {}); }
-      gagnants = null;
-      bingoAdmin();
-    }));
-    b.appendChild(bouton(dire("Refuser", "Reject"), async () => {
-      const { data: d, error } = await sb.from("bingo_entries").delete().eq("id", x.id).select("id");
-      if (error || !d.length) return refus(error || {});
-      bingoAdmin();
-    }));
+  z.textContent = "";
+  const tete = el("div", null, "box amessage");
+  tete.appendChild(el("b", dire("Bingo automatique", "Automatic Bingo")));
+  tete.appendChild(
+    el(
+      "small",
+      dire(
+        "Les runs viennent de l’application et sont prises en compte sans validation manuelle. Il n’y a plus de capture à vérifier. Tu peux encore retirer les entrées d’un joueur depuis le classement de la semaine.",
+        "Runs come from the app and count without manual review. There are no screenshots left to check. You can still remove a player’s entries from the weekly leaderboard.",
+      ),
+    ),
+  );
+  const top = classer(sem, data);
+  tete.appendChild(
+    el(
+      "p",
+      dire(
+        `Semaine du ${sem} : ${data.length} entrée(s), ${ids.length} joueur(s), meilleur score ${top[0] ? top[0].points : 0} point(s).`,
+        `Week of ${sem}: ${data.length} entry(ies), ${ids.length} player(s), best score ${top[0] ? top[0].points : 0} point(s).`,
+      ),
+    ),
+  );
+  z.appendChild(tete);
+  top.slice(0, 20).forEach((x, i) => {
+    const b = el("div", null, "row bingo-adm-row");
+    b.appendChild(el("b", i + 1 + "."));
+    const t = el("div");
+    t.appendChild(el("b", noms[x.uid] || "?"));
+    t.appendChild(pastille(x.uid));
+    b.appendChild(t);
+    b.appendChild(el("span", `${x.ok.filter(Boolean).length} / 9 · ${x.points} pts`));
     z.appendChild(b);
-  }
+  });
   if (estAdmin()) z.appendChild(panneauNettoyageBingo());
 }
 /* récompenses sans vérification : un shiny par semaine réussie, un légendaire bonus toutes les 5 */
@@ -5561,7 +5647,7 @@ function imageShiny(n) {
 }
 async function mesCaptures() {
   if (!sb || !monId) return [];
-  const { data, error } = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("user_id", monId).limit(1000);
+  const { data, error } = await sb.from("bingo_entries").select(COLONNES_BINGO).eq("user_id", monId).eq("verified", true).limit(1000);
   if (error || !Array.isArray(data)) return [];
   const semaines = {};
   for (const e of data) (semaines[e.week] = semaines[e.week] || []).push(e);
@@ -5584,7 +5670,7 @@ function prixShiny(z) {
   prix.appendChild(imageShiny(n));
   const pt = el("div", null, "bg-prix-txt");
   pt.appendChild(el("b", dire(`✨ Shiny de la semaine : ${nomShiny(n)}`, `✨ Shiny of the week: ${nomShiny(n)}`)));
-  pt.appendChild(el("small", dire(`Atteins ${SEUIL_SHINY} points, sans capture d’écran ni vérification, et il rejoint ta collection. Toutes les 5 captures : un légendaire bonus.`, `Reach ${SEUIL_SHINY} points, no screenshot or review needed, and it joins your collection. Every 5 catches: a bonus legendary.`)));
+  pt.appendChild(el("small", dire(`Atteins ${SEUIL_SHINY} points avec tes runs de l’application, sans capture ni vérification, et il rejoint ta collection. Toutes les 5 captures : un légendaire bonus.`, `Reach ${SEUIL_SHINY} points with your app runs, no screenshot or review needed, and it joins your collection. Every 5 catches: a bonus legendary.`)));
   prix.appendChild(pt);
   z.appendChild(prix);
 }
@@ -5618,7 +5704,7 @@ function vueBadges() {
     const eus = new Set((g[monId] || []).map(numBadge));
     z.textContent = "";
     z.appendChild(el("h3", dire(`Mes badges : ${eus.size} / ${NB_BADGES}`, `My badges: ${eus.size} / ${NB_BADGES}`)));
-    z.appendChild(el("p", dire(`Gagne le Bingo d’une semaine (au moins ${SEUIL} points validés) pour obtenir son badge.`, `Win a weekly Bingo (at least ${SEUIL} verified points) to get its badge.`)));
+    z.appendChild(el("p", dire(`Gagne le Bingo d’une semaine (au moins ${SEUIL} points avec l’application) pour obtenir son badge.`, `Win a weekly Bingo (at least ${SEUIL} app points) to get its badge.`)));
     for (const [fr, en, de, a] of REGIONS) {
       const nums = Array.from({ length: a - de + 1 }, (_, i) => de + i), nb = nums.filter((n) => eus.has(n)).length;
       const boitier = el("div", null, "boitier" + (nb == nums.length ? " complet" : ""));
@@ -5761,17 +5847,15 @@ function vueShiny() {
     {
       id: "g-jouer",
       titre: ["Démarrer une run", "Start a run"],
-      court: ["Démarrer", "Start"],
       lignes: [
         ["Choisis ton jeu en haut de la page.", "Choose your game at the top of the page."],
-        ["Dans « Jouer », entre le nom de ton Pokémon et prends-le dans les suggestions.", "In Play, type your Pokémon and pick it from the suggestions."],
+        ["Dans « Nouvelle run », entre le nom de ton Pokémon et prends-le dans les suggestions.", "In New run, type your Pokémon and pick it from the suggestions."],
         ["Clique sur « Boss battu » après chaque victoire. Le chrono suit ta durée.", "Click Boss beaten after each win. The timer tracks your time."],
       ],
     },
     {
       id: "g-fin",
       titre: ["Quand la run se termine", "When the run ends"],
-      court: ["Fin de run", "End of run"],
       lignes: [
         ["Clique sur « Mon Pokémon est tombé ».", "Click My Pokémon fainted."],
         ["Complète la fiche (lieu, dresseur, adversaire) puis ajoute-la au classement.", "Fill in the sheet (place, trainer, opponent) and add it to the ranking."],
@@ -5782,7 +5866,6 @@ function vueShiny() {
     {
       id: "g-compte",
       titre: ["Créer un compte (facultatif)", "Create an account (optional)"],
-      court: ["Compte", "Account"],
       lignes: [
         ["Le carnet marche sans compte. Le compte sert à la Communauté.", "The tracker works without an account. An account is for the Community."],
         ["Clique sur « Connexion / Inscription » en haut à gauche, choisis un pseudo, puis confirme ton email (regarde aussi les indésirables).", "Click Sign in / Sign up at the top left, pick a nickname, then confirm your email (check spam too)."],
@@ -5792,7 +5875,6 @@ function vueShiny() {
     {
       id: "g-partage",
       titre: ["Partager ses runs", "Share your runs"],
-      court: ["Partager", "Share"],
       lignes: [
         ["Dans « Mes runs », ouvre une fiche puis clique sur « Publier » (dès le premier boss battu).", "In My runs, open a card and click Publish (from the first boss beaten)."],
         ["5 runs publiées par jeu au maximum. Tu les retrouves dans l’onglet « Publiées ».", "Up to 5 published runs per game. Find them in the Published tab."],
@@ -5803,18 +5885,16 @@ function vueShiny() {
     {
       id: "g-bingo",
       titre: ["Bingo Kaizo", "Kaizo Bingo"],
-      court: ["Bingo", "Bingo"],
       lignes: [
-        ["Une nouvelle grille chaque lundi. Note ta run dans « Jouer », puis valide-la sous la grille.", "A new grid every Monday. Record your run in Play, then submit it below the grid."],
+        ["Une nouvelle grille chaque lundi. Termine tes runs avec l’application : elles remplissent la grille automatiquement.", "A new grid every Monday. Finish your runs with the app: they fill the grid automatically."],
         ["6 points : tu captures le Pokémon shiny de la semaine.", "6 points: you catch the week’s shiny Pokémon."],
-        ["Badge d’arène : meilleur score de la semaine, 10 points au minimum, avec une capture du jeu et du tracker validée.", "Gym badge: best score of the week, at least 10 points, with a verified screenshot of game and tracker."],
+        ["Badge d’arène : meilleur score de la semaine, 10 points au minimum, avec des runs envoyées par l’application. Aucune validation manuelle.", "Gym badge: best score of the week, at least 10 points, with runs sent by the app. No manual review."],
         ["Badges, shiny et carte de dresseur sont dans ton compte.", "Badges, shinies and the trainer card are in your account."],
       ],
     },
     {
       id: "g-sauvegarde",
       titre: ["Retrouver et protéger ses runs", "Find and protect your runs"],
-      court: ["Sauvegarder", "Backup"],
       lignes: [
         ["Mes runs contient tes fiches, à ouvrir d’un clic, et le cimetière.", "My runs holds your sheets, one click to open, and the graveyard."],
         ["Stats montre ta progression, et Hall of Fame tes victoires.", "Stats shows your progress, and Hall of Fame your wins."],
@@ -5825,7 +5905,6 @@ function vueShiny() {
     {
       id: "g-aide",
       titre: ["Aide", "Help"],
-      court: ["Aide", "Help"],
       lignes: [
         ["Une question ou un bug ? Utilise l’onglet Contact. La réponse s’affiche au même endroit.", "A question or a bug? Use the Contact tab. The reply shows up there."],
         ["Une run te paraît fausse ? Ouvre son récap et signale-la.", "A run looks fake? Open its recap and report it."],
@@ -5836,7 +5915,6 @@ function vueShiny() {
     {
       id: "ga-install",
       titre: ["Installer et lancer", "Install and start"],
-      court: ["Installer", "Install"],
       lignes: [
         ["Télécharge l’application Windows dans la page Application (Windows 10/11, 64 bits).", "Download the Windows app from the App page (Windows 10/11, 64-bit)."],
         ["Lance Kaizo Atlas Compagnon : une fenêtre compacte s’ouvre, en français ou en anglais.", "Start Kaizo Atlas Companion: a compact window opens, in French or English."],
@@ -5847,7 +5925,6 @@ function vueShiny() {
     {
       id: "ga-compte",
       titre: ["Compte et mode streamer", "Account and streamer mode"],
-      court: ["Compte", "Account"],
       lignes: [
         ["Un compte Kaizo Atlas est obligatoire pour utiliser l’application. Crée-le sur le site si besoin.", "A Kaizo Atlas account is required to use the app. Create one on the site if needed."],
         ["L’application affiche ton pseudo, jamais ton email. La session reste ouverte entre deux lancements.", "The app shows your nickname, never your email. Your session stays signed in between launches."],
@@ -5858,7 +5935,6 @@ function vueShiny() {
     {
       id: "ga-tracker",
       titre: ["Surveiller le tracker", "Watch the tracker"],
-      court: ["Tracker", "Tracker"],
       lignes: [
         ["L’application lit le dossier du tracker que tu lui indiques, où qu’il soit, sans jamais modifier ses fichiers.", "The app reads the tracker folder you point it to, wherever it is, and never changes its files."],
         ["Les runs déjà présentes avant la surveillance sont ignorées : seules les nouvelles runs comptent.", "Runs already present before watching starts are ignored: only new runs count."],
@@ -5869,7 +5945,6 @@ function vueShiny() {
     {
       id: "ga-direct",
       titre: ["Affichage en direct avec BizHawk", "Live view with BizHawk"],
-      court: ["Direct", "Live"],
       lignes: [
         ["Pour voir niveau, PV, stats, IV, attaques, talent, nature et boss en direct, clique sur « Activer le direct » dans l’application : le script kaizo_compagnon_live.lua se charge tout seul dans BizHawk au démarrage avec ton tracker.", "To see level, HP, stats, IVs, moves, ability, nature and bosses live, click “Enable live” in the app: the kaizo_compagnon_live.lua script loads by itself in BizHawk at startup with your tracker."],
         ["Un clic active le direct, un autre clic le désactive, sans relancer BizHawk ni le tracker. Si BizHawk n’est pas lancé, l’application demande de le lancer avec ton tracker, puis active le direct dès son démarrage.", "One click turns live on, another click turns it off, without restarting BizHawk or the tracker. If BizHawk is not running, the app asks you to start it with your tracker, then turns live on as soon as it starts."],
@@ -5882,7 +5957,6 @@ function vueShiny() {
     {
       id: "ga-envoi",
       titre: ["Envoi automatique des runs", "Automatic run sending"],
-      court: ["Envoi", "Sending"],
       lignes: [
         ["Quand une run se termine (défaite ou victoire), l’application lit savedData/classement.txt et .pastlog.", "When a run ends (loss or win), the app reads savedData/classement.txt and .pastlog."],
         ["Elle envoie la run sur ton compte Kaizo Atlas en moins d’une seconde, même si tu joues encore.", "It sends the run to your Kaizo Atlas account in under a second, even while you keep playing."],
@@ -5893,7 +5967,6 @@ function vueShiny() {
     {
       id: "ga-donnees",
       titre: ["Données lues et confidentialité", "Data read and privacy"],
-      court: ["Données", "Data"],
       lignes: [
         ["Fichiers lus : classement.txt, .pastlog, .trackerdata, *.nds.log, attempts/*.txt et le fichier temporaire du script Lua.", "Files read: classement.txt, .pastlog, .trackerdata, *.nds.log, attempts/*.txt and the Lua script’s temporary file."],
         ["L’application n’écrit jamais dans le dossier du tracker et ne modifie pas le jeu.", "The app never writes to the tracker folder and does not change the game."],
@@ -5903,7 +5976,6 @@ function vueShiny() {
     {
       id: "ga-aide",
       titre: ["Dépannage et limites", "Troubleshooting and limits"],
-      court: ["Dépannage", "Help"],
       lignes: [
         ["Dossier introuvable : clique sur « Dossier… » et choisis le dossier de ton tracker.", "Folder not found: click “Folder…” and choose your tracker folder."],
         ["Connexion refusée : vérifie l’email, le mot de passe et la confirmation d’email sur le site.", "Sign-in refused: check your email, password and email confirmation on the site."],
@@ -5917,10 +5989,7 @@ function vueShiny() {
   ];
   const construireGuide = (panneau, sections, apercu) => {
     const layout = el("div", null, "g-layout"),
-      grid = el("div", null, "g-grid"),
-      toc = el("nav", null, "box g-toc");
-    toc.setAttribute("aria-label", en ? "Guide contents" : "Sommaire du guide");
-    toc.appendChild(el("b", en ? "Contents" : "Sommaire"));
+      grid = el("div", null, "g-grid");
     if (apercu) {
       const shot = el("figure", null, "g-shot box g-card"),
         im = el("img");
@@ -5935,16 +6004,6 @@ function vueShiny() {
     }
     sections.forEach((sec, i) => {
       const num = String(i + 1).padStart(2, "0");
-      const a = el("a");
-      a.href = "#" + sec.id;
-      a.append(el("span", num), document.createTextNode(sec.court[k]));
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const cible = document.getElementById(sec.id);
-        if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
-        toc.querySelectorAll("a").forEach((x) => x.classList.toggle("actif", x === a));
-      });
-      toc.appendChild(a);
       const card = el("article", null, "box g-card");
       card.id = sec.id;
       const head = el("div", null, "g-head");
@@ -5955,7 +6014,7 @@ function vueShiny() {
       card.appendChild(ol);
       grid.appendChild(card);
     });
-    layout.append(toc, grid);
+    layout.append(grid);
     panneau.appendChild(layout);
   };
   const panneauSite = $("#gpanel-site"),
@@ -6013,7 +6072,7 @@ function vueShiny() {
     const sec = $("#application");
     if (sec) {
     const APP_DL_URL =
-      "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.2/Kaizo-Atlas-Compagnon-Setup-0.3.2.exe";
+      "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe";
     const hero = el("div", null, "box app-hero"),
       top = el("div", null, "app-top"),
       logo = el("img", null, "app-logo"),
@@ -6046,8 +6105,8 @@ function vueShiny() {
       el(
         "small",
         en
-          ? "Version 0.3.2 · Windows 10/11 64-bit"
-          : "Version 0.3.2 · Windows 10/11 64 bits",
+          ? "Version 0.3.3 · Windows 10/11 64-bit"
+          : "Version 0.3.3 · Windows 10/11 64 bits",
       ),
     );
     const lienGuide = el("a", en ? "Read the app guide" : "Voir le guide de l’application");
@@ -6108,167 +6167,6 @@ function vueShiny() {
     sec.appendChild(galerie);
     }
   }
-  /* historique : versions en cartes, la dernière ouverte, avec sommaire */
-  {
-    const sec = $("#versions"),
-      ban = sec.querySelector(".banner"),
-      num = (t) => t.replace(/^Version\s*/i, "").trim(),
-      idV = (t) => "v" + num(t).replace(/\./g, ""),
-      dateDe = (b) => (b.querySelector(":scope > small") || { textContent: "" }).textContent.trim(),
-      blocs = [...sec.children].filter((b) => b.classList.contains("box")),
-      mk = (t, cl, txt) => el(t, txt, cl);
-    const data = blocs.map((b) => ({
-      t: b.querySelector("h3").textContent.trim(),
-      d: dateDe(b),
-      ul: [...b.children].find((e) => e.tagName === "UL"),
-      subs: [...b.children]
-        .filter((e) => e.classList.contains("sous"))
-        .map((s) => ({
-          t: s.querySelector("h3").textContent.trim(),
-          d: dateDe(s),
-          ul: s.querySelector("ul"),
-        })),
-    }));
-    if (data.length) {
-      const compte = (b) =>
-          (b.ul ? b.ul.children.length : 0) +
-          b.subs.reduce((a, s) => a + (s.ul ? s.ul.children.length : 0), 0),
-        ligne = (t, d, sous) => {
-          const r = mk("div", "mv-row");
-          r.append(mk("span", "mv-ver" + (sous ? " sm" : ""), t), mk("span", "mv-date", d));
-          return r;
-        },
-        sousBlocs = (subs) => {
-          const w = mk("div", "mv-subs");
-          subs.forEach((s, j) => {
-            const sub = mk("div", "mv-sub"),
-              r = ligne(s.t, s.d, true);
-            if (j === subs.length - 1) r.append(mk("span", "mv-tag", dire("Dernière", "Latest")));
-            sub.append(r);
-            if (s.ul) sub.append(s.ul);
-            w.append(sub);
-          });
-          return w;
-        },
-        toc = mk("nav", "box mv-toc"),
-        liste = mk("div", "mv-list");
-      toc.setAttribute("aria-label", dire("Sommaire des versions", "Versions list"));
-      toc.append(mk("b", null, dire("Sommaire", "Contents")));
-      const dernier = data[0].subs.length
-        ? num(data[0].subs[data[0].subs.length - 1].t)
-        : num(data[0].t);
-      const ajouterToc = (id, libelle, n, actif) => {
-        const a = mk("a", actif ? "on" : null, "");
-        a.href = "#" + id;
-        a.append(mk("b", null, libelle), mk("span", null, String(n)));
-        toc.append(a);
-      };
-      const carteVersion = (b, premier) => {
-        const id = idV(b.t), n = compte(b);
-        let carte;
-        if (premier) {
-          carte = mk("article", "box mv-card mv-current");
-          const r = ligne(b.t, b.d);
-          r.append(mk("span", "mv-tag", dire("En cours", "Current")));
-          carte.append(r);
-        } else {
-          carte = mk("details", "box mv-card");
-          const sum = mk("summary");
-          sum.append(mk("span", "mv-ver", b.t), mk("span", "mv-date", b.d));
-          let txt = `${n} ${dire(n > 1 ? "changements" : "changement", n > 1 ? "changes" : "change")}`;
-          if (b.subs.length)
-            txt += ` · ${b.subs.length} ${dire(b.subs.length > 1 ? "sous-versions" : "sous-version", b.subs.length > 1 ? "sub-versions" : "sub-version")}`;
-          sum.append(mk("span", "mv-count", txt), mk("span", "mv-chev", "▾"));
-          carte.append(sum);
-        }
-        if (b.ul) carte.append(b.ul);
-        if (b.subs.length) carte.append(sousBlocs(b.subs));
-        carte.id = id;
-        return { carte, id, n };
-      };
-      const recents = data.filter((b) => parseInt(num(b.t), 10) >= 2),
-        anciennes = data.filter((b) => parseInt(num(b.t), 10) < 2);
-      recents.forEach((b, i) => {
-        const { carte, id, n } = carteVersion(b, i === 0);
-        ajouterToc(id, num(b.t), n, i === 0);
-        liste.append(carte);
-      });
-      if (anciennes.length) {
-        const total = anciennes.reduce((a, b) => a + compte(b), 0);
-        ajouterToc("v1", "1.0 – 1.9", total, false);
-        const groupe = mk("details", "box mv-card mv-old");
-        groupe.id = "v1";
-        const sum = mk("summary");
-        sum.append(mk("span", "mv-ver", dire("Versions 1.0 à 1.9", "Versions 1.0 to 1.9")));
-        sum.append(
-          mk("span", "mv-count", `${anciennes.length} versions · ${total} ${dire("changements", "changes")}`),
-          mk("span", "mv-chev", "▾"),
-        );
-        groupe.append(sum);
-        const contenu = mk("div", "mv-old-list");
-        anciennes.forEach((b) => {
-          const d = mk("details", "mv-old-item"), s = mk("summary"), n = compte(b);
-          s.append(mk("span", "mv-ver sm", b.t), mk("span", "mv-date", b.d));
-          let txt = `${n} ${dire(n > 1 ? "changements" : "changement", n > 1 ? "changes" : "change")}`;
-          if (b.subs.length)
-            txt += ` · ${b.subs.length} ${dire(b.subs.length > 1 ? "sous-versions" : "sous-version", b.subs.length > 1 ? "sub-versions" : "sub-version")}`;
-          s.append(mk("span", "mv-count", txt), mk("span", "mv-chev", "▾"));
-          d.append(s);
-          if (b.ul) d.append(b.ul);
-          if (b.subs.length) d.append(sousBlocs(b.subs));
-          contenu.append(d);
-        });
-        groupe.append(contenu);
-        liste.append(groupe);
-      }
-      const tete = mk("div", "box mv-head"),
-        hg = mk("div"),
-        badge = mk("span", "mv-badge");
-      badge.append(mk("i"), document.createTextNode(dire("Dernière version : ", "Latest version: ") + dernier));
-      hg.append(
-        badge,
-        mk(
-          "p",
-          null,
-          dire(
-            "Chaque changement du site, du plus récent au plus ancien.",
-            "Every change on the site, newest first.",
-          ),
-        ),
-      );
-      const st = mk("div", "mv-stat");
-      st.append(mk("b", null, String(data.length)), mk("small", null, "versions"));
-      tete.append(hg, st);
-      const mise = mk("div", "mv-layout");
-      mise.append(toc, liste);
-      sec.innerHTML = "";
-      sec.append(ban, tete, mise);
-      const liens = [...toc.querySelectorAll("a")],
-        actif = (a) => liens.forEach((x) => x.classList.toggle("on", x === a));
-      toc.addEventListener("click", (e) => {
-        const a = e.target.closest("a");
-        if (!a) return;
-        e.preventDefault();
-        const c = document.getElementById(a.hash.slice(1));
-        if (!c) return;
-        if (c.tagName === "DETAILS") c.open = true;
-        actif(a);
-        c.scrollIntoView({ block: "start" });
-      });
-      window.addEventListener(
-        "scroll",
-        () => {
-          let bon = liens[0];
-          for (const a of liens) {
-            const c = document.getElementById(a.hash.slice(1));
-            if (c && c.getBoundingClientRect().top <= 170) bon = a;
-          }
-          actif(bon);
-        },
-        { passive: true },
-      );
-    }
-  }
   /* accueil à la première visite */
   let nouveau = false;
   try {
@@ -6290,6 +6188,791 @@ function vueShiny() {
     $("#jouer .banner").after(a);
   }
 }
+/* ===== Version 3.0 : page de profil ===== */
+function majAvatarEntete() {
+  const bt = $("#bcompte");
+  if (!bt) return;
+  let bav = $("#bavatar");
+  if (!bav) {
+    bav = document.createElement("span");
+    bav.id = "bavatar";
+    bt.prepend(bav);
+  }
+  const u = utilisateurCourant;
+  bav.hidden = !u;
+  bav.textContent = "";
+  if (!u) return;
+  const im = document.createElement("img");
+  im.alt = "";
+  im.onerror = () => im.remove();
+  im.src = maPhoto || SD + avatar() + ".png";
+  bav.appendChild(im);
+}
+let profilOccupe = false;
+async function profilPage() {
+  const z = $("#profil-contenu");
+  if (!z || profilOccupe) return;
+  const u = utilisateurCourant;
+  if (!u) {
+    z.textContent = "";
+    const c = el("div", null, "box pr-vide");
+    c.appendChild(el("h3", dire("Ton profil t’attend", "Your profile is waiting")));
+    c.appendChild(
+      el(
+        "p",
+        dire("Connecte-toi pour retrouver ton pseudo, ta progression, tes badges et tes runs publiées.", "Sign in to find your nickname, progress, badges and published runs."),
+      ),
+    );
+    c.appendChild(
+      bouton(dire("Se connecter", "Sign in"), () => {
+        ouvrirFen(compteFen);
+        charger();
+      }),
+    );
+    z.appendChild(c);
+    return;
+  }
+  profilOccupe = true;
+  try {
+    if (!(await charger())) {
+      z.textContent = dire("Profil indisponible pour le moment.", "Profile unavailable right now.");
+      return;
+    }
+    monId = u.id;
+    await chargerPhoto(u.id);
+    const [{ data: prof }, admin] = await Promise.all([
+      sb.from("profiles").select("username,created_at").eq("id", u.id).maybeSingle(),
+      equipe(u.id).catch(() => false),
+    ]);
+    const pseudo = (prof && prof.username) || $("#cpseudo").textContent || dire("Dresseur", "Trainer");
+    const meta = u.user_metadata || {};
+    const dateInscrit = prof && prof.created_at ? new Date(prof.created_at) : u.created_at ? new Date(u.created_at) : null;
+    let totalRuns = 0, wins = 0, bestN = 0, bestTotal = 1, bestJeu = "";
+    for (const k of ORDRE) {
+      let l = [];
+      try {
+        const v = JSON.parse(localStorage.getItem("kaizo-" + k));
+        if (Array.isArray(v)) l = v;
+      } catch (e) {}
+      const t = G[k] ? G[k].b.split(",").length : 0;
+      totalRuns += l.length;
+      l.forEach((r) => {
+        const n = Math.max(0, +((r && r.n) || 0));
+        if (t && n >= t) wins++;
+        if (n > bestN) { bestN = n; bestTotal = t || 1; bestJeu = G[k] ? G[k].nom : k; }
+      });
+    }
+    const semBadges = ((await palmares()) || {})[u.id] || [];
+    const badges = [];
+    const vusBadge = new Set();
+    [...semBadges].sort().forEach((w) => {
+      const n = numBadge(w);
+      if (!vusBadge.has(n)) { vusBadge.add(n); badges.push({ n, w }); }
+    });
+    const shinies = (await mesCaptures()).filter((c) => !c.bonus);
+    let pubs = [];
+    try {
+      const r = await sb.from("runs").select("*").eq("user_id", u.id).order("bosses_defeated", { ascending: false }).limit(6);
+      if (!r.error && Array.isArray(r.data)) pubs = r.data;
+    } catch (e) {}
+    z.textContent = "";
+    const hero = el("div", null, "box pr-hero");
+    hero.appendChild(el("div", null, "pr-cover"));
+    const top = el("div", null, "pr-top");
+    const av = el("div", null, "pr-avatar" + (maPhoto ? " photo" : ""));
+    av.appendChild(imgd(maPhoto || SD + avatar() + ".png", maPhoto ? "" : "sprite", pseudo));
+    top.appendChild(av);
+    const idz = el("div", null, "pr-id");
+    idz.appendChild(el("span", dire("PROFIL DRESSEUR", "TRAINER PROFILE"), "pr-kicker"));
+    idz.appendChild(el("h3", pseudo));
+    const bl = el("div", null, "pr-badges");
+    bl.appendChild(pastille(u.id));
+    bl.appendChild(badgeBingo(u.id));
+    idz.appendChild(bl);
+    const infos = [];
+    if (dateInscrit && !isNaN(dateInscrit.getTime()))
+      infos.push(dire("Membre depuis le ", "Member since ") + dateInscrit.toLocaleDateString(dire("fr-FR", "en-US"), { day: "numeric", month: "long", year: "numeric" }));
+    if (meta.country) {
+      let pays = meta.country;
+      try { pays = new Intl.DisplayNames([dire("fr", "en")], { type: "region" }).of(meta.country) || meta.country; } catch (e) {}
+      infos.push(pays);
+    }
+    if (meta.age) infos.push(meta.age + " " + dire("ans", "years"));
+    idz.appendChild(el("p", infos.join(" · "), "pr-meta"));
+    top.appendChild(idz);
+    const actions = el("div", null, "pr-actions");
+    actions.append(
+      bouton(dire("Réglages du compte", "Account settings"), () => {
+        ouvrirFen(compteFen);
+        choisir("profil");
+      }),
+      bouton(dire("Ma carte de dresseur", "My trainer card"), () => {
+        ouvrirFen(compteFen);
+        choisir("carte");
+      }),
+    );
+    top.appendChild(actions);
+    hero.appendChild(top);
+    z.appendChild(hero);
+    const stats = el("div", null, "pr-stats");
+    [
+      [String(totalRuns), dire("Runs notées", "Recorded runs")],
+      [String(wins), dire("Victoires Kaizo", "Kaizo wins")],
+      [bestN ? `${bestN} / ${bestTotal}` : "–", dire("Meilleur run", "Best run") + (bestJeu ? " · " + nomJeuDB(ORDRE.find((k) => G[k] && G[k].nom == bestJeu) || "platine") : "")],
+      [String(badges.length), dire("Badges Bingo", "Bingo badges")],
+      [String(shinies.length), "Shiny"],
+    ].forEach(([v, t]) => {
+      const c = el("div", null, "box pr-stat");
+      c.append(el("strong", v), el("span", t));
+      stats.appendChild(c);
+    });
+    z.appendChild(stats);
+    const grille = el("div", null, "pr-grid");
+    const carteBox = el("div", null, "box pr-card");
+    carteBox.appendChild(el("span", dire("CARTE DE DRESSEUR", "TRAINER CARD"), "pr-kicker"));
+    const dc = el("div", null, "pr-tcard");
+    const mini = el("div", null, "pr-tcard-art");
+    mini.appendChild(imgd(maPhoto || SD + avatar() + ".png", maPhoto ? "photo" : "sprite", pseudo));
+    dc.appendChild(mini);
+    const dct = el("div");
+    dct.appendChild(el("b", pseudo));
+    dct.appendChild(pastille(u.id));
+    dct.appendChild(el("small", `${wins} ${dire("victoire(s) Kaizo", "Kaizo win(s)")} · ${bestN} / ${bestTotal} ${dire("boss au record", "best boss record")}`));
+    dc.appendChild(dct);
+    carteBox.appendChild(dc);
+    carteBox.appendChild(
+      bouton(dire("Ouvrir ma carte complète", "Open my full card"), () => {
+        ouvrirFen(compteFen);
+        choisir("carte");
+      }),
+    );
+    grille.appendChild(carteBox);
+    const pubBox = el("div", null, "box pr-card");
+    pubBox.appendChild(el("span", dire("DERNIÈRES RUNS PUBLIÉES", "LATEST PUBLISHED RUNS"), "pr-kicker"));
+    if (!pubs.length) {
+      pubBox.appendChild(el("p", dire("Aucune run publiée pour le moment. Publie une run depuis Mes runs pour la montrer ici.", "No published run yet. Publish one from My runs to show it here."), "pr-empty"));
+    } else {
+      const liste = el("div", null, "pr-runs");
+      pubs.forEach((x) => {
+        const l = el("div", null, "pr-run");
+        l.tabIndex = 0;
+        l.setAttribute("role", "button");
+        const k = spriteId(x.pokemon);
+        if (k) l.appendChild(imgd(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${k}.png`, "", String(x.pokemon)));
+        const tx = el("div");
+        tx.appendChild(el("b", loc() == "en" ? nomEN(x.pokemon) || x.pokemon : x.pokemon));
+        tx.appendChild(el("small", `${nomJeuDB(x.game)} · ${+x.bosses_defeated || 0} / ${nbBoss(x.game) || "?"} boss`));
+        l.appendChild(tx);
+        l.appendChild(el("span", x.status == "completed" ? "🏆" : `${+x.bosses_defeated || 0}`));
+        const open = () => voirRun(x, () => pseudo);
+        l.onclick = open;
+        l.onkeydown = (e) => { if (e.key == "Enter" || e.key == " ") { e.preventDefault(); open(); } };
+        liste.appendChild(l);
+      });
+      pubBox.appendChild(liste);
+    }
+    grille.appendChild(pubBox);
+    z.appendChild(grille);
+    const coll = el("div", null, "box pr-card pr-coll");
+    const cb = el("div", null, "pr-coll-badges");
+    cb.appendChild(el("span", dire("BADGES BINGO", "BINGO BADGES"), "pr-kicker"));
+    if (!badges.length) cb.appendChild(el("p", dire("Gagne une semaine de Bingo avec l’application pour obtenir ton premier badge.", "Win a Bingo week with the app to get your first badge."), "pr-empty"));
+    else {
+      const gb = el("div", null, "pr-mini-grid");
+      badges.slice(0, 16).forEach((b) => gb.appendChild(imgd(imageBadge(b.w), "", dire("Badge Bingo", "Bingo badge") + " " + b.n)));
+      cb.appendChild(gb);
+    }
+    const cs = el("div", null, "pr-coll-shiny");
+    cs.appendChild(el("span", dire("SHINY", "SHINIES"), "pr-kicker"));
+    if (!shinies.length) cs.appendChild(el("p", dire("Atteins 6 points au Bingo avec l’application pour capturer ton premier shiny.", "Reach 6 Bingo points with the app to catch your first shiny."), "pr-empty"));
+    else {
+      const gs = el("div", null, "pr-mini-grid");
+      shinies.slice(0, 12).forEach((c) => gs.appendChild(imageShiny(c.n)));
+      cs.appendChild(gs);
+    }
+    coll.append(cb, cs);
+    z.appendChild(coll);
+  } catch (e) {
+    z.textContent = dire("Profil indisponible pour le moment.", "Profile unavailable right now.");
+  } finally {
+    profilOccupe = false;
+  }
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash == "#profil") profilPage();
+});
+
+/* ===== Version 3.0 : journal du site et de l’application ===== */
+const V_SITE = [
+  {
+    v: "3.0",
+    date: "02/01/2027",
+    actuel: true,
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.3.", "Windows app update: Kaizo Atlas Companion 0.3.3."],
+      ["Correction des IV manquants sur les fiches de run : les stats de base du randomizer sont actualisées à chaque nouvelle run, et les stats et IV sont lus dans le fichier .pastlog quand le direct n’a rien vu.", "Fixed missing IVs on run cards: randomizer base stats now refresh for each new run, and stats and IVs are read from the .pastlog file when live view saw nothing."],
+      ["Nouveau design du site, toujours calé sur le logo : violet cosmique, argent et rouge.", "New site design, still based on the logo: cosmic purple, silver and red."],
+      ["Bannière de sortie de l’application dans l’en-tête, avec les versions du site et de l’application.", "App release banner in the header, with the site and app versions."],
+      ["Page Mises à jour séparée en deux journaux : le site et l’application Windows.", "Updates page split into two logs: the site and the Windows app."],
+      ["Bingo connecté à l’application : les runs envoyées remplissent la grille et comptent pour le badge, sans capture ni validation manuelle.", "Bingo connected to the app: submitted runs fill the grid and count for the badge, with no screenshot or manual review."],
+      ["Fiche de run plus compacte : les capacités passent à gauche, sous le profil, et les stats remontent.", "More compact run card: moves move to the left, under the profile, and stats move up."],
+      ["Vraie page de profil quand on clique sur son pseudo, avec progression, badges, shiny et runs publiées.", "Real profile page when clicking your nickname, with progress, badges, shinies and published runs."],
+      ["Navigation par groupes, panneau Admin, guides et règles Kaizo nettoyés.", "Grouped navigation, Admin panel, guides and Kaizo rules cleaned up."],
+    ],
+  },
+  {
+    v: "2.9",
+    date: "02/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.1.", "Windows app update: Kaizo Atlas Companion 0.3.1."],
+      ["Correction des IV en direct sur Or HeartGold / Argent SoulSilver : l’application utilise maintenant le bon dossier du tracker, donc les stats de base de la run et les IV sont lus au bon endroit.", "Fixed live IVs on HeartGold / SoulSilver: the app now uses the correct tracker folder, so run base stats and IVs are read from the right place."],
+      ["Au démarrage, si le dossier du tracker est resté sur l’autre jeu, l’application le corrige automatiquement.", "At startup, if the tracker folder is still on the other game, the app fixes it automatically."],
+    ],
+  },
+  {
+    v: "2.8",
+    date: "01/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.0.", "Windows app update: Kaizo Atlas Companion 0.3.0."],
+      ["Bouton « Activer le direct » : le script Lua se charge tout seul dans BizHawk. Un clic active le direct, un autre le désactive, sans relancer BizHawk ni le tracker.", "“Enable live” button: the Lua script loads by itself in BizHawk. One click turns live on, another click turns it off, without restarting BizHawk or the tracker."],
+      ["Affichage en direct étendu à Or HeartGold / Argent SoulSilver : niveau, PV, stats, IV, attaques, talent, nature, badges et boss (Proton, Lambda, Ariane, Amos, Conseil 4, Peter, Blue, Red).", "BizHawk live display extended to HeartGold / SoulSilver: level, HP, stats, IVs, moves, ability, nature, badges and bosses (Proton, Petrel, Ariana, Archer, Elite Four, Lance, Blue, Red)."],
+      ["La fenêtre « Version » affiche seulement la version installée et la version précédente.", "The “Version” window now shows only the installed version and the previous version."],
+    ],
+  },
+  {
+    v: "2.7",
+    date: "01/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.2.7.", "Windows app update: Kaizo Atlas Companion 0.2.7."],
+      ["Fenêtre de mise à jour au style de l’application : barre de chargement pendant le téléchargement, puis nouveautés et bouton « Installer et redémarrer ».", "Update window in the app's style: loading bar while downloading, then what's new and an “Install and restart” button."],
+      ["Fenêtre « Mise à jour installée » au redémarrage, avec les nouveautés et un bouton OK.", "“Update installed” window at restart, with what's new and an OK button."],
+    ],
+  },
+  {
+    v: "2.6",
+    date: "01/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.2.6.", "Windows app update: Kaizo Atlas Companion 0.2.6."],
+      ["Nouveau bouton « Vérifier les mises à jour » dans l’application : lance la recherche sans redémarrer ni attendre les 4 heures.", "New “Check for updates” button in the app: starts the check without restarting or waiting 4 hours."],
+      ["Le bouton affiche l’état de la recherche : « Recherche… », « À jour ✓ », « Téléchargement… » ou « Mise à jour prête ».", "The button shows the check status: “Checking…”, “Up to date ✓”, “Downloading…” or “Update ready”."],
+    ],
+  },
+  {
+    v: "2.5",
+    date: "01/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.2.5.", "Windows app update: Kaizo Atlas Companion 0.2.5."],
+      ["Dossier du tracker universel : choisis n’importe quel dossier de tracker avec « Dossier… », où qu’il soit.", "Universal tracker folder: choose any tracker folder with “Folder…”, wherever it is."],
+      ["Menu déroulant pour choisir le jeu suivi dans le tracker : Pokémon Platine ou Or HeartGold / Argent SoulSilver.", "Drop-down menu to choose the game followed in the tracker: Pokémon Platinum or HeartGold / SoulSilver."],
+      ["Guide de l’application mis à jour : dossier universel, choix du jeu, HeartGold / SoulSilver et direct BizHawk réservé à Platine.", "App guide updated: universal folder, game selection, HeartGold / SoulSilver and BizHawk live view for Platinum only."],
+    ],
+  },
+  {
+    v: "2.4",
+    date: "01/01/2027",
+    items: [
+      ["Guide de l’application : le dossier du tracker est décrit comme universel ; l’application lit le dossier choisi, où qu’il soit.", "App guide: the tracker folder is now described as universal; the app reads the folder you choose, wherever it is."],
+      ["Choix du jeu dans le tracker prévu pour les futures versions (HeartGold / SoulSilver en premier) ; la version actuelle gère encore Pokémon Platine uniquement.", "Game selection in the tracker planned for future versions (HeartGold / SoulSilver first); the current version still supports Pokémon Platinum only."],
+      ["Mention Supabase réservée à l’administration retirée du guide, ainsi que le bouton de simulation obsolète.", "Admin-only Supabase note removed from the guide, along with the obsolete simulation button."],
+      ["Prévisualisations de l’application ajoutées en anglais, en plus de celles en français.", "App previews added in English, alongside the French ones."],
+    ],
+  },
+  {
+    v: "2.3",
+    date: "01/01/2027",
+    items: [
+      ["Nouvelle page Application : présentation du compagnon PC, aperçus et téléchargement annoncé pour bientôt.", "New Application page: PC companion overview, previews and download announced as coming soon."],
+      ["Guide de l’application : installation, compte, suivi en direct avec BizHawk, envoi automatique et dépannage.", "App guide: setup, account, live tracking with BizHawk, automatic sending and troubleshooting."],
+      ["Guide du site : les liens du sommaire amènent maintenant au bon chapitre.", "Site guide: contents links now scroll to the right section."],
+    ],
+  },
+  {
+    v: "2.3.1",
+    date: "01/01/2027",
+    items: [
+      ["Synchronisation automatique dans les deux sens entre le site et l’application : les runs arrivent sans cliquer sur « Synchroniser mes runs ».", "Automatic two-way sync between the site and the app: runs arrive without clicking “Sync my runs”."],
+      ["Le compagnon envoie ses nouvelles runs et récupère les modifications du site sans écraser les données de l’autre côté.", "The companion sends new runs and pulls site changes without overwriting data on the other side."],
+      ["Le bouton « Synchroniser maintenant » reste disponible pour forcer la mise à jour.", "The “Sync now” button is still available to force an update."],
+    ],
+  },
+  {
+    v: "2.3.2",
+    date: "01/01/2027",
+    items: [
+      ["Téléchargement de l’application Windows disponible sur la page Application.", "Windows app download is available on the App page."],
+      ["Installeur Windows et mise à jour automatique activée.", "Windows installer and automatic updates enabled."],
+      ["Page Application et guide de l’application mis à jour.", "App page and app guide updated."],
+    ],
+  },
+  {
+    v: "2.3.3",
+    date: "01/01/2027",
+    items: [
+      ["Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.2.4.", "Windows app update: Kaizo Atlas Companion 0.2.4."],
+      ["Nouvelle icône Kaizo Atlas pour les raccourcis Bureau, menu Démarrer et la désinstallation.", "New Kaizo Atlas icon for Desktop, Start menu and uninstall shortcuts."],
+      ["Nouveau logo dans l’application et alerte de mise à jour cliquable en bas, à côté de la version.", "New logo in the app and a clickable update notice at the bottom, next to the version."],
+    ],
+  },
+  {
+    v: "2.2",
+    date: "31/12/2026",
+    items: [
+      ["Fiche de run : stats et IV, depuis le compagnon ou la saisie manuelle, pour tous les jeux.", "Run card: stats and IVs, from the companion or manual entry, for all games."],
+      ["Image de partage et runs publiées : stats et IV affichés.", "Share image and published runs: stats and IVs shown."],
+      ["Export CSV : stats et IV ajoutés.", "CSV export: stats and IVs added."],
+      ["Jeux Rouge / Bleu / Jaune et Or / Argent / Cristal retirés du site.", "Red / Blue / Yellow and Gold / Silver / Crystal games removed from the site."],
+      ["Anciennes runs de ces jeux : nom lisible et bon nombre de boss.", "Old runs from these games: readable name and correct boss count."],
+      ["Synchronisation : l’effacement des stats/IV se propage proprement.", "Sync: clearing stats/IVs now propagates cleanly."],
+    ],
+  },
+  {
+    v: "2.2.1",
+    date: "01/01/2027",
+    items: [
+      ["Bingo : une même run ne peut plus être envoyée plusieurs fois.", "Bingo: the same run can no longer be submitted more than once."],
+      ["Bingo : les doublons sont regroupés dans « Mes envois de la semaine ».", "Bingo: duplicates are grouped in “My submissions this week”."],
+      ["Admin Bingo : nettoyage des captures validées, des doublons et des vieilles entrées, en gardant les gagnants du badge et du shiny.", "Bingo admin: cleanup of verified screenshots, duplicates and old entries, keeping badge and shiny winners."],
+      ["Bingo : nettoyage automatique chaque mardi à 00h00 UTC.", "Bingo: automatic cleanup every Tuesday at 00:00 UTC."],
+    ],
+  },
+  {
+    v: "2.1",
+    date: "31/12/2026",
+    items: [
+      ["Synchronisation des runs avec le compte : envoie et retrouve ton carnet sur tous tes appareils.", "Sync runs with your account: upload and find your logbook on all your devices."],
+      ["Bingo : historique des semaines passées et suivi de tes envois (en attente ou validés).", "Bingo: history of past weeks and status of your submissions (pending or verified)."],
+      ["Mes runs : recherche par Pokémon, lieu ou dresseur, filtres par type et résultat, tri par date ou par score.", "My runs: search by Pokémon, place or trainer, filters by type and result, sort by date or score."],
+      ["Statistiques : objectif du prochain boss et image de tes statistiques à partager.", "Stats: next boss goal and a stats image to share."],
+    ],
+  },
+  {
+    v: "2.1.1",
+    date: "31/12/2026",
+    items: [
+      ["Statistiques : image repensée dans le style des fiches de run.", "Stats: new image in the style of the run cards."],
+    ],
+  },
+  {
+    v: "2.1.2",
+    date: "31/12/2026",
+    items: [
+      ["Formes d’Alola ajoutées à la liste des Pokémon de Soleil / Lune et Ultra.", "Alolan forms added to the Pokémon list for Sun / Moon and Ultra."],
+    ],
+  },
+  {
+    v: "2.0",
+    date: "31/12/2026",
+    items: [
+      ["Nouveau style calé sur le logo : violet cosmique, argent et rouge.", "New look based on the logo: cosmic violet, silver and red."],
+      ["Titres en lettres gravées et logo mis en valeur dans le menu.", "Engraved-style headings and a highlighted logo in the menu."],
+      ["Thèmes sombre et clair entièrement retravaillés.", "Dark and light themes fully reworked."],
+      ["Boutons, champs et fenêtres plus lisibles.", "Clearer buttons, fields and windows."],
+    ],
+  },
+  {
+    v: "2.0.1",
+    date: "31/12/2026",
+    items: [
+      ["Sauvegarde : date de la dernière sauvegarde, rappel plus tôt, export de tous les jeux daté.", "Backup: last backup date, earlier reminder, dated export of all games."],
+      ["Image de partage au nouveau style.", "Share image in the new style."],
+      ["Stats : évolution du record, taux de réussite par boss, export CSV.", "Stats: record over time, boss win rate, CSV export."],
+      ["Chargement allégé : style, script et images séparés.", "Lighter loading: style, script and images split into files."],
+      ["Accessibilité : contrastes, lien d’évitement, textes alternatifs et moins d’animations.", "Accessibility: contrast, skip link, text alternatives and less motion."],
+    ],
+  },
+  {
+    v: "2.0.2",
+    date: "31/12/2026",
+    items: [
+      ["Logo du menu remis à sa forme d’origine.", "Menu logo restored to its original shape."],
+      ["Champ Pokémon de la run en cours : on peut choisir un autre Pokémon sans effacer le nom.", "Current run Pokémon field: pick another Pokémon without clearing the name."],
+    ],
+  },
+  {
+    v: "2.0.3",
+    date: "31/12/2026",
+    items: [
+      ["Capacités de la run en cours : on choisit une autre capacité sans effacer le nom.", "Current run moves: pick another move without clearing the name."],
+      ["Noms anglais : l’attaque « Vol » s’affiche « Fly », et la liste des capacités n’est plus retraduite à tort.", "English names: the move Vol now shows Fly, and the move list is no longer mistranslated."],
+      ["Noms des Pokémon et des attaques vérifiés : complets et conformes.", "Pokémon and move names checked: complete and correct."],
+    ],
+  },
+  {
+    v: "2.0.4",
+    date: "31/12/2026",
+    items: [
+      ["Page Jouer repensée : run en cours plus lisible, fiche du Pokémon à part, fin de run et dernières runs en cartes.", "Redesigned Play page: clearer current run, Pokémon card in its own box, end-of-run and latest runs as cards."],
+      ["Page Versions repensée : sommaire des versions, carte pour la version en cours et anciennes versions repliées avec leur date.", "Redesigned Versions page: version list, card for the current version and older versions folded with their date."],
+    ],
+  },
+  {
+    v: "2.0.5",
+    date: "31/12/2026",
+    items: [
+      ["Page Bingo repensée : badge et shiny de la semaine mis en avant, grille plus lisible, guide en étapes et classement en cartes.", "Redesigned Bingo page: badge and shiny of the week highlighted, clearer grid, step-by-step guide and leaderboard cards."],
+      ["Grille du Bingo : cases validées plus visibles et barre de progression de la semaine.", "Bingo grid: ticked boxes stand out more and a weekly progress bar."],
+    ],
+  },
+  {
+    v: "1.9",
+    date: "29/12/2026",
+    items: [
+      ["Guide complété : compte, partage, Bingo et aide.", "Expanded guide: account, sharing, Bingo and help."],
+      ["Message d’accueil à la première visite.", "Welcome message on first visit."],
+      ["Anciennes versions repliées.", "Older versions collapsed."],
+    ],
+  },
+  {
+    v: "1.8",
+    date: "28/12/2026",
+    items: [
+      ["Runs publiées déplacées dans « Mes runs ».", "Published runs moved to My runs."],
+      ["Badges classés par région.", "Badges sorted by region."],
+      ["Nouvelle page « Mes shiny » : mise en scène, compagnon et boîte par génération.", "New My shinies page: spotlight, partner and a box per generation."],
+      ["Fenêtre du compte simplifiée.", "Simpler account window."],
+    ],
+  },
+  {
+    v: "1.8.1",
+    date: "28/12/2026",
+    items: [
+      ["Profil : informations visibles, déconnexion et enregistrement en bas.", "Profile: details visible, sign out and save at the bottom."],
+      ["Onglet « Mon carnet » et marges des runs publiées.", "My logbook tab and spacing for published runs."],
+      ["Grille du Bingo à la hauteur du guide.", "Bingo grid as tall as the guide."],
+    ],
+  },
+  {
+    v: "1.8.2",
+    date: "28/12/2026",
+    items: [
+      ["Boutons du profil inversés.", "Profile buttons swapped."],
+    ],
+  },
+  {
+    v: "1.7",
+    date: "26/12/2026",
+    items: [
+      ["Bingo Kaizo de la semaine, avec classement et badge du gagnant.", "Weekly Kaizo Bingo, with ranking and a winner badge."],
+      ["Alerte quand un choix risque d’enfreindre les règles.", "Warning when a choice may break the rules."],
+      ["Code du site remis au propre.", "Site code cleaned up."],
+    ],
+  },
+  {
+    v: "1.7.1",
+    date: "26/12/2026",
+    items: [
+      ["Page Bingo redessinée et plus claire.", "Redesigned, clearer Bingo page."],
+      ["Un badge d’arène à gagner chaque semaine, à collectionner sur la carte de dresseur.", "A gym badge to win each week, collected on your trainer card."],
+    ],
+  },
+  {
+    v: "1.7.2",
+    date: "26/12/2026",
+    items: [
+      ["Guide à côté de la grille du Bingo et cases sans jeu imposé.", "Guide next to the Bingo grid, no more forced game."],
+      ["Badges aléatoires et onglet « Badges » dans le profil.", "Random badges and a Badges tab in the profile."],
+      ["Badge attribué à partir de 10 points validés avec vidéo.", "Badge awarded from 10 video-verified points."],
+      ["5 runs publiées par jeu au lieu de 3.", "5 published runs per game instead of 3."],
+    ],
+  },
+  {
+    v: "1.7.3",
+    date: "27/12/2026",
+    items: [
+      ["Bingo : capture du jeu et du tracker à la place de la vidéo.", "Bingo: screenshot of game and tracker instead of a video."],
+      ["Page Bingo corrigée au changement de langue et mieux disposée.", "Bingo page fixed on language switch, with a better layout."],
+      ["Nettoyage du code et chargement des images optimisé.", "Code cleanup and faster image loading."],
+    ],
+  },
+  {
+    v: "1.7.4",
+    date: "28/12/2026",
+    items: [
+      ["Nouvelles récompenses du Bingo sans vérification : friandises et Poké Poupées.", "New Bingo rewards with no review: sweets and Poké Dolls."],
+    ],
+  },
+  {
+    v: "1.7.5",
+    date: "28/12/2026",
+    items: [
+      ["Collection de Pokémon shiny à la place des friandises et des Poké Poupées.", "A shiny Pokémon collection replaces sweets and Poké Dolls."],
+    ],
+  },
+  {
+    v: "1.6",
+    date: "25/12/2026",
+    items: [
+      ["Mot de passe oublié.", "Forgotten password."],
+      ["Suppression de son compte et demande de changement de pseudo.", "Account deletion and nickname change requests."],
+      ["Signalement d’une run.", "Report a run."],
+      ["Pastilles de notification.", "Notification badges."],
+    ],
+  },
+  {
+    v: "1.6.1",
+    date: "25/12/2026",
+    items: [
+      ["Carte de dresseur et runs publiées réservées aux membres connectés.", "Trainer card and published runs are for signed-in members only."],
+      ["Fenêtre dédiée au mot de passe oublié et à l’email de confirmation.", "Dedicated window for forgotten password and confirmation email."],
+    ],
+  },
+  {
+    v: "1.6.2",
+    date: "25/12/2026",
+    items: [
+      ["Onglet Membres réservé aux membres connectés.", "Members tab reserved for signed-in members."],
+    ],
+  },
+  {
+    v: "1.5",
+    date: "25/12/2026",
+    items: [
+      ["Onglet Membres, avec la date d’inscription et les runs partagées de chacun.", "Members tab, with join date and each member’s shared runs."],
+      ["Photo de profil personnalisée.", "Custom profile picture."],
+      ["Panneau Admin placé en haut, à côté du pseudo.", "Admin panel moved to the top, next to the nickname."],
+      ["Plus de dresseurs pour la carte, classés en Homme et Femme.", "More card trainers, split into Male and Female."],
+    ],
+  },
+  {
+    v: "1.5.1",
+    date: "25/12/2026",
+    items: [
+      ["Page de confidentialité.", "Privacy page."],
+      ["Changer de photo ou revenir à un sprite de dresseur.", "Change your picture or go back to a trainer sprite."],
+      ["Paliers de Poké Balls sur la carte de dresseur.", "Poké Ball ranks on the trainer card."],
+    ],
+  },
+  {
+    v: "1.5.2",
+    date: "25/12/2026",
+    items: [
+      ["Onglet Contact, avec les réponses de l’équipe sur le site.", "Contact tab, with team replies on the site."],
+      ["Messagerie réservée aux admins dans le Panneau Admin, avec alerte par email.", "Admin-only inbox in the Admin panel, with email alerts."],
+      ["Soleil et lune sous les drapeaux FR et EN, à la même taille.", "Sun and moon under the FR and EN flags, at the same size."],
+    ],
+  },
+  {
+    v: "1.5.3",
+    date: "25/12/2026",
+    items: [
+      ["Photo de profil placée au-dessus des dresseurs.", "Profile picture moved above the trainers."],
+      ["Choix du jeu placé au-dessus du classement.", "Game choice moved above the ranking."],
+    ],
+  },
+  {
+    v: "1.4",
+    date: "25/12/2026",
+    items: [
+      ["Badges : Créateur, Admin, Modérateur, Membre et Invité.", "Badges: Creator, Admin, Moderator, Member and Guest."],
+      ["Les modérateurs peuvent vérifier les runs.", "Moderators can review runs."],
+    ],
+  },
+  {
+    v: "1.4.1",
+    date: "25/12/2026",
+    items: [
+      ["Pseudo et badge en haut à gauche, jeu et langue à droite.", "Nickname and badge at the top left, game and language on the right."],
+      ["Badges corrigés dans le classement.", "Fixed badges in the leaderboard."],
+    ],
+  },
+  {
+    v: "1.3",
+    date: "25/12/2026",
+    items: [
+      ["Carte de dresseur dans le compte, avec tes victoires Kaizo.", "Trainer card in your account, with your Kaizo wins."],
+      ["Choix du sprite de ton dresseur.", "Choose your trainer sprite."],
+      ["Contrôles de sécurité renforcés.", "Stronger security checks."],
+    ],
+  },
+  {
+    v: "1.3.1",
+    date: "25/12/2026",
+    items: [
+      ["Préparation du référencement sur Google.", "Preparation for Google search indexing."],
+    ],
+  },
+  {
+    v: "1.2",
+    date: "25/12/2026",
+    items: [
+      ["Onglet Admin pour vérifier ou contester les runs.", "Admin tab to verify or dispute runs."],
+      ["3 runs publiées par jeu : la moins avancée est remplacée.", "3 published runs per game: the shortest one is replaced."],
+      ["Mes runs publiées dans le compte, et repère « Partagée » dans Mes runs.", "My published runs in your account, and a Shared tag in My runs."],
+      ["Proposition de partage quand tu bats ton record.", "Share prompt when you beat your record."],
+      ["Mes runs : les 15 meilleures, avec la fiche en fenêtre.", "My runs: the best 15, with the card in a pop-up."],
+      ["Sécurité renforcée et bouton lune plus visible en thème clair.", "Stronger security and a clearer moon button in light theme."],
+    ],
+  },
+  {
+    v: "1.2.1",
+    date: "25/12/2026",
+    items: [
+      ["Pied de page replacé en bas de l’onglet Admin.", "Footer moved back to the bottom of the Admin tab."],
+    ],
+  },
+  {
+    v: "1.1",
+    date: "25/12/2026",
+    items: [
+      ["Annulation d’une suppression, crédits et aperçu du lien partagé.", "Undo delete, credits and shared link preview."],
+      ["Portraits des boss dans l’image de partage.", "Boss portraits in the share image."],
+      ["Retour de la Communauté : comptes, publication et classement (Progression, Dernières runs, Vainqueurs).", "Community is back: accounts, publishing and leaderboard."],
+      ["Choix du pseudo à l’inscription et rappel des courriers indésirables.", "Nickname at sign-up and spam folder reminder."],
+      ["Récap d’une run publiée dans une fenêtre.", "Published run recap in a pop-up."],
+      ["Connexion et inscription en haut à droite, profil facultatif.", "Sign-in at the top right, optional profile."],
+      ["Thème choisi avec un soleil et une lune.", "Theme picked with a sun and a moon."],
+      ["Partage à partir du premier boss battu, sans pop-up à l’actualisation.", "Sharing from the first boss, no pop-up on refresh."],
+    ],
+  },
+  {
+    v: "1.0",
+    date: "25/12/2026",
+    items: [
+      ["Suivi des runs Kaizo IronMON sur 11 jeux, avec boss, lieux et sprites de chaque jeu.", "Kaizo IronMON tracking for 11 games, with bosses, places and sprites."],
+      ["Site nommé Kaizo Atlas, avec son logo et un pied de page.", "Site named Kaizo Atlas, with its logo and a footer."],
+      ["Version française et anglaise.", "French and English versions."],
+      ["Run en cours : niveau, talent, nature, capacités et seed.", "Current run: level, ability, nature, moves and seed."],
+      ["Fiche de run en plusieurs parties, avec arènes, repaires et donjons.", "Run form in parts, with gyms, hideouts and dungeons."],
+      ["Types illustrés, capacités colorées et natures affichées par leurs effets.", "Type icons, coloured moves and natures shown by their effects."],
+      ["Statistiques, classement, cimetière et Hall of Fame.", "Statistics, ranking, graveyard and Hall of Fame."],
+      ["Règles Kaizo complètes et guide de démarrage.", "Full Kaizo rules and getting started guide."],
+      ["Sauvegarde, restauration et rappel de sauvegarde.", "Backup, restore and backup reminder."],
+      ["Image de partage d’une run.", "Run sharing image."],
+      ["Onglet Versions et thème clair ou sombre.", "Versions tab and light or dark theme."],
+      ["Première version de la Communauté (retirée ensuite, puis revenue en 1.1).", "First version of the Community (removed, then back in 1.1)."],
+      ["Chronomètre et compteur d’essais retirés.", "Timer and attempt counter removed."],
+      ["Corrections : flash blanc, portraits manquants, affichage « NaN », anglais des règles.", "Fixes: white flash, missing portraits, NaN display, English rules."],
+    ],
+  },
+];
+const V_APP = [
+  {
+    v: "0.3.3",
+    date: "02/01/2027",
+    actuel: true,
+    items: [
+      ["Correction des IV sur les runs : l’application garde les bonnes stats de base du randomizer après une nouvelle run ou un changement de jeu.", "Fixed IVs on runs: the app now keeps the correct randomizer base stats after a new run or a game change."],
+      ["Les stats et les IV d’une run terminée sont aussi récupérés dans le fichier .pastlog quand le direct BizHawk n’a rien vu.", "Stats and IVs of a finished run are also read from the .pastlog file when BizHawk live view saw nothing."],
+    ],
+  },
+  {
+    v: "0.3.2",
+    date: "02/01/2027",
+    items: [
+      ["Parcours Or HeartGold / Argent SoulSilver : les 26 boss tiennent maintenant dans la bande, même avec une fenêtre étroite. Auguste, Blue et Red ne sont plus coupés.", "HeartGold / SoulSilver path: all 26 bosses now fit in the strip, even in a narrow window. Blaine, Blue and Red are no longer cut off."],
+    ],
+  },
+  {
+    v: "0.3.1",
+    date: "02/01/2027",
+    items: [
+      ["IV en direct sur Or HeartGold / Argent SoulSilver : l’application utilise le bon dossier du tracker.", "Live IVs on HeartGold / SoulSilver: the app uses the correct tracker folder."],
+      ["Au démarrage, un dossier resté sur l’autre jeu est corrigé automatiquement.", "At startup, a folder still on the other game is fixed automatically."],
+    ],
+  },
+  {
+    v: "0.3.0",
+    date: "01/01/2027",
+    items: [
+      ["Bouton « Activer le direct » : le script Lua se charge tout seul dans BizHawk.", "“Enable live” button: the Lua script loads by itself in BizHawk."],
+      ["Affichage en direct étendu à Or HeartGold / Argent SoulSilver.", "Live display extended to HeartGold / SoulSilver."],
+      ["Fenêtre « Version » allégée : version installée et version précédente.", "Lighter Version window: installed version and previous version."],
+    ],
+  },
+  {
+    v: "0.2.7",
+    date: "01/01/2027",
+    items: [
+      ["Fenêtre de mise à jour au style de l’application, avec barre de chargement et bouton « Installer et redémarrer ».", "Update window in the app style, with a loading bar and Install and restart button."],
+      ["Fenêtre « Mise à jour installée » au redémarrage.", "Update installed window at restart."],
+    ],
+  },
+  {
+    v: "0.2.6",
+    date: "01/01/2027",
+    items: [
+      ["Bouton « Vérifier les mises à jour » et états de recherche affichés.", "Check for updates button with search status."],
+    ],
+  },
+  {
+    v: "0.2.5",
+    date: "01/01/2027",
+    items: [
+      ["Dossier du tracker universel et choix du jeu suivi.", "Universal tracker folder and game selection."],
+      ["Guide de l’application mis à jour.", "App guide updated."],
+    ],
+  },
+  {
+    v: "0.2.4",
+    date: "01/01/2027",
+    items: [
+      ["Nouvelle icône Kaizo Atlas et nouveau logo dans l’application.", "New Kaizo Atlas icon and logo in the app."],
+      ["Alerte de mise à jour cliquable en bas de l’application.", "Clickable update notice at the bottom of the app."],
+    ],
+  },
+];
+function dessinerVersions() {
+  const zs = $("#vpanel-site"), za = $("#vpanel-app"), zi = $("#vpanel-archive");
+  if (!zs || !za) return;
+  const carte = (e, archive) => {
+    const d = el(archive ? "details" : "article", null, "v-item" + (e.actuel ? " current" : "") + (archive ? " v-arch" : ""));
+    const tete = el(archive ? "summary" : "div", null, "v-item-head");
+    tete.appendChild(el("span", null, "v-dot"));
+    tete.appendChild(el("h4", "Version " + e.v));
+    if (e.actuel) tete.appendChild(el("span", dire("Nouveau", "New"), "v-tag"));
+    tete.appendChild(el("time", e.date));
+    d.appendChild(tete);
+    const ul = el("ul");
+    e.items.forEach((it) => ul.appendChild(el("li", dire(it[0], it[1]))));
+    d.appendChild(ul);
+    return d;
+  };
+  zs.textContent = "";
+  V_SITE.filter((e) => parseFloat(e.v) >= 3).forEach((e) => zs.appendChild(carte(e)));
+  za.textContent = "";
+  const dl = el("div", null, "v-dl box");
+  const dt = el("div");
+  dt.appendChild(el("span", dire("APPLICATION WINDOWS · 10/11 64 BITS", "WINDOWS APP · 10/11 64-BIT"), "v-kicker"));
+  dt.appendChild(el("h4", "Kaizo Atlas Compagnon 0.3.3"));
+  dt.appendChild(el("p", dire("Le compagnon PC pour suivre tes runs en direct et les envoyer au site automatiquement.", "The PC companion to track your runs live and send them to the site automatically.")));
+  const a = el("a", dire("Télécharger l’installeur", "Download the installer"), "btn-dl");
+  a.href = "https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe";
+  dl.append(dt, a);
+  za.appendChild(dl);
+  V_APP.forEach((e) => za.appendChild(carte(e)));
+  if (zi) {
+    zi.textContent = "";
+    const archives = V_SITE.filter((e) => parseFloat(e.v) < 3);
+    const note = el("div", null, "box v-archive-note");
+    note.appendChild(el("b", dire(`Archives du site · ${archives.length} versions`, `Site archive · ${archives.length} versions`)));
+    note.appendChild(el("p", dire("Toutes les versions du site avant la 3.0. Les versions de l’application restent dans l’onglet Application jusqu’à la 1.0.", "All site versions before 3.0. App versions stay in the App tab until 1.0.")));
+    zi.appendChild(note);
+    archives.forEach((e) => zi.appendChild(carte(e, true)));
+  }
+}
+function montrerVersion(v) {
+  document.querySelectorAll(".v-tabs button").forEach((b) => {
+    const on = b.id == "vtab-" + v;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on);
+  });
+  document.querySelectorAll(".v-card[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v == v));
+  const ps = $("#vpanel-site"), pa = $("#vpanel-app"), pi = $("#vpanel-archive");
+  if (ps) ps.hidden = v != "site";
+  if (pa) pa.hidden = v != "app";
+  if (pi) pi.hidden = v != "archive";
+}
+document.querySelectorAll(".v-tabs button, .v-card[data-v]").forEach((b) => {
+  b.onclick = () => {
+    const v = b.dataset.v || b.id.replace("vtab-", "");
+    montrerVersion(v);
+    const y = $("#vpanel-" + v);
+    if (y) y.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+});
+dessinerVersions();
+montrerVersion("site");
+
 rendreSync(null);
 onhashchange = view;
 view();
@@ -6510,16 +7193,22 @@ render();
     }
     n.childNodes.forEach(node);
   };
-  node(document.body);
-  new window.MutationObserver((l) =>
-    l.forEach((m) => (m.type == "characterData" ? node(m.target) : m.addedNodes.forEach(node))),
-  ).observe(document.body, { childList: true, subtree: true, characterData: true });
   add(
     "Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.1.=Windows app update: Kaizo Atlas Companion 0.3.1.|Correction des IV en direct sur Or HeartGold / Argent SoulSilver : l’application utilise maintenant le bon dossier du tracker, donc les stats de base de la run et les IV sont lus au bon endroit.=Fixed live IVs on HeartGold / SoulSilver: the app now uses the correct tracker folder, so run base stats and IVs are read from the right place.|Au démarrage, si le dossier du tracker est resté sur l’autre jeu, l’application le corrige automatiquement.=At startup, if the tracker folder is still on the other game, the app fixes it automatically.",
   );
   add(
+    "Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.3.=Windows app update: Kaizo Atlas Companion 0.3.3.|Correction des IV manquants sur les fiches de run : les stats de base du randomizer sont actualisées à chaque nouvelle run, et les stats et IV sont lus dans le fichier .pastlog quand le direct n’a rien vu.=Fixed missing IVs on run cards: randomizer base stats now refresh for each new run, and stats and IVs are read from the .pastlog file when live view saw nothing.",
+  );
+  add(
     "Mise à jour de l’application Windows : Kaizo Atlas Compagnon 0.3.2.=Windows app update: Kaizo Atlas Companion 0.3.2.|Correction du parcours Or HeartGold / Argent SoulSilver : les 26 boss tiennent maintenant dans la bande, même avec une fenêtre étroite. Auguste, Blue et Red ne sont plus coupés.=Fixed the HeartGold / SoulSilver path: all 26 bosses now fit in the strip, even in a narrow window. Blaine, Blue and Red are no longer cut off.",
   );
+  add(
+    "Mon profil=My profile|Ton identité de dresseur, ta progression et ta collection.=Your trainer identity, progress and collection.|NOUVEAU · APPLICATION WINDOWS=NEW · WINDOWS APP|Télécharger=Download|Découvrir Kaizo Atlas Compagnon 0.3.3=Discover Kaizo Atlas Companion 0.3.3|Carnet=Logbook|Découvrir=Discover|Statistiques=Stats|Le journal du site et de l’application Windows.=The site and Windows app changelog.|Journal de bord=Changelog|Une grande mise à jour du site : nouveau design, Bingo connecté à l’application, vraie page de profil et fiches de run plus compactes.=A major site update: new design, Bingo connected to the app, a real profile page and more compact run cards.|Design, Bingo, profil, fiches=Design, Bingo, profile, cards|Télécharger l’installeur=Download the installer|Choisir le journal=Choose the changelog|Mises à jour du site=Site updates|Mises à jour de l’application=App updates|Les runs envoyées par l’application remplissent la grille automatiquement.=Runs sent by the app fill the grid automatically.|Seules les runs terminées cette semaine avec l’application comptent. Aucune validation manuelle.=Only runs finished this week with the app count. No manual review.|Tous les points de l’application comptent pour le badge.=All app points count for the badge.|Infos=Info|BÊTA=BETA|Avant la 3.0=Before 3.0|Toutes les versions du site=All site versions",
+  );
+  node(document.body);
+  new window.MutationObserver((l) =>
+    l.forEach((m) => (m.type == "characterData" ? node(m.target) : m.addedNodes.forEach(node))),
+  ).observe(document.body, { childList: true, subtree: true, characterData: true });
   const c = window.confirm;
   window.confirm = (m) =>
     c.call(

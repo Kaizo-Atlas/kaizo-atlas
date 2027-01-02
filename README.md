@@ -47,7 +47,8 @@ Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes 
 
 - Nouvelle grille chaque lundi, avec points par case, ligne, diagonale et grille complète.
 - Badge d’arène hebdomadaire et Pokémon shiny de la semaine à collectionner.
-- Historique des semaines passées, suivi des envois et classement de la semaine.
+- Les runs terminées avec l’application remplissent la grille automatiquement, sans capture ni validation manuelle.
+- Historique des semaines passées et classement de la semaine.
 
 ### 🌐 Communauté
 
@@ -59,7 +60,7 @@ Il sert de carnet : tu notes tes runs, tes boss battus, tes statistiques et tes 
 ### 🖥️ Application PC
 
 - Kaizo Atlas Compagnon : suivi en direct avec BizHawk, envoi automatique des runs, synchronisation dans les deux sens et mode streamer.
-- [Télécharger Kaizo Atlas Compagnon 0.3.2 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.2/Kaizo-Atlas-Compagnon-Setup-0.3.2.exe). Le guide complet est dans l’onglet Guide du site.
+- [Télécharger Kaizo Atlas Compagnon 0.3.3 pour Windows 10/11 (64 bits)](https://github.com/Kaizo-Atlas/kaizo-atlas/releases/download/v0.3.3/Kaizo-Atlas-Compagnon-Setup-0.3.3.exe). Le guide complet est dans l’onglet Guide du site.
 
 ### 💾 Données et confort
 
